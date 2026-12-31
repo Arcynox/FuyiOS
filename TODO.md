@@ -1,6 +1,6 @@
 # FuyiOS · Prioridades hacia la 1.0
 
-Revisión del 31 de diciembre de 2026 sobre la versión 0.9.81. El objetivo es que una persona sin experiencia en Linux pueda instalar FuyiOS, usar sus aplicaciones y recuperar su trabajo sin recurrir a la terminal.
+Revisión del 31 de diciembre de 2026 sobre la versión 0.9.85. El objetivo es que una persona sin experiencia en Linux pueda instalar FuyiOS, usar sus aplicaciones y recuperar su trabajo sin recurrir a la terminal.
 
 Propongo empezar por ejecutar **01** en modo Live, registrar los problemas de **02** y probar **03** en una máquina virtual. En paralelo se puede preparar **15**, sin anunciar todavía una versión estable.
 
@@ -16,7 +16,7 @@ Las prioridades son una propuesta de trabajo. Cada número identifica una tarea.
 
 - [ ] **01. Compatibilidad física.** Preparar una tabla por modelo, CPU, GPU, versión y resolución. Arrancar primero en Live sin escribir en el disco. Probar Wi-Fi, Bluetooth, audio, micrófono, cámara, USB, teclado, panel táctil, monitor externo y suspensión. Publicar resultados y límites conocidos.
 - [ ] **02. Puntero y recuperación de pantalla.** Reproducir la desaparición del cursor al arrastrar, cambiar de escala, conectar otra pantalla y reanudar. Registrar controlador y pasos. Comprobar que el puntero y los controles de ventana sigan accesibles.
-- [ ] **03. Instalador y primer inicio.** Probar en discos virtuales descartables la selección con descargas, el corte de red, la cancelación antes de escribir y la recuperación al iniciar sesión. Verificar cuenta, idioma, aplicaciones predeterminadas y archivos tras dos reinicios.
+- [ ] **03. Instalador y primer inicio.** La [prueba de recuperación por cuenta](tests/instalacion.py) cubre el corte simulado y las asociaciones de archivos. Falta probar en discos virtuales descartables la selección con descargas, el corte de red, la cancelación antes de escribir y la recuperación al iniciar sesión. Verificar cuenta, idioma, aplicaciones predeterminadas y archivos tras dos reinicios.
 - [ ] **04. Alcance de instalación.** Definir qué se admite para BIOS, UEFI, Secure Boot, cifrado, particionado manual y arranque dual. Probar cada opción admitida con discos de prueba y comprobar que se preserve el disco no seleccionado. Señalar las opciones experimentales antes de confirmar.
 - [ ] **05. Instalación en equipo físico de prueba.** Tras 01–04, usar únicamente un equipo autorizado con disco descartable. Retirar el medio, iniciar sesión, actualizar y reiniciar. Registrar cómo recuperar el sistema si falla el arranque.
 - [ ] **06. Actualización y recuperación.** Probar actualización desde la versión anterior, falta de espacio, descarga interrumpida y reintento. Verificar integridad, conservación de documentos y preferencias, y un recorrido de recuperación documentado.
@@ -34,7 +34,7 @@ Las prioridades son una propuesta de trabajo. Cada número identifica una tarea.
 
 ## P1 · Proyecto abierto y presencia pública
 
-- [x] **15. README y repositorio.** La [portada](README.md) ya separa prueba, instalación y contribuciones e incluye [capturas de la 0.9.81](docs/galeria.md). La ficha pública enlaza la documentación y tiene temas, formularios y [revisión de main](.github/CODEOWNERS).
+- [x] **15. README y repositorio.** La [portada](README.md) ya separa prueba, instalación y contribuciones e incluye [capturas de la 0.9.84](docs/galeria.md). La ficha pública enlaza la documentación y tiene temas, formularios y [revisión de main](.github/CODEOWNERS).
 - [ ] **16. Licencias y procedencia.** Se mantiene la MIT para el código propio con [crédito a Arcynox](docs/atribucion.md). Inventariar dependencias, firmware, fuentes, fondos, íconos, marcas y juegos con autor, origen, licencia y condiciones de redistribución. Revisar qué viaja en cada ISO y qué se descarga aparte.
 - [ ] **17. Colaboración.** Ya están la [guía de colaboración](CONTRIBUTING.md), las [pautas de convivencia](CODE_OF_CONDUCT.md), las plantillas y el [procedimiento de publicación](docs/publicacion.md). Los [reportes privados de seguridad](SECURITY.md) están habilitados. Falta probar el recorrido con un primer aporte externo.
 - [ ] **18. Documentación.** Ya están el [índice por tareas](docs/README.md), el [mapa técnico](docs/arquitectura.md) y el [diagnóstico de arranque](docs/construccion.md#si-algo-falla). Completar recuperación, ayuda sin conexión y ejemplos de widgets verificados desde un clon limpio.

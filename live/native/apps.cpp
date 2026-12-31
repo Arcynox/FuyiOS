@@ -2066,7 +2066,7 @@ int main(int argc, char **argv) {
     } else if (cmd == "fuyi-bienvenida") {
         static bienvenida::Welcome welcome;
         welcome.show(args==Strings{"--instalar"}, args==Strings{"--retomar"});
-        on(win,"destroy",[] { if (usable()) g_file_set_contents((conf+"bienvenida").c_str(),"1",1,nullptr); });
+        on(win,"destroy",[] { if (!welcome.pending && usable()) g_file_set_contents((conf+"bienvenida").c_str(),"1",1,nullptr); });
     } else if (cmd == "fuyi-iconos") {
         static iconos::Galeria galeria;
         galeria.abrir();

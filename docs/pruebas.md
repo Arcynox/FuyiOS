@@ -8,7 +8,8 @@ Los resultados corresponden a las versiones y entornos indicados. **El instalado
 
 | Recorrido | Entorno y resultado | Evidencia |
 | --- | --- | --- |
-| Sesión Live | Escritorio y aplicaciones de la 0.9.81 en QEMU sin disco de destino | [Galería](galeria.md) |
+| Sesión Live | Escritorio y aplicaciones de la 0.9.84 en QEMU sin disco de destino | [Galería](galeria.md) |
+| Recuperación de aplicaciones | 0.9.85, corte simulado, reintento en GTK y asociaciones reales de GIO en una cuenta de prueba simulada | [Instalador](../tests/instalacion.py) · [Bienvenida](../tests/tienda.cpp) |
 | Instalación BIOS | 0.9.74, disco virtual vacío, sin red | [Informe BIOS](pruebas-0.9.74.md) |
 | Instalación UEFI | 0.9.81, KVM y OVMF, disco VirtIO de 32 GiB, reinicio sin ISO | [Informe UEFI y tiempos](pruebas-0.9.81.md) |
 | Cuenta y archivos | 0.9.80, contraseña, manejo de errores y persistencia tras reiniciar | [Primer inicio](pruebas-0.9.80.md) |

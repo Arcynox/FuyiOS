@@ -23,7 +23,7 @@
   <a href="CONTRIBUTING.md">Contribuir</a>
 </p>
 
-![FuyiOS 0.9.81 con el Fitz Roy de fondo, Harbour, reloj y widgets de escritorio](docs/estado/0.9.81/escritorio.png)
+![FuyiOS 0.9.84 con la carpeta Patagonia abierta sobre el amanecer de Junín](docs/estado/0.9.84/escritorio.png)
 
 FuyiOS está pensado para quienes quieren usar Linux sin depender de la terminal. Podés buscar un ajuste por lo que querés hacer, elegir las aplicaciones que abren tus archivos y automatizar tareas desde el escritorio.
 
@@ -36,7 +36,7 @@ FuyiOS está pensado para quienes quieren usar Linux sin depender de la terminal
 
 | [Apps Lib](docs/guia.md#apps-lib-y-atajos) | [Creator](docs/guia.md#flujos-de-creator) |
 | --- | --- |
-| [![Catálogo de Apps Lib con categorías y aplicaciones destacadas](docs/estado/0.9.81/tienda.png)](docs/estado/0.9.81/tienda.png) | [![Flujo de Creator para preparar imágenes para la web](docs/estado/0.9.81/creator.png)](docs/estado/0.9.81/creator.png) |
+| [![Catálogo de Apps Lib con categorías y aplicaciones destacadas](docs/estado/0.9.84/tienda.png)](docs/estado/0.9.84/tienda.png) | [![Flujo de Creator para preparar imágenes para la web](docs/estado/0.9.84/creator.png)](docs/estado/0.9.84/creator.png) |
 | Explorá el catálogo, consultá el origen de cada app y elegí con qué programa abrir tus documentos. | Combiná acciones para reducir fotos, convertirlas a WebP y ejecutar el flujo desde el menú de Archivos. |
 
 - **Buscar.** Pulsá <kbd>Super</kbd> + <kbd>Espacio</kbd> y escribí `bajar el volumen` para abrir Sonido. Super suele ser la tecla con el símbolo de Windows.
@@ -45,7 +45,7 @@ FuyiOS está pensado para quienes quieren usar Linux sin depender de la terminal
 
 ## Probalo en una máquina virtual
 
-**Código fuente 0.9.84** · [Cambios de la versión](CHANGELOG.md) · [Prueba de instalación UEFI](docs/pruebas-0.9.81.md)
+**Código fuente 0.9.85** · [Cambios de la versión](CHANGELOG.md) · [Prueba de instalación UEFI](docs/pruebas-0.9.81.md)
 
 Las capturas y las pruebas de instalación corresponden a versiones anteriores. Para obtener la ISO de esta versión, construí la imagen en Linux amd64. Reservá al menos 25 GB libres, 4 GB de memoria para QEMU y conexión para el primer armado. Antes de empezar, instalá las [dependencias](docs/guia.md#probar-la-iso).
 
@@ -55,7 +55,7 @@ cd FuyiOS
 make iso && make verificar && make probar
 ```
 
-La imagen queda en `dist/FuyiOS-0.9.84-amd64.iso`. QEMU arranca sin conectar los discos del equipo. Consultá la [guía de construcción](docs/construccion.md) para probar UEFI, ajustar la resolución o diagnosticar un fallo.
+La imagen queda en `dist/FuyiOS-0.9.85-amd64.iso`. QEMU arranca sin conectar los discos del equipo. Consultá la [guía de construcción](docs/construccion.md) para probar UEFI, ajustar la resolución o diagnosticar un fallo.
 
 | Entorno | Alcance de las pruebas |
 | --- | --- |

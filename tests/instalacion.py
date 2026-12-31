@@ -106,6 +106,41 @@ with tempfile.TemporaryDirectory() as tmp:
         assert route("/etc/os-release").read_text()=="IMAGE_ID=installed\n"
         assert route("/etc/apt/sources.list").read_text()=="fuentes de prueba"
 
+    # Cada inicio usa un proceso nuevo para no reutilizar la caché de GIO.
+    # Simulamos la cuenta y dpkg, pero resolvemos los .desktop con GIO real.
+    login = """
+import sys
+from pathlib import Path
+from unittest.mock import patch
+from live.instalar import equipo
+from gi.repository import Gio
+equipo.DATA = Path(sys.argv[1])
+equipo.INSTALLED = Path(sys.argv[2])
+resolve = equipo.choices
+with patch.object(equipo.os, "getuid", return_value=1001), patch.object(
+        equipo.os, "geteuid", return_value=1001), patch.object(
+        equipo, "choices", side_effect=lambda keys: resolve(keys, equipo.DATA)), patch.object(
+        equipo.subprocess, "run") as query:
+    query.return_value.stdout = sys.argv[3].encode()
+    result = equipo.main(["inicio"])
+    for app in resolve(sys.argv[4:], equipo.DATA):
+        for mime in equipo.MIMES.get(app.role, ()):
+            assert Gio.AppInfo.get_default_for_type(mime, False).get_id() == app.desktop
+    sys.exit(result)
+"""
+    def first_login(status, expected):
+        return subprocess.run([sys.executable, "-c", login, str(share), str(marker),
+                               status, *expected]).returncode
+
+    assert first_login("", basic) == 12
+    for app in extended:
+        if app.role != "extra":
+            (apps/app.desktop).write_text(f"[Desktop Entry]\nType=Application\nName={app.key}\nExec=/bin/true %U\n")
+    # Si falta sólo el extra, tampoco aplicar preferencias parciales.
+    assert first_login("", basic) == 12
+    assert first_login("installed", keys) == 0
+    assert (marker.parent/"1001").read_text().splitlines() == keys
+
     cal = SimpleNamespace(globalstorage=Mock(), utils=Mock())
     with patch.dict(sys.modules,libcalamares=cal):
         job = importlib.import_module("live.instalar.cal_module")

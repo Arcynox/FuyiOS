@@ -466,6 +466,17 @@ int main(int argc, char **argv) {
     assert(!gtk_widget_get_visible(welcome.footer) && hasLabel(welcome.review,"FuyiOS quedó instalado"));
     assert(!gtk_window_get_default_widget(GTK_WINDOW(win)));
     gtk_widget_destroy(win);
+    bienvenida::Welcome retry;
+    retry.show(false,true);
+    gtk_widget_show_all(win);
+    assert(retry.pending && retry.step==3);
+    for (int code : {12, 13, 126, 1}) {
+        retry.finish(code);
+        assert(retry.pending && retry.step==3);
+    }
+    retry.finish(0);
+    assert(!retry.pending);
+    gtk_widget_destroy(win);
     bienvenida::Welcome incomplete;
     incomplete.show();
     gtk_widget_show_all(win);

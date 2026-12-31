@@ -1,5 +1,13 @@
 # Historial de FuyiOS
 
+## 0.9.85 · 2026-12-31
+
+### Primer inicio y galería
+
+- **Bienvenida** Si cerrás la recuperación con descargas pendientes, podés retomarla al volver a entrar. Al aplicar la selección o elegir expresamente ir al escritorio, el aviso deja de aparecer.
+- **Pruebas** Simulamos un corte de red y comprobamos con GIO que se conservan las asociaciones anteriores mientras falten aplicaciones y que se aplican las elegidas al completar la instalación.
+- **Galería** Seis [capturas de la sesión Live 0.9.84](docs/galeria.md) muestran Archivos, Apps Lib, Creator, Centro de control, Bienvenida e Inicio.
+
 ## 0.9.84 · 2026-12-31
 
 ### Apps Lib y aplicaciones del sistema

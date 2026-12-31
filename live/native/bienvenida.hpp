@@ -81,6 +81,8 @@ struct Welcome {
     vector<W> pages;
     int step = 0;
     bool system = false;
+    // Cerrar una recuperación pendiente no confirma la selección.
+    bool pending = false;
     gint64 startTime = 0;
     double progress = 1;
 
@@ -173,6 +175,7 @@ struct Welcome {
         gtk_widget_set_sensitive(body,true);
         busy = false;
         if (code==0 || (system && code==12)) {
+            pending = false;
             step = 0;
             string detail = system ? "Al reiniciar, quitá el medio de instalación cuando se indique. " :
                 "Buscá tus apps con Super + Espacio. Podés cambiar tus elecciones en Apps Lib.";
@@ -318,6 +321,7 @@ struct Welcome {
     }
 
     void show(bool install = false, bool resume = false) {
+        pending = resume;
         window("Te damos la bienvenida a FuyiOS", 710, 550);
         style(win, "welcome");
         auto header = add(body, box(false, 8));
@@ -390,7 +394,7 @@ struct Welcome {
         gtk_widget_set_halign(actions, GTK_ALIGN_CENTER);
         gtk_box_set_homogeneous(GTK_BOX(actions),true);
         customize = add(actions, button("Elegir aplicaciones", [this] { system=false; page(1); }),true);
-        desktop = add(actions, button(installedSystem() ? "Ir al escritorio" : "Probar FuyiOS", [] { gtk_window_close(GTK_WINDOW(win)); }),true);
+        desktop = add(actions, button(installedSystem() ? "Ir al escritorio" : "Probar FuyiOS", [this] { pending=false; gtk_window_close(GTK_WINDOW(win)); }),true);
         style(desktop,"suggested-action");
         if (!installedSystem()) {
             auto advanced = add(intro,box(false,6));
