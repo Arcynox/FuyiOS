@@ -1,0 +1,16 @@
+{
+  "votos": [
+    0,
+    0,
+    1,
+    2,
+    4
+  ],
+  "odrs": "org.zulip.Zulip",
+  "autor": "Kandra Labs, Inc.",
+  "licencia": "Apache-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/zulip/Zulip/bae4f68f7e08c37a990363107b1be8ef/screenshots/image-1_752x513@1.png",
+    "https://dl.flathub.org/media/org/zulip/Zulip/bae4f68f7e08c37a990363107b1be8ef/screenshots/image-2_752x513@1.png"
+  ]
+}

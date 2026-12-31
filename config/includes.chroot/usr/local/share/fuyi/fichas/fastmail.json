@@ -1,0 +1,16 @@
+{
+  "votos": [
+    6,
+    1,
+    3,
+    1,
+    11
+  ],
+  "odrs": "com.fastmail.Fastmail",
+  "autor": "Fastmail",
+  "licencia": "LicenseRef-proprietary=https://www.fastmail.com/policies/terms-of-service/",
+  "capturas": [
+    "https://dl.flathub.org/media/com/fastmail/Fastmail/3270a7f7d2080c56453c5b79d92a9c91/screenshots/image-1_752x553@1.png",
+    "https://dl.flathub.org/media/com/fastmail/Fastmail/3270a7f7d2080c56453c5b79d92a9c91/screenshots/image-2_752x553@1.png"
+  ]
+}

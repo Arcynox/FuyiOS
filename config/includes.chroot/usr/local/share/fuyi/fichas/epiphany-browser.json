@@ -1,0 +1,16 @@
+{
+  "votos": [
+    79,
+    65,
+    62,
+    61,
+    81
+  ],
+  "odrs": "org.gnome.Epiphany",
+  "autor": "The GNOME Project",
+  "licencia": "GPL-3.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/org/gnome/Epiphany/29574b7afd021466488755779dcae5e4/screenshots/image-1_752x557@1.png",
+    "https://screenshots.debian.net/screenshot/epiphany-browser/22355"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "votos": [
+    7,
+    9,
+    7,
+    7,
+    29
+  ],
+  "odrs": "com.vscodium.codium",
+  "autor": "The VSCodium team",
+  "licencia": "MIT",
+  "capturas": [
+    "https://dl.flathub.org/media/com/vscodium/codium/e0a5c354f394516c7d99300ed5e4fd4a/screenshots/image-1_752x506@1.png",
+    "https://dl.flathub.org/media/com/vscodium/codium/e0a5c354f394516c7d99300ed5e4fd4a/screenshots/image-2_752x506@1.png"
+  ]
+}

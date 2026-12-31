@@ -1,0 +1,16 @@
+{
+  "votos": [
+    87,
+    24,
+    24,
+    24,
+    289
+  ],
+  "odrs": "org.blender.Blender",
+  "autor": "Blender Foundation",
+  "licencia": "GPL-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/blender/Blender/01beb69fc29f78483cfd73d724fc8fc8/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/org/blender/Blender/01beb69fc29f78483cfd73d724fc8fc8/screenshots/image-2_752x423@1.png"
+  ]
+}

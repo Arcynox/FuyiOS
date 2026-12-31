@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-XFCE-Helper
+Name=Navegador de Apps Lib
+Icon=web-browser
+X-XFCE-Category=WebBrowser
+X-XFCE-Commands=/usr/local/bin/fuyi-tienda --web;
+X-XFCE-CommandsWithParameter=/usr/local/bin/fuyi-tienda --web "%s";

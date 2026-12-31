@@ -1,0 +1,16 @@
+{
+  "votos": [
+    134,
+    48,
+    39,
+    73,
+    434
+  ],
+  "odrs": "org.gimp.GIMP",
+  "autor": "The GIMP team",
+  "licencia": "GPL-3.0+ AND LGPL-3.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-2_752x410@1.png"
+  ]
+}

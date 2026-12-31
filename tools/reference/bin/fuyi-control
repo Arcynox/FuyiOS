@@ -1,0 +1,151 @@
+#!/usr/bin/python3
+"""Centro de control para la sesión Live."""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, GLib
+from fuyi_ui import GlassWindow, fit, original
+
+NOTIFY = ["xfconf-query", "-c", "xfce4-notifyd", "-p", "/do-not-disturb"]
+SINK = "@DEFAULT_SINK@"
+
+
+def command(args):
+    return subprocess.check_output(args, text=True, timeout=2, stderr=subprocess.DEVNULL,
+                                   env=dict(os.environ, LC_ALL="C")).strip()
+
+
+def resources():
+    memory = {line.split(":")[0]: int(line.split()[1])
+              for line in Path("/proc/meminfo").read_text().splitlines()}
+    disk = shutil.disk_usage(Path.home())
+    return [("Memoria", memory["MemTotal"]-memory["MemAvailable"], memory["MemTotal"], 1024**2),
+            ("Espacio de la sesión", disk.used, disk.total, 1024**3)]
+
+
+class Control(GlassWindow):
+    def __init__(self):
+        super().__init__(title="Centro de control · FuyiOS")
+        self.set_icon_name("preferences-system")
+        if pix := original("settings"):
+            self.set_icon(pix)
+        fit(self, 510, 450)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin=20)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.add(box)
+        self.add(scroll)
+        self.message = Gtk.Label(xalign=0, wrap=True)
+        quick = Gtk.Box(homogeneous=True, spacing=10)
+        box.add(quick)
+        self.mute = Gtk.Button()
+        self.quiet = Gtk.Button()
+        for button, action in [(self.mute, self.toggle_sound), (self.quiet, self.toggle_quiet)]:
+            quick.add(button)
+            button.connect("clicked", self.change, action)
+        self.sync()
+        grid = Gtk.Grid(column_spacing=10, row_spacing=8, column_homogeneous=True)
+        box.add(grid)
+        for i, (name, icon, target) in enumerate([
+            ("Sonido", "audio-volume-high", "pavucontrol"),
+            ("Conexiones", "network-wired", "nm-connection-editor"),
+            ("Pantalla", "video-display", "xfce4-display-settings"),
+            ("Avisos", "preferences-system-notifications", "xfce4-notifyd-config"),
+            ("Personalizar", "preferences-desktop-wallpaper", "fuyi-fondo --elegir"),
+            ("Ajustes", "preferences-system", "xfce4-settings-manager"),
+            ("Procesos", "utilities-system-monitor", "xfce4-taskmanager"),
+            ("Novedades", "document-open-recent", "fuyi-novedades"),
+            ("Actualizaciones", "system-software-update", "fuyi-actualizaciones"),
+        ]):
+            button = Gtk.Button(label=name, always_show_image=True)
+            key = {"preferences-desktop-wallpaper": "wall", "document-open-recent": "novedades",
+                   "system-software-update": "actualizaciones"}.get(icon, icon)
+            pix = original(key, 16)
+            button.set_image(Gtk.Image.new_from_pixbuf(pix) if pix else
+                             Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.BUTTON))
+            button.connect("clicked", self.open_tool, target)
+            grid.attach(button, i%2, i//2, 1, 1)
+        # Mantener el orden y el foco al pasar de una a dos columnas.
+        actions = sorted(grid.get_children(), key=lambda b: (
+            grid.child_get_property(b, "top-attach"), grid.child_get_property(b, "left-attach")))
+        self.columns = 2
+        def reflow(_, area):
+            cols = 1 if area.width < 440 else 2
+            if cols == self.columns:
+                return
+            self.columns = cols
+            quick.set_orientation(Gtk.Orientation.VERTICAL if cols == 1 else Gtk.Orientation.HORIZONTAL)
+            for i, action in enumerate(actions):
+                grid.child_set_property(action, "left-attach", i % cols)
+                grid.child_set_property(action, "top-attach", i // cols)
+        self.connect("size-allocate", reflow)
+        self.meters = []
+        for _ in range(2):
+            meter = Gtk.ProgressBar(show_text=True)
+            self.meters.append(meter)
+            box.add(meter)
+        box.add(self.message)
+        self.timer = None
+        self.connect("map", self.resume)
+        self.connect("unmap", self.pause)
+
+    def resume(self, *_):
+        if self.timer is None:
+            self.refresh()
+            self.timer = GLib.timeout_add_seconds(4, self.refresh)
+
+    def pause(self, *_):
+        if self.timer is not None:
+            GLib.source_remove(self.timer)
+            self.timer = None
+
+    def refresh(self):
+        for meter, (name, used, total, unit) in zip(self.meters, resources()):
+            meter.set_fraction(used/total)
+            meter.set_text(f"{name}    {used/unit:.1f} de {total/unit:.1f} GiB")
+        return True
+
+    def open_tool(self, _, target):
+        try:
+            subprocess.Popen(target.split())
+            self.message.set_text("")
+        except OSError:
+            self.message.set_text("No se pudo abrir la herramienta en esta sesión.")
+
+    def sync(self):
+        try:
+            muted = command(["pactl", "get-sink-mute", SINK]).endswith("yes")
+            self.mute.set_label("Activar sonido" if muted else "Silenciar sonido")
+        except (OSError, subprocess.SubprocessError):
+            self.mute.set_label("Audio no disponible")
+            self.mute.set_sensitive(False)
+        try:
+            self.is_quiet = command(NOTIFY) == "true"
+        except (OSError, subprocess.SubprocessError):
+            self.is_quiet = False
+        self.quiet.set_label("Reanudar avisos" if self.is_quiet else "No molestar")
+
+    def toggle_sound(self):
+        command(["pactl", "set-sink-mute", SINK, "toggle"])
+
+    def toggle_quiet(self):
+        command(NOTIFY + ["-n", "-t", "bool", "-s", str(not self.is_quiet).lower()])
+
+    def change(self, _, action):
+        try:
+            action()
+            self.message.set_text("")
+        except (OSError, subprocess.SubprocessError):
+            self.message.set_text("No se pudo aplicar el ajuste. Revisá los ajustes de la sesión.")
+        self.sync()
+
+
+if __name__ == "__main__":
+    window = Control()
+    window.connect("destroy", Gtk.main_quit)
+    window.show_all()
+    Gtk.main()

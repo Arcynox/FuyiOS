@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Escritorio FuyiOS
+Comment=Elegí aplicaciones y creá atajos
+Icon=applications-other
+Exec=/usr/local/bin/fuyi-fondo
+Categories=Settings;

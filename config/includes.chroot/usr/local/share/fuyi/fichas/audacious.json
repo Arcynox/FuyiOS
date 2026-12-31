@@ -1,0 +1,16 @@
+{
+  "votos": [
+    7,
+    5,
+    0,
+    4,
+    23
+  ],
+  "odrs": "org.atheme.audacious",
+  "autor": "Audacious developers",
+  "licencia": "BSD-2-Clause",
+  "capturas": [
+    "https://dl.flathub.org/media/org/atheme/audacious/1a2174cb0c63790f9ed5e1d191c3d753/screenshots/image-1_624x351@1.png",
+    "https://dl.flathub.org/media/org/atheme/audacious/1a2174cb0c63790f9ed5e1d191c3d753/screenshots/image-2_624x351@1.png"
+  ]
+}

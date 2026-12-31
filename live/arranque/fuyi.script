@@ -1,0 +1,37 @@
+Window.SetBackgroundTopColor(0.045, 0.085, 0.16);
+Window.SetBackgroundBottomColor(0.070, 0.145, 0.26);
+cx = Window.GetWidth() / 2;
+cy = Window.GetHeight() / 2;
+logo = Sprite(Image("monte.png"));
+logo.SetPosition(cx - 60, cy - 94, 1);
+name = Image.Text("FuyiOS", 1, 1, 1, 1, "Sans Bold 22");
+title = Sprite(name);
+title.SetPosition(cx - name.GetWidth()/2, cy + 12, 1);
+
+# Pulso de actividad independiente de los avances que informa systemd.
+pulse = Sprite(Image("pulso.png"));
+phase = 0;
+fun refresh() {
+    global.phase += 0.065;
+    pulse.SetPosition(cx - 14 + 42 * Math.Sin(global.phase), cy + 78, 2);
+}
+Plymouth.SetRefreshFunction(refresh);
+
+notice = Sprite();
+fun message(text) {
+    image = Image.Text(text, 0.85, 0.91, 1);
+    notice.SetImage(image);
+    notice.SetPosition(cx - image.GetWidth()/2, cy + 110, 3);
+    notice.SetOpacity(1);
+}
+fun password(prompt, bullets) {
+    dots = "";
+    for (i = 0; i < bullets; i++) dots += "*";
+    message(prompt + " " + dots);
+}
+fun question(prompt, entry) { message(prompt + " " + entry); }
+fun normal() { notice.SetOpacity(0); }
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetMessageFunction(message);

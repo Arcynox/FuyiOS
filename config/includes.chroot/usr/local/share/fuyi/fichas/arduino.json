@@ -1,0 +1,15 @@
+{
+  "votos": [
+    10,
+    4,
+    2,
+    8,
+    20
+  ],
+  "odrs": "cc.arduino.IDE2",
+  "autor": "Arduino SA",
+  "licencia": "AGPL-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/cc/arduino/IDE2/df1a683eb169923719d432ed89c58ff4/screenshots/image-1_752x590@1.png"
+  ]
+}

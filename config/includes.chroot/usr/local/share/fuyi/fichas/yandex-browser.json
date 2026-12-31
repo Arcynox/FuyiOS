@@ -1,0 +1,15 @@
+{
+  "votos": [
+    29,
+    18,
+    10,
+    12,
+    53
+  ],
+  "odrs": "ru.yandex.Browser",
+  "autor": "Yandex",
+  "licencia": "LicenseRef-proprietary=https://yandex.ru/legal/browser_agreement",
+  "capturas": [
+    "https://dl.flathub.org/media/ru/yandex/Browser/d5898d707495f16fdba932b8c1fda825/screenshots/image-1_752x447@1.png"
+  ]
+}

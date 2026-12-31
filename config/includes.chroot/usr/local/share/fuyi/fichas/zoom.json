@@ -1,0 +1,16 @@
+{
+  "votos": [
+    108,
+    37,
+    21,
+    25,
+    31
+  ],
+  "odrs": "us.zoom.Zoom",
+  "autor": "zoom.us",
+  "licencia": "LicenseRef-proprietary",
+  "capturas": [
+    "https://dl.flathub.org/media/us/zoom/Zoom/4c27847441e36b86260f273a500acbc6/screenshots/image-1_624x367@1.png",
+    "https://dl.flathub.org/media/us/zoom/Zoom/4c27847441e36b86260f273a500acbc6/screenshots/image-2_orig.png"
+  ]
+}

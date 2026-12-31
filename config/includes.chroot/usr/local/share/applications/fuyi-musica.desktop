@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Música
+Comment=Escuchá archivos y carpetas de música
+Exec=/usr/local/bin/fuyi-musica %F
+Icon=multimedia-player
+Categories=AudioVideo;Audio;Player;
+MimeType=audio/mpeg;audio/mp4;audio/flac;audio/ogg;audio/x-wav;audio/x-opus+ogg;video/mp4;
+Keywords=álbum;artista;mp3;mp4;reproductor;

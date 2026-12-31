@@ -1,0 +1,16 @@
+{
+  "votos": [
+    2,
+    2,
+    2,
+    1,
+    12
+  ],
+  "odrs": "com.ticktick.TickTick",
+  "autor": "TickTick Team",
+  "licencia": "LicenseRef-proprietary=https://ticktick.com/tos",
+  "capturas": [
+    "https://dl.flathub.org/media/com/ticktick/TickTick/2cbb55aa3452aca5d16549732cc5dd6a/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/com/ticktick/TickTick/2cbb55aa3452aca5d16549732cc5dd6a/screenshots/image-2_752x423@1.png"
+  ]
+}

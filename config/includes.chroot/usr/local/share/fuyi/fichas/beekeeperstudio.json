@@ -1,0 +1,16 @@
+{
+  "votos": [
+    7,
+    2,
+    0,
+    4,
+    6
+  ],
+  "odrs": "io.beekeeperstudio.Studio",
+  "autor": "Beekeeper Studio, Inc",
+  "licencia": "GPL-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/io/beekeeperstudio/Studio/9e8d7faa427a3a8d8964c071bee763e5/screenshots/image-1_752x500@1.png",
+    "https://dl.flathub.org/media/io/beekeeperstudio/Studio/9e8d7faa427a3a8d8964c071bee763e5/screenshots/image-2_752x522@1.png"
+  ]
+}

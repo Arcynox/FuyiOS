@@ -1,0 +1,16 @@
+{
+  "votos": [
+    45,
+    26,
+    12,
+    34,
+    150
+  ],
+  "odrs": "com.github.johnfactotum.Foliate",
+  "autor": "John Factotum",
+  "licencia": "GPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/com/github/johnfactotum.Foliate/3a9b89536de09111f82499ca9f06ebac/screenshots/image-1_752x478@1.png",
+    "https://dl.flathub.org/media/com/github/johnfactotum.Foliate/3a9b89536de09111f82499ca9f06ebac/screenshots/image-2_752x478@1.png"
+  ]
+}

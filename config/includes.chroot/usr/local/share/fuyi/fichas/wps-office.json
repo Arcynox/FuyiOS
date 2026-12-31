@@ -1,0 +1,16 @@
+{
+  "votos": [
+    14,
+    6,
+    8,
+    13,
+    13
+  ],
+  "odrs": "com.wps.Office",
+  "autor": "Kingsoft Office Corporation",
+  "licencia": "LicenseRef-proprietary=https://www.wps.com/eula/",
+  "capturas": [
+    "https://dl.flathub.org/media/com/wps/Office/b0b5b9b000de996a850a3333cc6dd243/screenshots/image-1_752x416@1.png",
+    "https://dl.flathub.org/media/com/wps/Office/b0b5b9b000de996a850a3333cc6dd243/screenshots/image-2_752x416@1.png"
+  ]
+}

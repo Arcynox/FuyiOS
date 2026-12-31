@@ -1,0 +1,16 @@
+{
+  "votos": [
+    5,
+    7,
+    1,
+    4,
+    7
+  ],
+  "odrs": "com.jetbrains.IntelliJ-IDEA-Community",
+  "autor": "JetBrains s.r.o.",
+  "licencia": "Apache-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/com/jetbrains/IntelliJ-IDEA-Community/d23f2883505dba7d52fadec615a5a1e6/screenshots/image-1_752x526@1.png",
+    "https://dl.flathub.org/media/com/jetbrains/IntelliJ-IDEA-Community/d23f2883505dba7d52fadec615a5a1e6/screenshots/image-2_752x526@1.png"
+  ]
+}

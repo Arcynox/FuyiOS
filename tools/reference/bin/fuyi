@@ -1,0 +1,288 @@
+#!/usr/bin/python3
+import json
+import sys
+import os
+import subprocess
+import shutil
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gio, GLib
+from fuyi_ui import GlassWindow, fit, original
+
+VERSION = (Path(__file__).resolve().parents[1] / "share/fuyi/VERSION").read_text().strip()
+DEMO = os.environ.get("FUYI_DEMO") == "1"
+FILE = Path(GLib.get_user_config_dir()) / "fuyi" / "creator.json"
+
+
+def save_group(path, name, ids):
+    if not name.strip() or not ids:
+        raise ValueError("Escribí un nombre y seleccioná aplicaciones.")
+    groups = load_groups(path)
+    if name.strip() in groups:
+        raise ValueError("Ya existe un grupo con ese nombre.")
+    groups[name.strip()] = ids
+    write_groups(path, groups)
+
+
+def load_groups(path):
+    if not path.exists():
+        return {}
+    groups = json.loads(path.read_text())
+    if not isinstance(groups, dict) or not all(
+        isinstance(ids, list) and all(isinstance(i, str) for i in ids)
+        for ids in groups.values()
+    ):
+        raise ValueError("Formato de grupos inválido.")
+    return groups
+
+
+def write_groups(path, groups):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(groups, ensure_ascii=False, indent=2))
+    os.replace(tmp, path)
+
+
+def column():
+    return Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin=16)
+
+
+class Schedule:
+    """Una fuente GLib por grupo, solamente mientras esté programado."""
+    def __init__(self, launch, refresh, error):
+        self.active = {}
+        self.launch = launch
+        self.refresh = refresh
+        self.error = error
+
+    def start(self, name, minutes, repeat):
+        if minutes not in (1, 5, 15, 30, 60) or name in self.active:
+            raise ValueError("Elegí un intervalo válido para un grupo sin programar.")
+        timer = GLib.timeout_add_seconds(minutes * 60, self.fire, name)
+        self.active[name] = (timer, minutes, repeat)
+        self.refresh()
+
+    def fire(self, name):
+        _, _, repeat = self.active[name]
+        try:
+            self.launch(name)
+        except (ValueError, OSError, GLib.Error) as exc:
+            self.error(str(exc))
+            repeat = False
+        if not repeat:
+            del self.active[name]
+            self.refresh()
+        return repeat
+
+    def stop(self, name):
+        if name in self.active:
+            GLib.source_remove(self.active.pop(name)[0])
+            self.refresh()
+
+
+class Home(GlassWindow):
+    def __init__(self):
+        super().__init__(title="Creator · FuyiOS")
+        fit(self, 740, 570)
+        if pix := original("fuyi"):
+            self.set_icon(pix)
+        self.schedule = Schedule(self.execute, self.refresh, self.show_error)
+        self.connect("delete-event", self.close_requested)
+        root = column()
+        self.add(root)
+        title = Gtk.Label(xalign=0)
+        title.set_markup(f"FuyiOS {VERSION} · Sesión Live")
+        root.add(title)
+        self.tabs = Gtk.Notebook()
+        root.pack_start(self.tabs, True, True, 0)
+        self.status = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        root.add(self.status)
+        creator = self.page("Creator")
+        creator.add(Gtk.Label(label="Guardá aplicaciones para abrirlas juntas. Podés programarlas durante esta sesión.",
+                              wrap=True, xalign=0))
+        self.saved = column()
+        creator.add(self.saved)
+        self.apps = {a.get_id(): a for a in Gio.AppInfo.get_all()
+                     if a.should_show() and a.get_id() and a.get_id() != "fuyi.desktop"}
+        self.name_entry = Gtk.Entry(placeholder_text="Nombre del grupo, por ejemplo Estudio", max_length=32)
+        creator.add(self.name_entry)
+        self.button(creator, "Guardar grupo de aplicaciones", self.save)
+        self.search = Gtk.SearchEntry(placeholder_text="Buscar aplicaciones…")
+        self.bind_search(self.search, lambda: self.tabs.set_current_page(0))
+        creator.add(self.search)
+        self.choices = {}
+        for key, app in sorted(self.apps.items(), key=lambda pair: pair[1].get_name()):
+            check = Gtk.CheckButton(label=app.get_name())
+            creator.add(check)
+            self.choices[key] = check
+        self.search.connect("changed", self.filter_apps)
+        self.run(self.refresh)
+        store = self.page("Apps Lib")
+        store.add(Gtk.Label(label="Buscá programas por nombre o por tarea.", xalign=0))
+        self.button(store, "Abrir Apps Lib", lambda: subprocess.Popen(
+            [str(Path(__file__).resolve().with_name("fuyi-tienda"))]))
+        system = self.page("Sistema")
+        for label, cmd in [("Configuración", ["xfce4-settings-manager"]),
+                           ("Discos", ["gnome-disks"]), ("Fuentes", ["font-manager"]),
+                           ("Actualizaciones", ["gnome-software", "--mode=updates"])]:
+            if not DEMO and not shutil.which(cmd[0]):
+                continue
+            self.button(system, label, lambda c=cmd: subprocess.Popen(c)).set_sensitive(not DEMO)
+        system.add(Gtk.Label(label="Demo local · Accesos del sistema desactivados." if DEMO else "Sesión Live · Los cambios se pierden al reiniciar.\n"
+                             "Guardá tus archivos en una unidad externa.", xalign=0, wrap=True))
+
+    def page(self, title):
+        scroll = Gtk.ScrolledWindow()
+        self.tabs.append_page(scroll, Gtk.Label(label=title))
+        box = column()
+        scroll.add(box)
+        return box
+
+    def button(self, box, label, action):
+        button = Gtk.Button(label=label)
+        button.connect("clicked", lambda _: self.run(action))
+        box.add(button)
+        return button
+
+    def run(self, action):
+        self.status.set_text("")
+        try:
+            action()
+        except (ValueError, OSError, GLib.Error) as error:
+            self.status.set_text(str(error))
+
+    def filter_apps(self, entry):
+        for check in self.choices.values():
+            check.set_visible(entry.get_text().casefold() in check.get_label().casefold())
+
+    def execute(self, name):
+        ids = load_groups(FILE).get(name)
+        if not ids:
+            raise ValueError("El grupo ya no está disponible.")
+        self.launch(ids)
+
+    def show_error(self, message):
+        self.status.set_text(message)
+        self.present()
+
+    def close_requested(self, *_):
+        if not self.schedule.active:
+            return False
+        self.hide()
+        return True
+
+    def program(self, name):
+        dialog = Gtk.Dialog(title="Programar " + name, transient_for=self, modal=True)
+        dialog.add_buttons("Cancelar", Gtk.ResponseType.CANCEL, "Programar", Gtk.ResponseType.OK)
+        box = column()
+        dialog.get_content_area().add(box)
+        box.add(Gtk.Label(label="Abrir el grupo dentro de", xalign=0))
+        delay = Gtk.ComboBoxText()
+        for value in (1, 5, 15, 30, 60):
+            delay.append(str(value), "1 minuto" if value == 1 else f"{value} minutos")
+        delay.set_active(2)
+        box.add(delay)
+        repeat = Gtk.CheckButton(label="Repetir con este intervalo")
+        box.add(repeat)
+        box.add(Gtk.Label(label="Si cerrás Creator, sigue activo en segundo plano.\n"
+                          "Volvé a abrirlo para detener la tarea. Si repetís,\n"
+                          "algunas aplicaciones pueden abrir varias ventanas.", xalign=0))
+        dialog.show_all()
+        answer = dialog.run()
+        minutes, again = int(delay.get_active_id()), repeat.get_active()
+        dialog.destroy()
+        if answer == Gtk.ResponseType.OK:
+            self.schedule.start(name, minutes, again)
+
+    def choose(self):
+        groups = load_groups(FILE)
+        if not groups:
+            self.status.set_text("Creá tu primer grupo para usar el acceso de Archivos.")
+            self.present()
+            return
+        dialog = Gtk.Dialog(title="Abrir con Creator", transient_for=self, modal=True)
+        dialog.add_buttons("Cancelar", Gtk.ResponseType.CANCEL, "Abrir grupo", Gtk.ResponseType.OK)
+        chooser = Gtk.ComboBoxText(margin=18)
+        for name in groups:
+            chooser.append_text(name)
+        chooser.set_active(0)
+        dialog.get_content_area().add(chooser)
+        dialog.show_all()
+        answer = dialog.run()
+        name = chooser.get_active_text()
+        dialog.destroy()
+        if answer == Gtk.ResponseType.OK:
+            self.execute(name)
+        if not self.get_visible() and not self.schedule.active:
+            self.destroy()
+
+    def save(self):
+        save_group(FILE, self.name_entry.get_text(),
+                   [k for k, check in self.choices.items() if check.get_active()])
+        self.name_entry.set_text("")
+        self.search.set_text("")
+        for check in self.choices.values():
+            check.set_active(False)
+        self.refresh()
+
+    def refresh(self):
+        for child in self.saved.get_children():
+            child.destroy()
+        for name, ids in load_groups(FILE).items():
+            row = Gtk.Box(spacing=8)
+            self.saved.add(row)
+            self.button(row, "Abrir " + name, lambda keys=ids: self.launch(keys))
+            if name in self.schedule.active:
+                _, minutes, repeat = self.schedule.active[name]
+                text = "Cada" if repeat else "Una vez en"
+                row.add(Gtk.Label(label=f"{text} {minutes} min"))
+                self.button(row, "Detener", lambda key=name: self.schedule.stop(key))
+            else:
+                self.button(row, "Programar", lambda key=name: self.program(key))
+            self.button(row, "Eliminar", lambda key=name: self.remove_group(key))
+        self.saved.show_all()
+        if self.get_application() and not self.schedule.active and not self.get_visible():
+            GLib.idle_add(self.close_if_idle)
+
+    def close_if_idle(self):
+        if not self.get_visible() and not self.schedule.active:
+            self.destroy()
+        return False
+
+    def launch(self, ids):
+        for key in ids:
+            if key not in self.apps:
+                raise ValueError("Aplicación no disponible: " + key)
+            self.apps[key].launch([], None)
+
+    def remove_group(self, name):
+        self.schedule.stop(name)
+        groups = load_groups(FILE)
+        groups.pop(name, None)
+        write_groups(FILE, groups)
+        self.refresh()
+
+
+def activate(app, line):
+    windows = app.get_windows()
+    if windows:
+        window = windows[0]
+    else:
+        window = Home()
+        app.add_window(window)
+    if "--elegir" in line.get_arguments():
+        window.run(window.choose)
+    else:
+        window.show_all()
+        window.filter_apps(window.search)
+        window.present()
+    return 0
+
+
+if __name__ == "__main__":
+    app = Gtk.Application(application_id="com.arcynox.FuyiCreator",
+                          flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
+    app.connect("command-line", activate)
+    sys.exit(app.run(sys.argv))

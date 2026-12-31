@@ -1,0 +1,16 @@
+{
+  "votos": [
+    19,
+    11,
+    10,
+    16,
+    84
+  ],
+  "odrs": "com.calibre_ebook.calibre",
+  "autor": "Kovid Goyal",
+  "licencia": "GPL-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/com/calibre_ebook/calibre/b5922141dd5c5c7d01fa8336524ade0a/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/com/calibre_ebook/calibre/b5922141dd5c5c7d01fa8336524ade0a/screenshots/image-2_752x423@1.png"
+  ]
+}

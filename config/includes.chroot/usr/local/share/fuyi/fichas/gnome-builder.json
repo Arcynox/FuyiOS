@@ -1,0 +1,16 @@
+{
+  "votos": [
+    13,
+    6,
+    9,
+    11,
+    38
+  ],
+  "odrs": "org.gnome.Builder",
+  "autor": "Christian Hergert",
+  "licencia": "GPL-3.0+ and GPL-2.0+ and LGPL-3.0+ and LGPL-2.0+ and MIT",
+  "capturas": [
+    "https://dl.flathub.org/media/org/gnome/Builder/7edb893f81412b15c8073829cb6bf1e3/screenshots/image-1_752x471@1.png",
+    "https://dl.flathub.org/media/org/gnome/Builder/7edb893f81412b15c8073829cb6bf1e3/screenshots/image-2_752x617@1.png"
+  ]
+}

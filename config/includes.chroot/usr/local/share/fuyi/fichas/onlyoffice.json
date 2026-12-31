@@ -1,0 +1,16 @@
+{
+  "votos": [
+    49,
+    27,
+    39,
+    42,
+    209
+  ],
+  "odrs": "org.onlyoffice.desktopeditors",
+  "autor": "ONLYOFFICE",
+  "licencia": "AGPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/onlyoffice/desktopeditors/3760ea2b23912d02a32ae35898f66582/screenshots/image-1_752x526@1.png",
+    "https://dl.flathub.org/media/org/onlyoffice/desktopeditors/3760ea2b23912d02a32ae35898f66582/screenshots/image-2_752x526@1.png"
+  ]
+}

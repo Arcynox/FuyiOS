@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Centro de control de FuyiOS
+Type=Application
+Exec=/usr/local/bin/fuyi-control
+Icon=preferences-system
+Categories=Settings;

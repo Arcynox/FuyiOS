@@ -1,0 +1,15 @@
+{
+  "votos": [
+    2,
+    2,
+    3,
+    7,
+    12
+  ],
+  "odrs": "org.tenacityaudio.Tenacity",
+  "autor": "Tenacity Community",
+  "licencia": "GPL-2.0 and CC-BY-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/tenacityaudio/Tenacity/19996380d8c2810beb9e2eceacf05827/screenshots/image-1_752x423@1.png"
+  ]
+}

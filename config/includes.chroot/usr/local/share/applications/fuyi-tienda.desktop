@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Apps Lib
+Comment=Explorá e instalá aplicaciones en FuyiOS
+Icon=system-software-install
+Exec=/usr/local/bin/fuyi-tienda
+Categories=System;PackageManager;

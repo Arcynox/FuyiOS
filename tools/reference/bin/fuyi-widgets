@@ -1,0 +1,871 @@
+#!/usr/bin/python3
+"""Tarjetas del escritorio Live y su editor."""
+import calendar
+import unicodedata
+import operator
+import threading
+import time
+import urllib.request
+import tempfile
+from datetime import datetime
+from math import pi, sin, cos
+from pathlib import Path
+import json
+import shutil
+import sys
+import cairo
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("PangoCairo", "1.0")
+from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango, PangoCairo
+
+HOME = Path(GLib.get_user_config_dir()) / "fuyi"
+PREF = HOME / "widgets.json"
+VIEWS = Path("/usr/local/share/fuyi/vistas")
+NAMES = {"month": "Calendario", "photo": "Foto", "dial": "Reloj analógico",
+         "stats": "Recursos", "note": "Nota", "weather": "Clima", "music": "Música",
+         "agenda": "Agenda", "clock": "Hora con foto", "search": "Buscar aplicaciones",
+         "calc": "Calculadora", "convert": "Conversor", "timer": "Cronómetro"}
+CITIES = {"Buenos Aires": (-34.60, -58.38), "Córdoba": (-31.42, -64.19),
+          "Rosario": (-32.95, -60.65), "Mendoza": (-32.89, -68.84),
+          "Bariloche": (-41.13, -71.31), "Salta": (-24.78, -65.41),
+          "Ushuaia": (-54.80, -68.30), "Mar del Plata": (-38.0, -57.55)}
+EXTRA = {"weather": (140,140), "music": (292,140), "agenda": (292,140),
+         "clock": (292,140), "search": (292,54), "calc": (140,140),
+         "convert": (140,140), "timer": (140,140)}
+SIZES = dict(month=(292,140), photo=(140,140), dial=(140,140), stats=(292,140),
+             note=(292,70), edit=(136,30), **EXTRA)
+DEFAULT = dict(month=True, photo=True, dial=True, stats=True, note=False,
+               left=False, small=False, text="", image="", city="Buenos Aires",
+               events="", positions={}, follow=True, dark=False, **dict.fromkeys(EXTRA, False))
+
+WHITE = (1, 1, 1)
+INK = (.07, .09, .14)
+RED = (1, .29, .28)
+
+
+def preferences():
+    try:
+        saved = json.loads(PREF.read_text())
+        if isinstance(saved, dict):
+            return {k: saved[k] if isinstance(saved.get(k), type(v)) else v
+                    for k, v in DEFAULT.items()}
+    except (OSError, ValueError):
+        pass
+    return DEFAULT.copy()
+
+
+def layout(width, height, prefs):
+    rows = [[k for k in row if prefs[k]] for row in
+            [('month',), ('photo', 'dial'), ('stats',), ('note',)]]
+    rows = [row for row in rows if row]
+    # Unidades lógicas de 140 px con una calle de 12 px.
+    y, tiles = 0, {}
+    for row in rows:
+        h = 70 if row == ['note'] else 140
+        for i, key in enumerate(row):
+            wide = key in ('month', 'stats', 'note')
+            x = 0 if wide or prefs['left'] or len(row) > 1 else 152
+            tiles[key] = (x + i*152, y, 292 if wide else 140, h)
+        y += h + 12
+    if tiles or any(prefs[k] for k in EXTRA):
+        tiles['edit'] = (78, y, 136, 30)
+    scale = min(.86 if prefs['small'] else 1.25, width/1280,
+                (height-134)/(y+30))
+    return tiles, max(.1, scale)
+
+
+def label(cr, text, x, y, size, color, bold=False, limit=0):
+    line = PangoCairo.create_layout(cr)
+    font = Pango.FontDescription.from_string("Inter SemiBold" if bold else "Inter")
+    font.set_absolute_size(size * Pango.SCALE)
+    line.set_font_description(font)
+    line.set_text(text, -1)
+    if limit:
+        line.set_width(limit * Pango.SCALE)
+        line.set_ellipsize(Pango.EllipsizeMode.END)
+        line.set_alignment(Pango.Alignment.CENTER)
+    w, h = line.get_pixel_size()
+    if limit:
+        w = limit
+    cr.move_to(x-w/2, y-h/2)
+    cr.set_source_rgb(*color)
+    PangoCairo.show_layout(cr, line)
+
+
+def circle(cr, x, y, radius, color):
+    cr.new_path()
+    cr.set_source_rgb(*color)
+    cr.arc(x, y, radius, 0, 2*pi)
+    cr.fill()
+
+
+def month(cr, now, fg):
+    label(cr, now.strftime('%A').capitalize(), 67, 31, 15, RED, True)
+    label(cr, str(now.day), 67, 78, 60, fg)
+    label(cr, str(now.year), 67, 119, 13, fg)
+    label(cr, now.strftime('%B').upper(), 209, 17, 12, RED, True)
+    for i, d in enumerate("LMXJVSD"):
+        label(cr, d, 152+i*19, 36, 10, fg, True)
+    for j, week in enumerate(calendar.monthcalendar(now.year, now.month)):
+        for i, d in enumerate(week):
+            if d:
+                x, y = 152+i*19, 52+j*15
+                if d == now.day:
+                    circle(cr, x, y, 8, RED)
+                label(cr, str(d), x, y, 10, WHITE if d == now.day else fg, True)
+
+
+def dial(cr, now):
+    circle(cr, 70, 70, 64, WHITE)
+    for i in range(1, 61):
+        a = i*pi/30
+        if i % 5 == 0:
+            label(cr, str(i//5), 70+49*sin(a), 70-49*cos(a), 14, INK, True)
+        else:
+            circle(cr, 70+59*sin(a), 70-59*cos(a), .75, (.55, .57, .6))
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.set_source_rgb(*INK)
+    for value, length, weight in ((now.hour*5+now.minute/12, 32, 4), (now.minute, 53, 3)):
+        a = value*pi/30
+        cr.set_line_width(weight)
+        cr.move_to(70, 70)
+        cr.line_to(70+length*sin(a), 70-length*cos(a))
+        cr.stroke()
+    circle(cr, 70, 70, 4, (1, .5, .05))
+
+
+def meters():
+    mem = {s.split(':')[0]: int(s.split()[1]) for s in Path('/proc/meminfo').read_text().splitlines()}
+    disk = shutil.disk_usage(Path.home())
+    values = [('Memoria', 1-mem['MemAvailable']/mem['MemTotal']),
+              ('Espacio', disk.used/max(1, disk.total))]
+    for path in Path('/sys/class/power_supply').glob('*/capacity'):
+        try:
+            if (path.parent/'type').read_text().strip() == 'Battery':
+                values.insert(0, ('Batería', int(path.read_text())/100))
+                break
+        except (ValueError, OSError):
+            continue
+    return values
+
+
+def stats(cr, values, fg):
+    for i, (title, v) in enumerate(values):
+        cr.new_path()
+        x = 292*(i+.5)/len(values)
+        cr.set_line_width(7)
+        cr.set_source_rgba(*fg, .15)
+        cr.arc(x, 59, 36, 0, 2*pi)
+        cr.stroke()
+        cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.set_source_rgb(*((.04, .58, .33) if fg == INK else (.25, .94, .52)))
+        cr.arc(x, 59, 36, -pi/2, 2*pi*v-pi/2)
+        cr.stroke()
+        label(cr, f'{v:.0%}', x, 59, 17, fg, True)
+        label(cr, title, x, 116, 13, fg, True)
+
+
+def rounded(cr, w, h):
+    cr.new_path()
+    r = min(24, h/2)
+    for i, (x, y) in enumerate(((w-r, r), (w-r, h-r), (r, h-r), (r, r))):
+        cr.arc(x, y, r, (i-1)*pi/2, i*pi/2)
+    cr.close_path()
+
+
+def paint(cr, tiles, tint, photo, prefs, values, now, glass):
+    cr.set_operator(cairo.OPERATOR_SOURCE)
+    cr.set_source_rgba(0, 0, 0, 0)
+    cr.paint()
+    cr.set_operator(cairo.OPERATOR_OVER)
+    dark = prefs['dark']
+    fg = WHITE if dark else INK
+    # Un toque de color del paisaje sobre una base neutra.
+    base = (.11,.12,.15) if dark else (.99,.99,1)
+    tint = tuple(.84*a+.16*b for a,b in zip(base,tint))
+    for key, (x, y, w, h) in tiles.items():
+        cr.save()
+        cr.translate(x, y)
+        rounded(cr, w, h)
+        cr.clip()
+        gradient = cairo.LinearGradient(0, 0, w*.45, h)
+        for stop, mix in [(0, .10), (1, .01)]:
+            gradient.add_color_stop_rgba(stop, *(c+(1-c)*mix for c in tint), .90 if glass else 1)
+        cr.set_source(gradient)
+        cr.paint()
+        if key == 'dial':
+            cr.set_source_rgb(.09,.095,.11)
+            cr.paint()
+        if key in EXTRA:
+            extra(cr, key, prefs, photo, now, fg)
+        elif key == 'month':
+            month(cr, now, fg)
+        elif key == 'dial':
+            dial(cr, now)
+        elif key == 'photo' and photo:
+            cr.save()
+            scale = max(w/photo.get_width(), h/photo.get_height())
+            cr.scale(scale, scale)
+            Gdk.cairo_set_source_pixbuf(cr, photo, (w/scale-photo.get_width())/2,
+                                       (h/scale-photo.get_height())/2)
+            cr.paint()
+            cr.restore()
+        elif key == 'stats':
+            stats(cr, values, fg)
+        elif key == 'note':
+            label(cr, 'NOTA', 146, 19, 11, fg, True)
+            label(cr, prefs['text'] or 'Escribí una nota', 146, 44, 16, fg, limit=264)
+        else:
+            label(cr, 'Editar widgets', w/2, h/2, 13, fg, True)
+        rounded(cr, w, h)
+        cr.set_source_rgba(1, 1, 1, .38)
+        cr.set_line_width(2)
+        cr.stroke()
+        cr.restore()
+
+
+def extra(cr, key, prefs, photo, now, fg):
+    def text(string, x, y, size=14, bold=True, limit=0):
+        label(cr, string, x, y, size, fg, bold, limit)
+
+    if key == 'weather':
+        fg = WHITE
+        sky = cairo.LinearGradient(0, 0, 0, 140)
+        sky.add_color_stop_rgb(0, .10, .35, .66)
+        sky.add_color_stop_rgb(1, .36, .69, .92)
+        cr.set_source(sky)
+        cr.paint()
+        degrees, status = prefs.get('_weather', ('—°', 'Temperatura'))
+        text(prefs['city'], 70, 23, 14, True, 128)
+        text(degrees, 70, 65, 41, False)
+        text(status, 70, 105, 13)
+        text('Open-Meteo', 70, 123, 10, False)
+    elif key == 'music':
+        fg = WHITE
+        cr.set_source_rgba(.03,.03,.06,.92)
+        cr.paint()
+        circle(cr, 50, 51, 35, (.21,.22,.26))
+        circle(cr, 50, 51, 28, (.11,.12,.16))
+        circle(cr, 50, 51, 11, (.97,.36,.31))
+        circle(cr, 50, 51, 3, INK)
+        text('MÚSICA', 181, 34, 11)
+        text(prefs.get('_song','Elegir audio'), 181, 58, 16, True, 175)
+        for i, t in enumerate(('−10 s', 'Ⅱ' if prefs.get('_playing') else '▶', '+10 s')):
+            text(t, 49+97*i, 111, 16)
+    elif key == 'agenda':
+        text('AGENDA  ·  '+now.strftime('%d/%m'), 146, 21, 13)
+        for i, event in enumerate(prefs['events'].splitlines()[:3] or ['Añadir un evento']):
+            cr.set_source_rgb(*[RED, (.18,.47,1), (.07,.72,.43)][i])
+            cr.rectangle(18, 40+30*i, 4, 21)
+            cr.fill()
+            text(event, 152, 50+30*i, 14, False, 238)
+    elif key == 'clock':
+        if photo:
+            scale = max(292/photo.get_width(), 140/photo.get_height())
+            cr.save()
+            cr.scale(scale, scale)
+            Gdk.cairo_set_source_pixbuf(cr, photo, 0, (140/scale-photo.get_height())/2)
+            cr.paint()
+            cr.restore()
+        cr.set_source_rgba(0,0,0,.48)
+        cr.paint()
+        fg = WHITE
+        text(now.strftime('%A').capitalize(), 77, 85, 22, True, 145)
+        text(now.strftime('%d %b').upper(), 77, 111, 16)
+        text(now.strftime('%H:%M'), 218, 100, 35)
+    elif key == 'search':
+        circle(cr, 32, 24, 10, fg)
+        cr.set_line_width(3)
+        cr.move_to(38,31)
+        cr.line_to(45,38)
+        cr.stroke()
+        text('Buscar aplicaciones', 158, 27, 16, False)
+    elif key == 'timer':
+        text('CRONÓMETRO', 70, 25, 11)
+        text(prefs.get('_elapsed','00:00'),70,65,32)
+        text('Pausa' if prefs.get('_running') else 'Iniciar', 36, 110, 13)
+        text('Reiniciar', 100, 110, 12)
+    elif key == 'calc':
+        for i, symbol in enumerate('+-×÷'):
+            x,y = 42+56*(i%2), 42+56*(i//2)
+            circle(cr,x,y,24,(.94,.47,.08) if i%2 else (.2,.21,.25))
+            label(cr,symbol,x,y,26,WHITE)
+    elif key == 'convert':
+        text('km   ⇄   mi',70,42,19)
+        text('°C   ⇄   °F',70,74,19)
+        text('Conversor',70,112,13,False)
+
+
+def save(prefs):
+    with tempfile.NamedTemporaryFile(dir=HOME, mode='w', delete=False) as output:
+        json.dump({k: prefs[k] for k in DEFAULT}, output)
+    Path(output.name).replace(PREF)
+
+
+def photo_for(prefs):
+    for path in (prefs['image'], str(VIEWS/'Bariloche.jpg')):
+        if path:
+            try:
+                return GdkPixbuf.Pixbuf.new_from_file_at_scale(path, 480, 480, True)
+            except GLib.Error:
+                continue
+
+
+def search_key(text):
+    return ''.join(c for c in unicodedata.normalize('NFD', text.strip().casefold())
+                   if not unicodedata.combining(c))
+
+
+def system_dark():
+    return 'dark' in Gtk.Settings.get_default().get_property('gtk-theme-name').lower()
+
+
+def edit(section='gallery', target=None):
+    prefs = preferences()
+    dialog = Gtk.Dialog(title='Editar widgets')
+    dialog.add_buttons('Cancelar', Gtk.ResponseType.CANCEL, 'Guardar', Gtk.ResponseType.OK)
+    rect = (dialog.get_display().get_primary_monitor() or dialog.get_display().get_monitor(0)).get_geometry()
+    dialog.set_default_size(min(776, rect.width-50), min(670, rect.height-120))
+    style = Gtk.CssProvider()
+    style.load_from_data(b"""
+        .gallery-tile { background-image:none; background-color:alpha(@theme_fg_color,.045);
+            border:2px solid transparent; border-radius:18px; padding:9px; box-shadow:none; }
+        .gallery-tile:hover { background-color:alpha(@theme_selected_bg_color,.12); }
+        .gallery-tile:checked { border-color:#388aff; color:@theme_fg_color;
+            background-color:alpha(@theme_selected_bg_color,.10); }
+        .gallery-tile label { font-weight:600; }
+        .widget-search { border-radius:18px; padding:6px; }
+    """)
+    Gtk.StyleContext.add_provider_for_screen(dialog.get_screen(),style,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+    dialog.get_widget_for_response(Gtk.ResponseType.OK).get_style_context().add_class('suggested-action')
+    content = dialog.get_content_area()
+    content.set_spacing(10)
+    stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE,transition_duration=140)
+    switcher = Gtk.StackSwitcher(stack=stack,halign=Gtk.Align.CENTER,margin_top=10)
+    content.pack_start(switcher,False,False,0)
+    content.pack_start(stack,True,True,0)
+    gallery = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8)
+    stack.add_titled(gallery,'gallery','Biblioteca')
+    search = Gtk.SearchEntry(placeholder_text='Buscar widgets',margin_start=20,margin_end=20)
+    search.get_style_context().add_class('widget-search')
+    gallery.pack_start(search,False,False,0)
+    scroll = Gtk.ScrolledWindow()
+    scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC)
+    gallery.pack_start(scroll,True,True,0)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=10,margin=12)
+    scroll.add(box)
+    settings = Gtk.ScrolledWindow()
+    stack.add_titled(settings,'settings','Ajustes')
+    flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True,
+                       min_children_per_line=1, max_children_per_line=3, row_spacing=8, column_spacing=8)
+    box.add(flow)
+    empty = Gtk.Label(label='No se encontraron widgets',margin=24)
+    empty.set_no_show_all(True)
+    box.add(empty)
+    photo = photo_for(prefs)
+    values = meters()
+    checks = {}
+    def preview(area, cr, key):
+        w,h = SIZES[key]
+        factor = min(194/w, 100/h)
+        cr.translate((area.get_allocated_width()-w*factor)/2,(108-h*factor)/2)
+        cr.scale(factor,factor)
+        dark = system_dark() if prefs['follow'] else prefs['dark']
+        paint(cr,{key:(0,0,w,h)}, (.16,.17,.20) if dark else (.65,.84,.99),
+              photo,dict(prefs,dark=dark),values,datetime.now(),False)
+        return True
+    for key, name in NAMES.items():
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        area = Gtk.DrawingArea(width_request=196, height_request=108)
+        area.connect('draw',preview,key)
+        card.add(area)
+        button = Gtk.ToggleButton(active=prefs[key])
+        button.get_style_context().add_class('gallery-tile')
+        caption = Gtk.Label()
+        def describe(toggle, caption=caption, name=name):
+            caption.set_text(('✓  ' if toggle.get_active() else '＋  ')+name)
+        button.connect('toggled',describe)
+        describe(button)
+        card.add(caption)
+        button.add(card)
+        checks[key] = button
+        flow.add(button)
+        button.title = search_key(name)
+        button.get_accessible().set_name(name)
+    flow.set_filter_func(lambda child:search_key(search.get_text()) in child.get_child().title)
+    def filter_widgets(entry):
+        flow.invalidate_filter()
+        empty.set_visible(not any(search_key(entry.get_text()) in item.title for item in checks.values() if hasattr(item,'title')))
+    search.connect('search-changed',filter_widgets)
+    grid = Gtk.Grid(column_spacing=14,row_spacing=12,margin=20)
+    settings.add(grid)
+    for i,(k,title) in enumerate([('small','Compactos'),('left','Invertir lados'),('dark','Oscuros')]):
+        checks[k] = Gtk.CheckButton(label=title,active=prefs[k])
+        grid.attach(checks[k],i,0,1,1)
+    reset = Gtk.CheckButton(label='Restablecer posiciones')
+    grid.attach(reset,0,1,2,1)
+    checks['follow'] = Gtk.CheckButton(label='Usar tema del sistema',active=prefs['follow'])
+    grid.attach(checks['follow'],2,1,1,1)
+    checks['dark'].set_sensitive(not prefs['follow'])
+    def follow_theme(toggle):
+        prefs['follow'] = toggle.get_active()
+        checks['dark'].set_sensitive(not prefs['follow'])
+        flow.queue_draw()
+    checks['follow'].connect('toggled',follow_theme)
+    inputs = {}
+    for i,(key,title) in enumerate([('text','Nota'),('event0','Agenda 1'),('event1','Agenda 2'),('event2','Agenda 3')],2):
+        value = prefs['text'] if key=='text' else (prefs['events'].splitlines()+['']*3)[i-3]
+        entry = Gtk.Entry(text=value, max_length=100, hexpand=True)
+        entry.connect('changed',lambda e,k: checks[k].set_active(True),'note' if key=='text' else 'agenda')
+        inputs[key]=entry
+        grid.attach(Gtk.Label(label=title,xalign=0),0,i,1,1)
+        grid.attach(entry,1,i,2,1)
+    chooser = Gtk.FileChooserButton(title='Elegir foto')
+    images = Gtk.FileFilter()
+    images.add_pixbuf_formats()
+    chooser.add_filter(images)
+    if prefs['image']:
+        chooser.set_filename(prefs['image'])
+    chooser.connect('file-set',lambda *_: checks['photo'].set_active(True))
+    grid.attach(Gtk.Label(label='Foto local',xalign=0),0,6,1,1)
+    grid.attach(chooser,1,6,2,1)
+    cities = Gtk.ComboBoxText()
+    for city in CITIES:
+        cities.append(city,city)
+    cities.set_active_id(prefs['city'])
+    cities.connect('changed',lambda *_: checks['weather'].set_active(True))
+    grid.attach(Gtk.Label(label='Clima',xalign=0),0,7,1,1)
+    grid.attach(cities,1,7,2,1)
+    grid.attach(Gtk.LinkButton(uri='https://open-meteo.com/',label='Clima · Datos de Open-Meteo'),0,8,3,1)
+    def change_theme(toggle):
+        prefs['dark'] = toggle.get_active()
+        flow.queue_draw()
+    checks['dark'].connect('toggled',change_theme)
+    content.pack_start(Gtk.Label(label='Seleccioná las tarjetas y guardá. Arrastralas en el escritorio.',wrap=True),False,False,0)
+    dialog.show_all()
+    stack.set_visible_child_name(section)
+    fields = {'note': inputs['text'], 'agenda': inputs['event0'], 'weather': cities,
+              'photo': chooser, 'clock': chooser}
+    if section == 'gallery':
+        search.grab_focus()
+    else:
+        control = fields.get(target, checks['small'])
+        if isinstance(control, Gtk.FileChooserButton):
+            control.child_focus(Gtk.DirectionType.TAB_FORWARD)
+        else:
+            control.grab_focus()
+            if isinstance(control, Gtk.Entry):
+                control.select_region(0, -1)
+    def shortcut(_, event):
+        if event.state & Gdk.ModifierType.CONTROL_MASK and event.keyval == Gdk.KEY_f:
+            stack.set_visible_child_name('gallery')
+            search.grab_focus()
+            search.select_region(0, -1)
+            return True
+        if event.keyval == Gdk.KEY_Escape and search.has_focus() and search.get_text():
+            search.set_text('')
+            return True
+        return False
+    dialog.connect('key-press-event', shortcut)
+    if dialog.run() == Gtk.ResponseType.OK:
+        prefs['positions'] = {} if reset.get_active() else preferences()['positions']
+        prefs.update({k:c.get_active() for k,c in checks.items()})
+        prefs.update(text=inputs['text'].get_text(),image=chooser.get_filename() or '',
+                     city=cities.get_active_id() or 'Buenos Aires',
+                     events='\n'.join(inputs['event'+str(i)].get_text() for i in range(3)).rstrip())
+        save(prefs)
+    dialog.destroy()
+
+
+OPS = {'+':operator.add,'−':operator.sub,'×':operator.mul,'÷':operator.truediv}
+UNITS = {'km → mi':lambda x:x/1.609344,'mi → km':lambda x:x*1.609344,
+         '°C → °F':lambda x:x*1.8+32,'°F → °C':lambda x:(x-32)/1.8,
+         'kg → lb':lambda x:x/.45359237,'lb → kg':lambda x:x*.45359237}
+
+
+def calculate(key):
+    dialog = Gtk.Dialog(title=NAMES[key])
+    dialog.add_button('Cerrar',Gtk.ResponseType.CLOSE)
+    row = Gtk.Box(spacing=8,margin=16)
+    dialog.get_content_area().add(row)
+    a,b = [Gtk.Entry(width_chars=10, text='1') for _ in range(2)]
+    combo = Gtk.ComboBoxText()
+    for op in OPS if key=='calc' else UNITS:
+        combo.append_text(op)
+    combo.set_active(0)
+    result = Gtk.Label(selectable=True,margin=12)
+    dialog.get_content_area().add(result)
+    def update(*_):
+        try:
+            x = float(a.get_text().replace(',','.'))
+            op = combo.get_active_text()
+            value = OPS[op](x,float(b.get_text().replace(',','.'))) if key=='calc' else UNITS[op](x)
+            result.set_markup(f'<big><b>{value:.10g}</b></big>')
+        except (ValueError, ArithmeticError):
+            result.set_text('Revisá los valores')
+    for item in [a,combo,b] if key=='calc' else [a,combo]:
+        row.add(item)
+        item.connect('changed',update)
+    update()
+    dialog.show_all()
+    dialog.run()
+    dialog.destroy()
+
+
+def weather(city, callback):
+    lat,lon = CITIES[city]
+    url = ('https://api.open-meteo.com/v1/forecast?latitude='+str(lat)+'&longitude='+str(lon)
+           +'&current=temperature_2m,weather_code')
+    try:
+        with urllib.request.urlopen(url,timeout=7) as response:
+            data = json.loads(response.read(65536))['current']
+        code = data['weather_code']
+        status = next(label for end,label in [(0,'Despejado'),(2,'Sol y nubes'),(3,'Nublado'),
+                      (48,'Niebla'),(57,'Llovizna'),(67,'Lluvia'),(77,'Nieve'),
+                      (82,'Chaparrones'),(86,'Nieve'),(99,'Tormenta')] if code<=end)
+        result = (f"{data['temperature_2m']:.0f}°",status)
+    except (OSError,ValueError,TypeError,KeyError,StopIteration):
+        result = ('—°','Sin datos')
+    GLib.idle_add(callback,city,result)
+
+
+def positions(width,height,prefs):
+    # Reservar dos bandas laterales sin invadir la hora central.
+    base,scale = layout(width,height,prefs)
+    if not base:
+        return {},scale
+    keys = list(base)[:-1]+[k for k in EXTRA if prefs[k]]+['edit']
+    usable = height-134
+    usable = max(150,usable)
+    while True:
+        columns = 2
+        sides = [0]*columns
+        boxes = {}
+        for key in keys:
+            w,h = SIZES[key]
+            if key=='dial' and 'photo' in boxes:
+                x,y,_,_ = boxes['photo']
+                boxes[key]=(x+152*scale,y,w*scale,h*scale)
+                continue
+            order = (1,0) if key in EXTRA else (0,1)
+            col = next((i for i in order if sides[i]+h*scale <= usable),None)
+            if col is None:
+                break
+            left = bool(col%2) != prefs['left']
+            offset = 16+col//2*(292*scale+12)
+            x = offset if left else width-offset-292*scale
+            if key=='edit':
+                x += 78*scale
+            elif w==140 and not left and not (key=='photo' and prefs['dial']):
+                x += 152*scale
+            boxes[key]=(x,46+sides[col],w*scale,h*scale)
+            sides[col]+=(h+12)*scale
+        else:
+            break
+        scale *= .94
+    for key,(x,y,w,h) in boxes.items():
+        point = prefs['positions'].get(key)
+        if isinstance(point,list) and len(point)==2 and all(isinstance(n,(float,int)) and 0<=n<=1 for n in point):
+            x = point[0]*(width-w)
+            y = 46+point[1]*(usable-h)
+        boxes[key]=(round(x),round(y),round(w),round(h))
+    return boxes,scale
+
+
+def snap(value, guides, low, high):
+    closest = min(guides,key=lambda point:abs(point-value))
+    return closest if low<=closest<=high and abs(closest-value)<=7 else value
+
+
+class Tile(Gtk.Window):
+    def __init__(self,board,key):
+        super().__init__(title=NAMES.get(key,'Widgets'),decorated=False,accept_focus=False,
+                         skip_taskbar_hint=True,skip_pager_hint=True,app_paintable=True)
+        self.board,self.key = board,key
+        self.start = None
+        self.set_type_hint(Gdk.WindowTypeHint.UTILITY)
+        self.set_keep_below(True)
+        self.stick()
+        visual = self.get_screen().get_rgba_visual()
+        if visual:
+            self.set_visual(visual)
+        self.connect('draw',self.render)
+        self.add_events(Gdk.EventMask.BUTTON_PRESS_MASK | Gdk.EventMask.BUTTON_RELEASE_MASK |
+                        Gdk.EventMask.BUTTON1_MOTION_MASK)
+        self.connect('button-press-event',self.press)
+        self.connect('motion-notify-event',self.motion)
+        self.connect('button-release-event',self.release)
+
+    def place(self,box):
+        x,y,w,h = box
+        rect = self.board.rect
+        self.resize(w,h)
+        self.move(rect.x+x,rect.y+y)
+        self.realize()
+        mask = cairo.ImageSurface(cairo.FORMAT_A8,w,h)
+        cr = cairo.Context(mask)
+        rounded(cr,w,h)
+        cr.fill()
+        region = Gdk.cairo_region_create_from_surface(mask)
+        self.input_shape_combine_region(region)
+        self.shape_combine_region(None if self.is_composited() else region)
+        self.show()
+        self.queue_draw()
+
+    def render(self,widget,cr):
+        b = self.board
+        w,h = SIZES[self.key]
+        cr.scale(self.get_allocated_width()/w,self.get_allocated_height()/h)
+        paint(cr,{self.key:(0,0,w,h)},b.tint,b.photo,b.prefs,b.values,datetime.now(),self.is_composited())
+        return True
+
+    def press(self,widget,event):
+        if event.button==3:
+            menu = Gtk.Menu()
+            def remove(*_):
+                prefs = preferences()
+                prefs[self.key] = False
+                save(prefs)
+            actions = [('Biblioteca de widgets',lambda *_:self.board.open_editor()),
+                       ('Personalizar…',lambda *_:self.board.open_editor('settings', self.key))]
+            if self.key!='edit':
+                actions.append(('Quitar '+NAMES[self.key],remove))
+            for title,callback in actions:
+                item = Gtk.MenuItem(label=title)
+                item.connect('activate',callback)
+                menu.append(item)
+            self.menu = menu
+            menu.show_all()
+            menu.popup_at_pointer(event)
+        elif event.button==1:
+            self.start = event.x_root,event.y_root,*self.get_position()
+            self.moved = False
+
+    def motion(self,widget,event):
+        if not self.start:
+            return
+        sx,sy,x,y = self.start
+        dx,dy = event.x_root-sx,event.y_root-sy
+        if not self.moved and abs(dx)+abs(dy)<5:
+            return
+        if not self.moved and self.is_composited():
+            self.set_opacity(.84)
+        self.moved = True
+        rect = self.board.rect
+        w,h = self.get_size()
+        self.dest = (min(max(0,round(x+dx)-rect.x),rect.width-w),
+                     min(max(46,round(y+dy)-rect.y),rect.height-h-88))
+        # Alinear bordes y calles próximas sin perder el seguimiento del puntero.
+        tx,ty = self.dest
+        xs,ys = [16,rect.width-w-16],[46]
+        for tile in self.board.tiles.values():
+            if tile is self:
+                continue
+            a,b = tile.get_position()
+            a,b = a-rect.x,b-rect.y
+            tw,th = tile.get_size()
+            xs.extend([a,a+tw-w,a+tw+12,a-w-12])
+            ys.extend([b,b+th-h,b+th+12,b-h-12])
+        self.dest = snap(tx,xs,0,rect.width-w),snap(ty,ys,46,rect.height-h-88)
+        self.move(rect.x+self.dest[0],rect.y+self.dest[1])
+
+    def release(self,widget,event):
+        if not self.start or event.button!=1:
+            return
+        self.start = None
+        if self.moved:
+            self.set_opacity(1)
+            rect = self.board.rect
+            w,h = self.get_size()
+            x,y = self.dest
+            prefs = preferences()
+            prefs['positions'] = dict(prefs['positions'],**{self.key:[x/max(1,rect.width-w),
+                                                (y-46)/max(1,rect.height-h-134)]})
+            save(prefs)
+        else:
+            self.board.activate(self.key,event.x/self.get_allocated_width(),event.y/self.get_allocated_height())
+
+
+class Board:
+    def __init__(self):
+        self.tiles = {}
+        self.audio = None
+        self.started = None
+        self.elapsed = 0
+        self.next_weather = 0
+        self.city = None
+        self.runtime = {}
+        self.monitor = Gio.File.new_for_path(str(HOME)).monitor_directory(Gio.FileMonitorFlags.NONE,None)
+        self.monitor.connect('changed',self.changed)
+        screen = Gdk.Screen.get_default()
+        screen.connect('monitors-changed',self.reload)
+        screen.connect('composited-changed',self.reload)
+        self.reload()
+        self.theme_handler = Gtk.Settings.get_default().connect('notify::gtk-theme-name',self.reload)
+        self.source = GLib.timeout_add_seconds(10,self.tick)
+
+    def get_visible(self):
+        return any(t.get_visible() for t in self.tiles.values())
+
+    def destroy(self):
+        Gtk.Settings.get_default().disconnect(self.theme_handler)
+        self.monitor.cancel()
+        GLib.source_remove(self.source)
+        for tile in self.tiles.values():
+            tile.destroy()
+        self.tiles.clear()
+
+    def changed(self,monitor,file,other,event):
+        if any(f and f.get_basename() in ('paisaje',PREF.name) for f in (file,other)):
+            self.reload()
+
+    def reload(self,*_):
+        self.prefs = preferences()
+        if self.prefs['follow']:
+            self.prefs['dark'] = system_dark()
+        display = Gdk.Display.get_default()
+        monitor = display.get_primary_monitor() or display.get_monitor(0)
+        if not monitor:
+            return
+        self.rect = monitor.get_geometry()
+        boxes,_ = positions(self.rect.width,self.rect.height,self.prefs)
+        for key in set(self.tiles)-set(boxes):
+            self.tiles.pop(key).destroy()
+        if not self.prefs['timer'] and self.started:
+            self.activate('timer',1,0)
+        if not self.prefs['music'] and self.audio:
+            self.stop_audio()
+        color = Gdk.RGBA(.62,.85,1,1)
+        try:
+            name = Path((HOME/'paisaje').read_text().strip()).name
+        except OSError:
+            name = 'FitzRoy'
+        try:
+            color.parse((VIEWS/(name+'.color')).read_text())
+        except OSError:
+            pass
+        self.tint = (.14,.15,.18) if self.prefs['dark'] else (color.red,color.green,color.blue)
+        if getattr(self,'image',None)!=self.prefs['image']:
+            self.image = self.prefs['image']
+            self.photo = photo_for(self.prefs)
+        self.values = meters() if self.prefs['stats'] else []
+        self.prefs.update(self.runtime)
+        for key,box in boxes.items():
+            if key not in self.tiles:
+                self.tiles[key] = Tile(self,key)
+            self.tiles[key].place(box)
+        self.tick()
+
+    def update(self,key,**values):
+        self.runtime.update(values)
+        self.prefs.update(values)
+        if key in self.tiles:
+            self.tiles[key].queue_draw()
+
+    def forecast(self,city,result):
+        if city==self.city:
+            self.update('weather',_weather=result)
+
+    def tick(self):
+        now = datetime.now().replace(second=0,microsecond=0)
+        if now!=getattr(self,'minute',None):
+            self.minute = now
+            for key in ('month','dial','clock','agenda'):
+                if key in self.tiles:
+                    self.tiles[key].queue_draw()
+        if 'stats' in self.tiles:
+            self.values = meters()
+            self.tiles['stats'].queue_draw()
+        city = self.prefs['city']
+        if 'weather' in self.tiles and city in CITIES and (self.city!=city or time.monotonic()>=self.next_weather):
+            self.city = city
+            self.next_weather = time.monotonic()+1800
+            self.update('weather',_weather=('—°','Consultando…'))
+            threading.Thread(target=weather,args=(city,self.forecast),daemon=True).start()
+        return True
+
+    def open_editor(self,section='gallery',target=''):
+        GLib.spawn_async([sys.executable,__file__,'--editar',section,target])
+
+    def stopwatch(self):
+        seconds = int(self.elapsed+(time.monotonic()-self.started if self.started else 0))
+        self.update('timer',_running=bool(self.started),_elapsed='%02d:%02d'%divmod(seconds,60))
+        return bool(self.started)
+
+    def activate(self,key,x,y):
+        if key=='music':
+            self.play(x,y)
+        elif key=='timer':
+            if self.started:
+                self.elapsed += time.monotonic()-self.started
+                self.started = None
+                GLib.source_remove(self.timer)
+            elif x<.5:
+                self.started = time.monotonic()
+                self.timer = GLib.timeout_add_seconds(1,self.stopwatch)
+            if x>=.5:
+                self.elapsed = 0
+            self.stopwatch()
+        elif key in ('calc','convert'):
+            calculate(key)
+        elif key=='search':
+            GLib.spawn_async(['/usr/bin/xfce4-appfinder'])
+        elif key in ('note','agenda','weather','photo','clock'):
+            self.open_editor('settings', key)
+        elif key=='edit':
+            self.open_editor()
+        elif key=='stats':
+            GLib.spawn_async(['/usr/local/bin/fuyi-control'])
+        elif key in ('month','dial'):
+            self.open_editor('settings', key)
+
+    def stop_audio(self,error=False):
+        from gi.repository import Gst
+        self.audio.set_state(Gst.State.NULL)
+        self.audio.get_bus().remove_signal_watch()
+        self.audio = None
+        self.update('music',_playing=False,_song='Error de audio' if error else 'Elegir audio')
+
+    def play(self,x,y):
+        gi.require_version('Gst','1.0')
+        from gi.repository import Gst
+        Gst.init(None)
+        if not self.audio or y<.6:
+            chooser = Gtk.FileChooserDialog(title='Elegir audio',action=Gtk.FileChooserAction.OPEN)
+            chooser.add_buttons('Cancelar',Gtk.ResponseType.CANCEL,'Abrir',Gtk.ResponseType.OK)
+            audio = Gtk.FileFilter()
+            audio.add_mime_type('audio/*')
+            chooser.add_filter(audio)
+            path = chooser.get_filename() if chooser.run()==Gtk.ResponseType.OK else None
+            chooser.destroy()
+            if not path or 'music' not in self.tiles:
+                return
+            if self.audio:
+                self.stop_audio()
+            self.audio = Gst.ElementFactory.make('playbin')
+            self.audio.set_property('uri',Path(path).as_uri())
+            self.audio.set_property('video-sink',Gst.ElementFactory.make('fakesink'))
+            bus = self.audio.get_bus()
+            bus.add_signal_watch()
+            bus.connect('message::eos',lambda *_:self.stop_audio())
+            bus.connect('message::error',lambda *_:self.stop_audio(True))
+            self.audio.set_state(Gst.State.PLAYING)
+            self.update('music',_playing=True,_song=Path(path).stem)
+        elif 1/3<=x<=2/3:
+            resume = not self.runtime['_playing']
+            self.audio.set_state(Gst.State.PLAYING if resume else Gst.State.PAUSED)
+            self.update('music',_playing=resume)
+        else:
+            ok,pos = self.audio.query_position(Gst.Format.TIME)
+            if ok:
+                self.audio.seek_simple(Gst.Format.TIME,Gst.SeekFlags.FLUSH,max(0,pos+(-10 if x<.5 else 10)*Gst.SECOND))
+
+
+if __name__=='__main__':
+    HOME.mkdir(parents=True,exist_ok=True)
+    if '--editar' in sys.argv:
+        edit("settings" if "settings" in sys.argv else "gallery", sys.argv[3] if len(sys.argv)>3 else None)
+    else:
+        board = Board()
+        Gtk.main()

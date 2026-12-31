@@ -1,0 +1,16 @@
+{
+  "votos": [
+    2,
+    0,
+    1,
+    0,
+    3
+  ],
+  "odrs": "com.jetbrains.GoLand",
+  "autor": "JetBrains s.r.o.",
+  "licencia": "LicenseRef-proprietary=https://www.jetbrains.com/legal/#terms-and-agreements",
+  "capturas": [
+    "https://dl.flathub.org/media/com/jetbrains/GoLand/6b75572b3f6ab42588e0bbbd96f59681/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/com/jetbrains/GoLand/6b75572b3f6ab42588e0bbbd96f59681/screenshots/image-2_752x423@1.png"
+  ]
+}

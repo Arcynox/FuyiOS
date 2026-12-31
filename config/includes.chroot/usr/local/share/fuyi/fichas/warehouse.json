@@ -1,0 +1,16 @@
+{
+  "votos": [
+    1,
+    2,
+    0,
+    3,
+    33
+  ],
+  "odrs": "io.github.flattool.Warehouse",
+  "autor": "Heliguy",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/io/github/flattool.Warehouse.desktop/77cef7de9590712ed0a5bd2daf32610d/screenshots/image-1_752x412@1.png",
+    "https://dl.flathub.org/media/io/github/flattool.Warehouse.desktop/77cef7de9590712ed0a5bd2daf32610d/screenshots/image-2_orig.png"
+  ]
+}

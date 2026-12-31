@@ -1,0 +1,16 @@
+{
+  "votos": [
+    67,
+    29,
+    32,
+    25,
+    83
+  ],
+  "odrs": "thunderbird.desktop",
+  "autor": "MZLA Technologies, part of the Mozilla Foundation",
+  "licencia": "MPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/mozilla/thunderbird/5f3ac17885eb20d2e7cfd821523c2dfd/screenshots/image-1_752x470@1.png",
+    "https://dl.flathub.org/media/org/mozilla/thunderbird/5f3ac17885eb20d2e7cfd821523c2dfd/screenshots/image-2_752x470@1.png"
+  ]
+}

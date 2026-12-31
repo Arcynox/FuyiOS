@@ -1,0 +1,15 @@
+{
+  "votos": [
+    6,
+    2,
+    3,
+    0,
+    7
+  ],
+  "odrs": "org.garudalinux.firedragon",
+  "autor": "Garuda Linux",
+  "licencia": "MPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/garudalinux/firedragon/f752442c8534ac8acc7888dc913e6c1b/screenshots/image-1_752x413@1.png"
+  ]
+}

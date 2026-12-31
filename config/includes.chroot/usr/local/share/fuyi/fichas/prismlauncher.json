@@ -1,0 +1,16 @@
+{
+  "votos": [
+    36,
+    6,
+    13,
+    21,
+    275
+  ],
+  "odrs": "org.prismlauncher.PrismLauncher",
+  "autor": "Prism Launcher Contributors",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/prismlauncher/PrismLauncher/c07e5e9a6ba9aaba20f019f3d0c20efb/screenshots/image-1_752x557@1.png",
+    "https://dl.flathub.org/media/org/prismlauncher/PrismLauncher/c07e5e9a6ba9aaba20f019f3d0c20efb/screenshots/image-2_752x567@1.png"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "votos": [
+    39,
+    17,
+    18,
+    61,
+    153
+  ],
+  "odrs": "io.freetubeapp.FreeTube",
+  "autor": "FreeTube Team",
+  "licencia": "AGPL-3.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/io/freetubeapp/FreeTube/8f20617db795f3cb8b4bb925259566ca/screenshots/image-1_752x525@1.png",
+    "https://dl.flathub.org/media/io/freetubeapp/FreeTube/8f20617db795f3cb8b4bb925259566ca/screenshots/image-2_752x525@1.png"
+  ]
+}

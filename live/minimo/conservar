@@ -1,0 +1,17 @@
+live-boot live-config live-config-systemd live-tools linux-image-amd64
+xfce4 lightdm lightdm-gtk-greeter xfce4-panel xfce4-session xfwm4 xfdesktop4 xfce4-settings xfconf
+xfce4-appfinder xfce4-terminal xfce4-notifyd xfce4-cpugraph-plugin xfce4-pulseaudio-plugin
+xfce4-power-manager xfce4-power-manager-plugins xfce4-clipman xfce4-notes xfce4-screenshooter xfce4-taskmanager
+light-locker xserver-xorg x11-xserver-utils x11-xkb-utils x11-utils dbus-x11 xdg-utils xdg-user-dirs
+network-manager network-manager-applet nm-connection-editor wpasupplicant ca-certificates
+bluetooth pulseaudio pavucontrol pulseaudio-utils alsa-utils
+pkexec polkitd mate-polkit gnome-keyring libpam-gnome-keyring sudo
+python3-gi-cairo gir1.2-gtk-3.0 librsvg2-common zenity adwaita-icon-theme
+thunar thunar-volman gvfs udisks2 upower xarchiver unzip 7zip
+mousepad firefox-esr firefox-esr-l10n-es-ar ristretto parole atril
+locales tzdata fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji fonts-liberation orca
+openssh-client lsof file less psmisc usbutils pciutils wireless-regdb
+libnss-myhostname lvm2 thunar-archive-plugin gstreamer1.0-gtk3 myspell-es hunspell-en-us
+xauth nano xinit x11-session-utils
+calamares calamares-settings-debian squashfs-tools rsync grub-common os-prober dosfstools btrfs-progs ntfs-3g xfsprogs parted cryptsetup
+qt6-qpa-plugins qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtqml-workerscript

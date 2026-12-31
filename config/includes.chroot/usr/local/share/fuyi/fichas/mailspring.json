@@ -1,0 +1,15 @@
+{
+  "votos": [
+    62,
+    20,
+    21,
+    16,
+    72
+  ],
+  "odrs": "com.getmailspring.Mailspring",
+  "autor": "Mailspring",
+  "licencia": "GPL-3.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/com/getmailspring/Mailspring/d7a10b1529dd5526c6f18eefb563fde8/screenshots/image-1_752x311@1.png"
+  ]
+}

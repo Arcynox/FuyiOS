@@ -1,0 +1,114 @@
+#!/usr/bin/python3
+"""Galería de fondos de la sesión Live."""
+import csv
+from pathlib import Path
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, GdkPixbuf, GLib, Gio
+from fuyi_ui import GlassWindow, fit, original
+
+BASE = Path(__file__).resolve().parents[1]
+SHARE = BASE / "share/fuyi"
+PREF = Path(GLib.get_user_config_dir()) / "fuyi/paisaje"
+with (SHARE / "fondos.tsv").open(encoding="utf-8") as stream:
+    ITEMS = list(csv.reader(stream, delimiter="\t"))
+
+
+class Gallery(GlassWindow):
+    def __init__(self):
+        super().__init__(title="Fondos de FuyiOS")
+        fit(self, 790, 545)
+        self.set_icon_name("preferences-desktop-wallpaper")
+        if pix := original("fondos"):
+            self.set_icon(pix)
+        self.current = PREF.read_text().strip() if PREF.exists() else "FitzRoy"
+        root = Gtk.Box(orientation=1, margin=16, spacing=14)
+        self.add(root)
+        title = Gtk.Label(xalign=0)
+        title.set_markup("<big><b>Paisajes de Argentina</b></big>    ·    Fondos e ilustraciones")
+        root.add(title)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        root.pack_start(scroll, True, True, 0)
+        flow = Gtk.FlowBox(homogeneous=True, row_spacing=8, column_spacing=8,
+                           min_children_per_line=1, max_children_per_line=3,
+                           selection_mode=Gtk.SelectionMode.SINGLE)
+        scroll.add(flow)
+        selected = 0
+        for i, (file, name, place, *_) in enumerate(ITEMS):
+            if Path(file).stem == self.current:
+                selected = i
+            card = Gtk.Box(orientation=1, margin=6, spacing=4)
+            path = SHARE / "vistas" / (Path(file).stem + ".jpg")
+            card.add(Gtk.Image.new_from_file(str(path)))
+            card.add(Gtk.Label(label=name, xalign=0))
+            detail = Gtk.Label(label=place, xalign=0)
+            detail.get_style_context().add_class("dim-label")
+            card.add(detail)
+            flow.add(card)
+        bar = Gtk.Box(spacing=8)
+        self.credit = Gtk.Label(xalign=0, wrap=True, max_width_chars=40)
+        self.source = Gtk.LinkButton.new_with_label("about:blank", "Fuente")
+        self.license = Gtk.LinkButton.new_with_label("https://creativecommons.org/publicdomain/zero/1.0/deed.es", "CC0 1.0")
+        self.apply = Gtk.Button(label="Usar fondo", valign=Gtk.Align.CENTER)
+        self.apply.get_style_context().add_class("suggested-action")
+        self.apply.connect("clicked", self.install)
+        bar.pack_start(self.credit, True, True, 0)
+        for widget in [self.source, self.license, self.apply]:
+            bar.add(widget)
+        root.add(bar)
+        self.flow = flow
+        flow.connect("selected-children-changed", self.select)
+        flow.select_child(flow.get_child_at_index(selected))
+
+    def select(self, flow):
+        children = flow.get_selected_children()
+        if not children:
+            self.apply.set_sensitive(False)
+            return
+        self.index = children[0].get_index()
+        file, name, _, author, license_name, url = ITEMS[self.index]
+        self.credit.set_text(f"{name} · {author}")
+        for widget in (self.source, self.license):
+            widget.set_no_show_all(url == "-")
+            widget.set_visible(url != "-")
+        if url != "-":
+            self.source.set_uri(url)
+            self.source.set_label("Fuente")
+        active = Path(file).stem == self.current
+        self.apply.set_label("Fondo actual" if active else "Usar fondo")
+        self.apply.set_sensitive(not active)
+
+    def install(self, *_):
+        key = Path(ITEMS[self.index][0]).stem
+        self.apply.set_sensitive(False)
+        self.flow.set_sensitive(False)
+        self.apply.set_label("Aplicando…")
+        try:
+            proc = Gio.Subprocess.new([str(BASE / "bin/fuyi-fondo"), "--aplicar", key],
+                                      Gio.SubprocessFlags.NONE)
+            proc.wait_check_async(None, self.finished, key)
+        except GLib.Error:
+            self.failed()
+
+    def finished(self, proc, result, key):
+        try:
+            proc.wait_check_finish(result)
+            self.current = key
+            self.flow.set_sensitive(True)
+            self.select(self.flow)
+        except GLib.Error:
+            self.failed()
+
+    def failed(self):
+        self.flow.set_sensitive(True)
+        self.apply.set_sensitive(True)
+        self.apply.set_label("Reintentar")
+        self.credit.set_text("No se pudo cambiar el fondo en esta sesión.")
+
+
+if __name__ == "__main__":
+    gallery = Gallery()
+    gallery.connect("destroy", Gtk.main_quit)
+    gallery.show_all()
+    Gtk.main()

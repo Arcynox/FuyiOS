@@ -1,0 +1,16 @@
+{
+  "votos": [
+    6,
+    1,
+    4,
+    5,
+    7
+  ],
+  "odrs": "org.standardnotes.standardnotes",
+  "autor": "Standard Notes Ltd.",
+  "licencia": "AGPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/standardnotes/standardnotes/e44dc2f1e94c44994db2bed0f4e89c27/screenshots/image-1_752x422@1.png",
+    "https://dl.flathub.org/media/org/standardnotes/standardnotes/e44dc2f1e94c44994db2bed0f4e89c27/screenshots/image-2_752x422@1.png"
+  ]
+}

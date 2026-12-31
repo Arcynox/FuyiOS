@@ -1,0 +1,16 @@
+{
+  "votos": [
+    0,
+    1,
+    0,
+    2,
+    4
+  ],
+  "odrs": "org.xfce.ristretto",
+  "autor": "Xfce Developers",
+  "licencia": "GPL-2.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/org/xfce/ristretto/b3e8db0baf6fa0a1b11f35ae444131f3/screenshots/image-1_orig.png",
+    "https://screenshots.debian.net/screenshot/ristretto/16903"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "autor": "fastfetch-cli",
+  "licencia": "MIT",
+  "requisitos": "Conexión a Internet y unos minutos de compilación.",
+  "capturas": [
+    "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/ec3902f5083caeb3caf8484c7759f76d9cf256ad/screenshots/example1.png",
+    "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/ec3902f5083caeb3caf8484c7759f76d9cf256ad/screenshots/example2.png"
+  ]
+}

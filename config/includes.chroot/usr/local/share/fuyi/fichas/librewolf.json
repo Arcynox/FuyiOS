@@ -1,0 +1,15 @@
+{
+  "votos": [
+    12,
+    7,
+    11,
+    21,
+    125
+  ],
+  "odrs": "io.gitlab.librewolf-community",
+  "autor": "LibreWolf Community",
+  "licencia": "MPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/io/gitlab/librewolf-community/2731614d30d8e7a7dcc3e671b1b11444/screenshots/image-1_752x604@1.png"
+  ]
+}

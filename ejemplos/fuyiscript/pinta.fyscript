@@ -1,0 +1,28 @@
+# Fuyiscript experimental: app de Debian con recursos de Flathub.
+[APP_ID]
+pinta
+
+[APP_NAME]
+Pinta
+
+[APP_CATEGORY]
+Editores de fotos
+
+[APP_BIO]
+Dibujá y retocá imágenes con capas.
+
+[APP_DETAIL]
+Trabajá con capas y usá el historial para deshacer los últimos cambios.
+
+[APP_COLOR]
+#307566
+
+[APP_DEV_NAME]
+Pinta Project
+
+[APP_RECOMMENDED]
+false
+
+[INSTALL]
+apt: pinta
+flathub: com.github.PintaProject.Pinta

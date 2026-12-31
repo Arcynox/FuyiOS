@@ -1,0 +1,16 @@
+{
+  "votos": [
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "odrs": "com.opera.Opera.desktop",
+  "autor": "Opera",
+  "licencia": "LicenseRef-proprietary=https://www.opera.com/legal/eula-computers",
+  "capturas": [
+    "https://dl.flathub.org/media/com/opera/Opera/3d387d1d67cf1ddf2cbdeb45ab6614a3/screenshots/image-1_752x544@1.png",
+    "https://dl.flathub.org/media/com/opera/Opera/3d387d1d67cf1ddf2cbdeb45ab6614a3/screenshots/image-2_752x545@1.png"
+  ]
+}

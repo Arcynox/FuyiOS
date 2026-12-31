@@ -1,0 +1,15 @@
+{
+  "votos": [
+    163,
+    22,
+    11,
+    9,
+    37
+  ],
+  "odrs": "com.getpostman.Postman",
+  "autor": "Postman Inc.",
+  "licencia": "LicenseRef-proprietary=https://www.postman.com/legal/terms",
+  "capturas": [
+    "https://dl.flathub.org/media/com/getpostman/Postman/3ae58a36d99e592960a2585c259845b6/screenshots/image-1_752x470@1.png"
+  ]
+}

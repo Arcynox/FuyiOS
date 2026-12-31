@@ -1,0 +1,16 @@
+{
+  "votos": [
+    3,
+    2,
+    1,
+    1,
+    2
+  ],
+  "odrs": "com.jetbrains.PhpStorm",
+  "autor": "JetBrains s.r.o.",
+  "licencia": "LicenseRef-proprietary",
+  "capturas": [
+    "https://dl.flathub.org/media/com/jetbrains/PhpStorm/c754a3d7229fbe6c0c51588b52990c4a/screenshots/image-1_752x474@1.png",
+    "https://dl.flathub.org/media/com/jetbrains/PhpStorm/c754a3d7229fbe6c0c51588b52990c4a/screenshots/image-2_752x427@1.png"
+  ]
+}

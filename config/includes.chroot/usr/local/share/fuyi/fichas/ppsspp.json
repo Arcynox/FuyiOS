@@ -1,0 +1,16 @@
+{
+  "votos": [
+    8,
+    6,
+    5,
+    7,
+    38
+  ],
+  "odrs": "org.ppsspp.PPSSPP",
+  "autor": "Henrik Rydgård",
+  "licencia": "GPL-2.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/org/ppsspp/PPSSPP/b370c7d6386364c4ae36c71226fe9c45/screenshots/image-1_752x426@1.png",
+    "https://dl.flathub.org/media/org/ppsspp/PPSSPP/b370c7d6386364c4ae36c71226fe9c45/screenshots/image-2_752x426@1.png"
+  ]
+}

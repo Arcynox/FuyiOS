@@ -1,0 +1,16 @@
+{
+  "votos": [
+    7,
+    3,
+    3,
+    11,
+    21
+  ],
+  "odrs": "net.waterfox.waterfox",
+  "autor": "BrowserWorks",
+  "licencia": "MPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/net/waterfox/waterfox/a6a093075e3f9ba646fd9b765ac19640/screenshots/image-1_752x559@1.png",
+    "https://dl.flathub.org/media/net/waterfox/waterfox/a6a093075e3f9ba646fd9b765ac19640/screenshots/image-2_752x559@1.png"
+  ]
+}

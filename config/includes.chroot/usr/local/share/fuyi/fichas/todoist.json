@@ -1,0 +1,16 @@
+{
+  "votos": [
+    6,
+    2,
+    2,
+    0,
+    15
+  ],
+  "odrs": "com.todoist.Todoist",
+  "autor": "Doist",
+  "licencia": "LicenseRef-proprietary=https://www.todoist.com/terms-of-service",
+  "capturas": [
+    "https://dl.flathub.org/media/com/todoist/Todoist/8c340fe4fe72c89f49fb3e06a333ac58/screenshots/image-1_752x438@1.png",
+    "https://dl.flathub.org/media/com/todoist/Todoist/8c340fe4fe72c89f49fb3e06a333ac58/screenshots/image-2_752x438@1.png"
+  ]
+}

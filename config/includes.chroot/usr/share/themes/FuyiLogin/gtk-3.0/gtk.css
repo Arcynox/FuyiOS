@@ -1,0 +1,31 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+#panel_window, #panel_window menubar { background: #142136; color: white; }
+#panel_window menubar > menuitem { padding: 7px 12px; }
+#login_window {
+    background: #17253a;
+    color: #f5f8ff;
+    border: 1px solid #48607c;
+    border-radius: 18px;
+    padding: 16px;
+}
+#login_window entry, #login_window button {
+    background-image: none;
+    background-color: #2a3b53;
+    border: 1px solid #506580;
+    border-radius: 9px;
+    color: white;
+    min-height: 32px;
+    padding: 3px 12px;
+    box-shadow: none;
+    text-shadow: none;
+}
+#login_window entry { min-width: 205px; }
+#login_window button:hover { background-color: #405572; }
+#login_window #login_button { background-color: #1959c2; border-color: #629dfa; }
+#login_window #login_button:hover { background-color: #256bdc; }
+#login_window entry:focus, #login_window button:focus {
+    border-color: #8fcaff;
+    box-shadow: 0 0 0 2px #3b78bc;
+}
+#login_window #message_label { color: #ffcfbc; }

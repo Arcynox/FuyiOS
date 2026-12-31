@@ -1,0 +1,7 @@
+@define-color bar_ink white;
+@define-color bar_top rgba(34,35,38,.78);
+@define-color bar_mid rgba(14,15,18,.71);
+@define-color bar_bottom rgba(3,4,7,.73);
+@define-color bar_edge rgba(0,0,0,.48);
+@define-color bar_glint rgba(255,255,255,.18);
+@define-color bar_relief rgba(0,0,0,.58);

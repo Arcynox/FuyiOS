@@ -1,0 +1,9 @@
+{
+  "autor": "Aristocratos",
+  "licencia": "Apache-2.0",
+  "requisitos": "Conexión a Internet y unos minutos de compilación.",
+  "capturas": [
+    "https://raw.githubusercontent.com/aristocratos/btop/a1099d075fa914452366b28c67ff171e21a1f02e/Img/normal.png",
+    "https://raw.githubusercontent.com/aristocratos/btop/a1099d075fa914452366b28c67ff171e21a1f02e/Img/tty.png"
+  ]
+}

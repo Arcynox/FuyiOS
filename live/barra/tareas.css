@@ -1,0 +1,7 @@
+@define-color bar_ink #f6f8fc;
+@define-color bar_top #20252c;
+@define-color bar_mid #20252c;
+@define-color bar_bottom #20252c;
+@define-color bar_edge #20252c;
+@define-color bar_glint #363b43;
+@define-color bar_relief transparent;

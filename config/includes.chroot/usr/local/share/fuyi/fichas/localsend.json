@@ -1,0 +1,16 @@
+{
+  "votos": [
+    3,
+    2,
+    3,
+    6,
+    182
+  ],
+  "odrs": "org.localsend.localsend_app",
+  "autor": "Tien Do Nam",
+  "licencia": "Apache-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/localsend/localsend_app/a8fed0f494ad04d48ee5e053d54e3f4a/screenshots/image-1_752x551@1.png",
+    "https://dl.flathub.org/media/org/localsend/localsend_app/a8fed0f494ad04d48ee5e053d54e3f4a/screenshots/image-2_752x551@1.png"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "votos": [
+    3,
+    1,
+    4,
+    1,
+    9
+  ],
+  "odrs": "com.visualstudio.code-oss",
+  "autor": "Microsoft Corporation",
+  "licencia": "MIT",
+  "capturas": [
+    "https://dl.flathub.org/media/com/visualstudio/code-oss/8f5dced064b7148c4aedb352415f9056/screenshots/image-1_752x408@1.png"
+  ]
+}

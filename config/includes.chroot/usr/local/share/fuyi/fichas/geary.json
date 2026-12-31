@@ -1,0 +1,16 @@
+{
+  "votos": [
+    22,
+    22,
+    12,
+    35,
+    30
+  ],
+  "odrs": "org.gnome.Geary",
+  "autor": "Geary Development Team",
+  "licencia": "LGPL-2.1+",
+  "capturas": [
+    "https://dl.flathub.org/media/org/gnome/Geary/adee62328b9b1058cf378bcd1422c629/screenshots/image-1_752x369@1.png",
+    "https://dl.flathub.org/media/org/gnome/Geary/adee62328b9b1058cf378bcd1422c629/screenshots/image-2_624x409@1.png"
+  ]
+}

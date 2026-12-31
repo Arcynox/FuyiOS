@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Íconos
+Comment=Cambiá los íconos de tus aplicaciones y de Harbour
+Exec=/usr/local/bin/fuyi-iconos
+Icon=/usr/local/share/fuyi/iconos.svg
+Categories=Settings;DesktopSettings;
+Keywords=íconos;personalizar;apariencia;Harbour;

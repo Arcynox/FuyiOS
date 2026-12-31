@@ -1,0 +1,16 @@
+{
+  "votos": [
+    15,
+    9,
+    6,
+    6,
+    72
+  ],
+  "odrs": "org.darktable.Darktable",
+  "autor": "darktable developers",
+  "licencia": "GPL-3.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/org/darktable/Darktable/5bf9a1babef6a761396e74d0d980f83e/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/org/darktable/Darktable/5bf9a1babef6a761396e74d0d980f83e/screenshots/image-2_752x423@1.png"
+  ]
+}

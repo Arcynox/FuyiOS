@@ -1,0 +1,16 @@
+{
+  "votos": [
+    486,
+    106,
+    85,
+    120,
+    578
+  ],
+  "odrs": "com.valvesoftware.Steam",
+  "autor": "Valve Corporation",
+  "licencia": "LicenseRef-proprietary",
+  "capturas": [
+    "https://dl.flathub.org/media/com/valvesoftware/Steam/71bd4338705ac5f74c133bfbaacaa3d8/screenshots/image-1_752x642@1.png",
+    "https://dl.flathub.org/media/com/valvesoftware/Steam/71bd4338705ac5f74c133bfbaacaa3d8/screenshots/image-2_752x423@1.png"
+  ]
+}

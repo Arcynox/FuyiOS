@@ -1,0 +1,16 @@
+{
+  "votos": [
+    10,
+    4,
+    2,
+    4,
+    19
+  ],
+  "odrs": "com.jetbrains.PyCharm-Community",
+  "autor": "JetBrains s.r.o.",
+  "licencia": "Apache-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/com/jetbrains/PyCharm-Community/ff20aa73fef14108195fad1b64405faa/screenshots/image-1_752x526@1.png",
+    "https://dl.flathub.org/media/com/jetbrains/PyCharm-Community/ff20aa73fef14108195fad1b64405faa/screenshots/image-2_752x526@1.png"
+  ]
+}

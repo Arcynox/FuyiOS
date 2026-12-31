@@ -1,0 +1,16 @@
+{
+  "votos": [
+    10,
+    9,
+    5,
+    6,
+    22
+  ],
+  "odrs": "org.musescore.MuseScore",
+  "autor": "MuseScore Limited",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/musescore/MuseScore/b1040343a921d781b75a9371abfbf80a/screenshots/image-1_orig.png",
+    "https://dl.flathub.org/media/org/musescore/MuseScore/b1040343a921d781b75a9371abfbf80a/screenshots/image-2_752x422@1.png"
+  ]
+}

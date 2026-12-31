@@ -1,0 +1,15 @@
+{
+  "votos": [
+    6,
+    2,
+    1,
+    4,
+    13
+  ],
+  "odrs": "com.valvesoftware.SteamLink",
+  "autor": "Valve Corporation",
+  "licencia": "LicenseRef-proprietary",
+  "capturas": [
+    "https://dl.flathub.org/media/com/valvesoftware/SteamLink/21488b77fcb07df70636f07dfab3dcdd/screenshots/image-1_752x423@1.png"
+  ]
+}

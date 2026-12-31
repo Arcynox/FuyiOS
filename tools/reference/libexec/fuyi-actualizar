@@ -1,0 +1,75 @@
+#!/usr/bin/python3 -I
+"""Actualizaciones conservadoras de Debian en la capa temporal de FuyiOS."""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+APT = ["/usr/bin/apt-get", "-o", "Acquire::Retries=1", "-o", "Acquire::https::Timeout=15",
+       "-o", "Acquire::Languages=none", "-o", "APT::Get::List-Cleanup=0",
+       "-o", "Dir::Etc::sourcelist=/usr/local/share/fuyi/debian.list",
+       "-o", "Dir::Etc::sourceparts=-", "-o", "APT::Update::Error-Mode=any",
+       "-o", "Dpkg::Options::=--force-confold", "--no-remove"]
+ENV = dict(PATH="/usr/sbin:/usr/bin:/sbin:/bin", LC_ALL="C", DEBIAN_FRONTEND="noninteractive")
+MIB = 1024**2
+
+
+def run(*args):
+    return subprocess.check_output(APT + list(args), env=ENV, text=True)
+
+
+def plan(output):
+    rows = []
+    for line in output.splitlines():
+        if line.startswith(("Remv ", "Purg ")):
+            raise ValueError
+        if line.startswith("Inst "):
+            match = re.match(r"Inst (\S+) \[([^]]+)\] \((\S+)", line)
+            if not match:
+                raise ValueError
+            rows.append(match.groups())
+    digest = hashlib.sha256(json.dumps(sorted(rows)).encode()).hexdigest()
+    return dict(rows=rows, token=digest)
+
+
+def main(args):
+    if (os.geteuid() or not Path("/run/live/medium").is_dir() or len(args) != 1 or
+            not re.fullmatch(r"buscar|[a-f0-9]{64}", args[0])):
+        return 64
+    with open("/run/fuyi-apt.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if args[0] == "buscar":
+            run("update")
+        result = plan(run("-s", "upgrade"))
+        if args[0] == "buscar":
+            print(json.dumps(result))
+            return 0
+        if not result["rows"] or args[0] != result["token"]:
+            return 65
+        # En Live se copia a la capa superior incluso lo que reemplaza archivos.
+        names = [name + "=" + new for name, old, new in result["rows"]]
+        meta = subprocess.check_output(["/usr/bin/apt-cache", *APT[1:-1], "show", *names],
+                                       env=ENV, text=True)
+        sizes = re.findall(r"^Installed-Size: (\d+)$", meta, re.M)
+        archives = re.findall(r"^Size: (\d+)$", meta, re.M)
+        if min(len(sizes), len(archives)) < len(names):
+            return 65
+        needed = sum(map(int, sizes))*1024 + sum(map(int, archives)) + 256*MIB
+        if shutil.disk_usage("/").free < needed:
+            return 66
+        run("-y", "upgrade")
+        return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except BlockingIOError:
+        sys.exit(67)
+    except (ValueError, OSError, subprocess.SubprocessError):
+        sys.exit(68)

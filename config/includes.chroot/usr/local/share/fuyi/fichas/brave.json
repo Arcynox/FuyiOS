@@ -1,0 +1,16 @@
+{
+  "votos": [
+    81,
+    36,
+    40,
+    54,
+    217
+  ],
+  "odrs": "com.brave.Browser",
+  "autor": "Brave Software",
+  "licencia": "MPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/com/brave/Browser/db19c7e5edeb7cba2ef27155697b5fb4/screenshots/image-1_752x528@1.png",
+    "https://dl.flathub.org/media/com/brave/Browser/db19c7e5edeb7cba2ef27155697b5fb4/screenshots/image-2_752x475@1.png"
+  ]
+}

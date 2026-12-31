@@ -1,0 +1,16 @@
+{
+  "votos": [
+    38,
+    23,
+    26,
+    37,
+    69
+  ],
+  "odrs": "org.kde.falkon",
+  "autor": "KDE",
+  "licencia": "GPL-3.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/org/kde/falkon.desktop/ac726c93739dc3408a285916323864a5/screenshots/image-1_752x505@1.png",
+    "https://screenshots.debian.net/screenshot/falkon/24147"
+  ]
+}

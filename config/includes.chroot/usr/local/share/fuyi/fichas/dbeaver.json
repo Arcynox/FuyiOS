@@ -1,0 +1,16 @@
+{
+  "votos": [
+    9,
+    3,
+    4,
+    5,
+    28
+  ],
+  "odrs": "io.dbeaver.DBeaverCommunity",
+  "autor": "DBeaver Corporation",
+  "licencia": "Apache-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/io/dbeaver/DBeaverCommunity/ce38e92152a7fe136a1649baf40d6675/screenshots/image-1_752x406@1.png",
+    "https://dl.flathub.org/media/io/dbeaver/DBeaverCommunity/ce38e92152a7fe136a1649baf40d6675/screenshots/image-2_752x403@1.png"
+  ]
+}

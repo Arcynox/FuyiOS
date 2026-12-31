@@ -1,0 +1,122 @@
+#!/usr/bin/python3
+"""Lector local del historial de versiones de FuyiOS."""
+from pathlib import Path
+import re
+import unicodedata
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Pango
+from fuyi_ui import GlassWindow, fit, original
+
+SHARE = Path(__file__).resolve().parents[1] / "share/fuyi"
+
+
+def normalize(text):
+    return "".join(c for c in unicodedata.normalize("NFD", text.casefold())
+                   if not unicodedata.combining(c))
+
+
+def releases(text):
+    versions = {}
+    for section in text.split("\n## ")[1:]:
+        header, body = section.split("\n", 1)
+        version, date = header.split(" · ")
+        if not re.fullmatch(r"\d+\.\d+\.\d+", version) or version in versions:
+            raise ValueError(f"Versión inválida o duplicada: {version}")
+        title = re.search(r"^### (.+)$", body, re.M)
+        changes = re.findall(r"^- \*\*(.+?)\*\* (.+)$", body, re.M)
+        if not title or not changes or len(changes) != body.count("\n- "):
+            raise ValueError(f"Revisá el formato de {version}")
+        versions[version] = (date, title[1], changes, normalize(section))
+    return versions
+
+
+def label(text, size=1, bold=False):
+    widget = Gtk.Label(label=text, xalign=0, wrap=True, selectable=True)
+    widget.set_max_width_chars(46)
+    widget.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+    attrs = Pango.AttrList()
+    attrs.insert(Pango.attr_scale_new(size))
+    if bold:
+        attrs.insert(Pango.attr_weight_new(Pango.Weight.BOLD))
+    widget.set_attributes(attrs)
+    return widget
+
+
+class News(GlassWindow):
+    def __init__(self, history, current):
+        super().__init__(title="Novedades de FuyiOS")
+        fit(self, 780, 530)
+        self.set_icon_name("document-open-recent")
+        if pix := original("novedades"):
+            self.set_icon(pix)
+        self.history = history
+        self.current = current
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, margin=20)
+        self.add(root)
+        self.search = Gtk.SearchEntry(placeholder_text="Buscar una versión o una función…")
+        self.bind_search(self.search)
+        root.add(self.search)
+        columns = Gtk.Box(spacing=18)
+        root.pack_start(columns, True, True, 0)
+        self.listing = Gtk.ListBox()
+        self.listing.set_selection_mode(Gtk.SelectionMode.BROWSE)
+        sidebar = Gtk.ScrolledWindow(min_content_width=162)
+        sidebar.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        sidebar.add(self.listing)
+        columns.add(sidebar)
+        columns.add(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
+        self.scroll = Gtk.ScrolledWindow()
+        self.scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        self.detail = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=9, margin_end=14)
+        self.scroll.add(self.detail)
+        columns.pack_start(self.scroll, True, True, 0)
+        for version in history:
+            row = Gtk.ListBoxRow()
+            row.version = version
+            row.add(Gtk.Label(label=version + ("    ·    Actual" if version == current else ""),
+                              xalign=0, margin=13))
+            self.listing.add(row)
+        self.listing.connect("row-selected", self.display)
+        self.search.connect("changed", self.filter)
+        self.filter(self.search)
+
+    def filter(self, entry):
+        query = normalize(entry.get_text().strip())
+        first = None
+        for row in self.listing.get_children():
+            match = query in self.history[row.version][3]
+            row.set_no_show_all(not match)
+            row.set_visible(match)
+            if match and first is None:
+                first = row
+        if first:
+            self.listing.select_row(first)
+        self.display(self.listing, first)
+
+    def display(self, _, row):
+        for child in self.detail.get_children():
+            child.destroy()
+        if row is None:
+            self.detail.add(label("No hay versiones que coincidan con tu búsqueda."))
+        else:
+            date, title, changes, _ = self.history[row.version]
+            self.detail.add(label(f"FuyiOS {row.version}   ·   {date}", .95))
+            self.detail.add(label(title, 1.55, True))
+            for heading, content in changes:
+                self.detail.add(Gtk.Separator(margin_top=7, margin_bottom=4))
+                self.detail.add(label(heading, 1.08, True))
+                self.detail.add(label(content))
+        self.detail.show_all()
+        self.scroll.get_vadjustment().set_value(0)
+
+
+if __name__ == "__main__":
+    path = SHARE / "CHANGELOG.md"
+    if not path.exists():
+        path = Path(__file__).resolve().parents[5] / "CHANGELOG.md"
+    window = News(releases(path.read_text()), (SHARE / "VERSION").read_text().strip())
+    window.connect("destroy", Gtk.main_quit)
+    window.show_all()
+    Gtk.main()

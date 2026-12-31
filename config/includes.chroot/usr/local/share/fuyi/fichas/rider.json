@@ -1,0 +1,16 @@
+{
+  "votos": [
+    7,
+    3,
+    1,
+    1,
+    6
+  ],
+  "odrs": "com.jetbrains.Rider",
+  "autor": "JetBrains s.r.o.",
+  "licencia": "LicenseRef-proprietary=https://www.jetbrains.com/legal/docs/toolbox/user/",
+  "capturas": [
+    "https://dl.flathub.org/media/com/jetbrains/Rider/e3541cc9aca0da8cb021f785d61a0b15/screenshots/image-1_752x401@1.png",
+    "https://dl.flathub.org/media/com/jetbrains/Rider/e3541cc9aca0da8cb021f785d61a0b15/screenshots/image-2_752x403@1.png"
+  ]
+}

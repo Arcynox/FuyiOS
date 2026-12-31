@@ -1,0 +1,15 @@
+{
+  "votos": [
+    1,
+    1,
+    2,
+    2,
+    5
+  ],
+  "odrs": "org.jitsi.jitsi-meet",
+  "autor": "Jitsi Team",
+  "licencia": "Apache-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/jitsi/jitsi-meet/ebecfc2877e3402e0171cec3c3926138/screenshots/image-1_orig.png"
+  ]
+}

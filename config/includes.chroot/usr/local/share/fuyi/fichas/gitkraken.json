@@ -1,0 +1,16 @@
+{
+  "votos": [
+    8,
+    3,
+    1,
+    1,
+    7
+  ],
+  "odrs": "com.axosoft.GitKraken",
+  "autor": "Axosoft",
+  "licencia": "LicenseRef-proprietary=https://www.gitkraken.com/eula",
+  "capturas": [
+    "https://dl.flathub.org/media/com/axosoft/GitKraken/64da0b6ad9726d40440200d72866ceed/screenshots/image-1_752x402@1.png",
+    "https://dl.flathub.org/media/com/axosoft/GitKraken/64da0b6ad9726d40440200d72866ceed/screenshots/image-2_752x402@1.png"
+  ]
+}

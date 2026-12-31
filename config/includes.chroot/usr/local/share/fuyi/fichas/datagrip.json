@@ -1,0 +1,15 @@
+{
+  "votos": [
+    3,
+    0,
+    1,
+    0,
+    8
+  ],
+  "odrs": "com.jetbrains.DataGrip",
+  "autor": "JetBrains s.r.o.",
+  "licencia": "LicenseRef-proprietary=https://www.jetbrains.com/legal/docs/toolbox/user/",
+  "capturas": [
+    "https://dl.flathub.org/media/com/jetbrains/DataGrip/52504b4e9f08de72028813c3c680f762/screenshots/image-1_752x611@1.png"
+  ]
+}

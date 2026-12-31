@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+  <action>
+    <icon>/usr/local/share/fuyi/icons/fuyi.svg</icon>
+    <name>Abrir grupo de Creator…</name>
+    <unique-id>fuyi-creator-01</unique-id>
+    <command>/usr/local/bin/fuyi --elegir</command>
+    <description>Elegí un grupo de aplicaciones para abrirlo ahora</description>
+    <patterns>*</patterns>
+    <directories/><audio-files/><image-files/><other-files/><text-files/><video-files/>
+  </action>
+  <action>
+    <icon>package-x-generic</icon>
+    <name>Comprimir…</name>
+    <unique-id>fuyi-comprimir-01</unique-id>
+    <command>/usr/local/bin/fuyi-acciones comprimir %F</command>
+    <description>Creá un archivo comprimido en esta carpeta</description>
+    <patterns>*</patterns>
+    <directories/><audio-files/><image-files/><other-files/><text-files/><video-files/>
+  </action>
+  <action>
+    <icon>view-reveal-symbolic</icon>
+    <name>Vista rápida</name>
+    <unique-id>fuyi-vista-01</unique-id>
+    <command>/usr/local/bin/fuyi-acciones vista %f</command>
+    <patterns>*</patterns>
+    <image-files/><text-files/>
+  </action>
+  <action>
+    <icon>image-x-generic</icon>
+    <name>Reducir peso de imagen…</name>
+    <unique-id>fuyi-reducir-01</unique-id>
+    <command>/usr/local/bin/fuyi-acciones reducir %f</command>
+    <patterns>*</patterns>
+    <image-files/>
+  </action>
+  <action>
+    <icon>image-x-generic</icon>
+    <name>Convertir imagen…</name>
+    <unique-id>fuyi-convertir-01</unique-id>
+    <command>/usr/local/bin/fuyi-acciones convertir %f</command>
+    <description>Guardá una copia en otro formato</description>
+    <patterns>*</patterns>
+    <image-files/>
+  </action>
+  <action>
+    <icon>utilities-terminal</icon>
+    <name>Abrir terminal aquí</name>
+    <unique-id>fuyi-terminal-01</unique-id>
+    <command>/usr/local/bin/xfce4-terminal --working-directory %f</command>
+    <patterns>*</patterns>
+    <directories/>
+  </action>
+  <action>
+    <icon>edit-rename</icon>
+    <name>Renombrar archivos…</name>
+    <unique-id>fuyi-renombrar-01</unique-id>
+    <command>thunar --bulk-rename %F</command>
+    <description>Cambiá varios nombres en una sola operación</description>
+    <patterns>*</patterns>
+    <directories/><audio-files/><image-files/><other-files/><text-files/><video-files/>
+  </action>
+</actions>

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Actualizaciones de FuyiOS
+Comment=Revisá las actualizaciones disponibles para esta sesión
+Type=Application
+Exec=/usr/local/bin/fuyi-actualizaciones
+Icon=system-software-update
+Categories=Settings;System;

@@ -1,0 +1,16 @@
+{
+  "votos": [
+    11,
+    5,
+    6,
+    15,
+    126
+  ],
+  "odrs": "md.obsidian.Obsidian",
+  "autor": "Obsidian",
+  "licencia": "LicenseRef-proprietary=https://obsidian.md/eula",
+  "capturas": [
+    "https://dl.flathub.org/media/md/obsidian/Obsidian/dfa8211e78424343af3f86c029f1e8bd/screenshots/image-1_752x398@1.png",
+    "https://dl.flathub.org/media/md/obsidian/Obsidian/dfa8211e78424343af3f86c029f1e8bd/screenshots/image-2_752x863@1.png"
+  ]
+}

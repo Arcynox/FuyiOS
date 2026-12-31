@@ -1,0 +1,15 @@
+{
+  "votos": [
+    34,
+    5,
+    4,
+    5,
+    24
+  ],
+  "odrs": "rest.insomnia.Insomnia",
+  "autor": "Kong",
+  "licencia": "MIT",
+  "capturas": [
+    "https://dl.flathub.org/media/rest/insomnia/Insomnia/cf2b920ace4369f9ac04a89ad4266823/screenshots/image-1_752x422@1.png"
+  ]
+}

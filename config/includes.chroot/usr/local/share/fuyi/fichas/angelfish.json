@@ -1,0 +1,16 @@
+{
+  "votos": [
+    4,
+    0,
+    1,
+    8,
+    3
+  ],
+  "odrs": "org.kde.angelfish",
+  "autor": "KDE",
+  "licencia": "GPL-2.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/org/kde/angelfish/accd0ea993ef2d5e1398d5b412e2f993/screenshots/image-1_orig.png",
+    "https://dl.flathub.org/media/org/kde/angelfish/accd0ea993ef2d5e1398d5b412e2f993/screenshots/image-2_orig.png"
+  ]
+}

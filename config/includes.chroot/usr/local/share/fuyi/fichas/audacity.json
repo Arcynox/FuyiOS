@@ -1,0 +1,16 @@
+{
+  "votos": [
+    94,
+    25,
+    22,
+    34,
+    186
+  ],
+  "odrs": "org.audacityteam.Audacity",
+  "autor": "Muse Group",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/audacityteam/Audacity/4f611ff783630fd884cc53fd9d962407/screenshots/image-1_752x555@1.png",
+    "https://screenshots.debian.net/screenshot/audacity/23241"
+  ]
+}

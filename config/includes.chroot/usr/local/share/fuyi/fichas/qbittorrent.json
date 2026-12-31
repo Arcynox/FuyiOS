@@ -1,0 +1,16 @@
+{
+  "votos": [
+    22,
+    3,
+    10,
+    12,
+    232
+  ],
+  "odrs": "org.qbittorrent.qBittorrent",
+  "autor": "The qBittorrent Project",
+  "licencia": "GPL-3.0-or-later and OpenSSL",
+  "capturas": [
+    "https://dl.flathub.org/media/org/qbittorrent/qBittorrent/6cee0ee608af55b4fd26e6f86ae7d35e/screenshots/image-1_752x495@1.png",
+    "https://dl.flathub.org/media/org/qbittorrent/qBittorrent/6cee0ee608af55b4fd26e6f86ae7d35e/screenshots/image-2_752x495@1.png"
+  ]
+}

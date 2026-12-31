@@ -1,0 +1,16 @@
+{
+  "votos": [
+    89,
+    12,
+    20,
+    41,
+    113
+  ],
+  "odrs": "org.gnome.Calculator",
+  "autor": "The GNOME Project",
+  "licencia": "GPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/org/gnome/Calculator/e38157e4387ef6a0aef6faed3debf861/screenshots/image-2_orig.png",
+    "https://dl.flathub.org/media/org/gnome/Calculator/e38157e4387ef6a0aef6faed3debf861/screenshots/image-3_orig.png"
+  ]
+}

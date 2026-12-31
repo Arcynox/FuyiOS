@@ -1,0 +1,15 @@
+{
+  "votos": [
+    4,
+    1,
+    1,
+    3,
+    9
+  ],
+  "odrs": "com.usebruno.Bruno",
+  "autor": "Bruno",
+  "licencia": "LicenseRef-proprietary",
+  "capturas": [
+    "https://dl.flathub.org/media/com/usebruno/Bruno/44e5fedc1465875d8afb8eee8ea7fe1e/screenshots/image-1_752x478@1.png"
+  ]
+}

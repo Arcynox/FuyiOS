@@ -1,0 +1,16 @@
+{
+  "votos": [
+    9,
+    1,
+    6,
+    5,
+    93
+  ],
+  "odrs": "com.github.xournalpp.xournalpp",
+  "autor": "Xournalpp Developers",
+  "licencia": "GPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/com/github/xournalpp.xournalpp/f0516ea8c409064337376e947813ec7b/screenshots/image-1_752x395@1.png",
+    "https://dl.flathub.org/media/com/github/xournalpp.xournalpp/f0516ea8c409064337376e947813ec7b/screenshots/image-2_752x395@1.png"
+  ]
+}

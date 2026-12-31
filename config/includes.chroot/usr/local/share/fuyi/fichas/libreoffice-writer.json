@@ -1,0 +1,16 @@
+{
+  "votos": [
+    48,
+    32,
+    23,
+    35,
+    151
+  ],
+  "odrs": "org.libreoffice.LibreOffice",
+  "autor": "The Document Foundation",
+  "licencia": "MPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/libreoffice/LibreOffice/3769c6be26c9f9197365491234c3694d/screenshots/image-1_752x526@1.png",
+    "https://dl.flathub.org/media/org/libreoffice/LibreOffice/3769c6be26c9f9197365491234c3694d/screenshots/image-2_752x436@1.png"
+  ]
+}

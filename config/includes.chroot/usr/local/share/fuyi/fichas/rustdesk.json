@@ -1,0 +1,15 @@
+{
+  "votos": [
+    5,
+    1,
+    1,
+    0,
+    28
+  ],
+  "odrs": "com.rustdesk.RustDesk",
+  "autor": "RustDesk",
+  "licencia": "AGPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/com/rustdesk/RustDesk/a7278ce08030113a1ca135044d0848e7/screenshots/image-1_752x376@1.png"
+  ]
+}

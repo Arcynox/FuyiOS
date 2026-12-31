@@ -1,0 +1,28 @@
+name: Consultar sobre una versión derivada
+description: Compartí tu proyecto con Arcynox antes de publicarlo. La consulta es optativa.
+title: "[Derivada] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por compartir tu trabajo. Este hilo es público. Evitá incluir información privada.
+        Consultá la [licencia MIT](https://github.com/Arcynox/FuyiOS/blob/main/LICENSE) y la [guía de atribución](https://github.com/Arcynox/FuyiOS/blob/main/docs/atribucion.md).
+        Podés publicar sin esperar una respuesta.
+  - type: input
+    id: proyecto
+    attributes:
+      label: Nombre de la distribución o proyecto
+    validations:
+      required: true
+  - type: input
+    id: base
+    attributes:
+      label: Versión o commit de FuyiOS que usaste
+  - type: textarea
+    id: cambios
+    attributes:
+      label: ¿Qué modificaste y qué querés consultar?
+      description: Si querés, incluí un enlace público o el texto de los créditos que pensás usar.
+    validations:
+      required: true

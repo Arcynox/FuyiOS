@@ -1,0 +1,15 @@
+{
+  "votos": [
+    21,
+    3,
+    3,
+    9,
+    38
+  ],
+  "odrs": "mpv.desktop",
+  "autor": "The mpv player contributors",
+  "licencia": "GPL-2.0+ AND LGPL-2.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/io/mpv/Mpv/86274097cc75b626eca9fe6de46c1258/screenshots/image-1_752x473@1.png"
+  ]
+}

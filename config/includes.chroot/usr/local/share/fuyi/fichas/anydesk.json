@@ -1,0 +1,16 @@
+{
+  "votos": [
+    39,
+    15,
+    10,
+    12,
+    22
+  ],
+  "odrs": "com.anydesk.Anydesk",
+  "autor": "AnyDesk Software GmbH",
+  "licencia": "LicenseRef-proprietary=https://anydesk.com/en/terms",
+  "capturas": [
+    "https://dl.flathub.org/media/com/anydesk/Anydesk.desktop/9d2b34d45a046cccf8908be405ccf0b4/screenshots/image-1_752x496@1.png",
+    "https://dl.flathub.org/media/com/anydesk/Anydesk.desktop/9d2b34d45a046cccf8908be405ccf0b4/screenshots/image-2_752x579@1.png"
+  ]
+}

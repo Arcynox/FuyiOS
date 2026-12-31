@@ -1,0 +1,16 @@
+{
+  "votos": [
+    183,
+    48,
+    47,
+    33,
+    191
+  ],
+  "odrs": "com.google.Chrome",
+  "autor": "Google",
+  "licencia": "LicenseRef-proprietary",
+  "capturas": [
+    "https://dl.flathub.org/media/com/google/Chrome/dce9e7c95e2573c64ae6f119e54d8dd2/screenshots/image-1_752x438@1.png",
+    "https://dl.flathub.org/media/com/google/Chrome/dce9e7c95e2573c64ae6f119e54d8dd2/screenshots/image-2_752x438@1.png"
+  ]
+}

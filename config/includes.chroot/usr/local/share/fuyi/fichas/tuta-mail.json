@@ -1,0 +1,16 @@
+{
+  "votos": [
+    20,
+    11,
+    9,
+    7,
+    28
+  ],
+  "odrs": "com.tutanota.Tutanota",
+  "autor": "Tutao GmbH",
+  "licencia": "GPL-3",
+  "capturas": [
+    "https://dl.flathub.org/media/com/tutanota/Tutanota/678442cb9bb7b399c9dab0df9d3996d9/screenshots/image-1_752x460@1.png",
+    "https://dl.flathub.org/media/com/tutanota/Tutanota/678442cb9bb7b399c9dab0df9d3996d9/screenshots/image-2_752x460@1.png"
+  ]
+}

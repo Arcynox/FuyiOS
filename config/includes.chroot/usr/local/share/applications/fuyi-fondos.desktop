@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Fondos de FuyiOS
+Comment=Elegí un paisaje argentino o una ilustración
+Type=Application
+Icon=preferences-desktop-wallpaper
+Exec=/usr/local/bin/fuyi-fondos
+Categories=Settings;DesktopSettings;

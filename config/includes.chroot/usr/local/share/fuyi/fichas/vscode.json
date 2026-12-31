@@ -1,0 +1,15 @@
+{
+  "votos": [
+    34,
+    10,
+    12,
+    29,
+    45
+  ],
+  "odrs": "com.visualstudio.code",
+  "autor": "Microsoft Corporation",
+  "licencia": "LicenseRef-proprietary=https://code.visualstudio.com/license",
+  "capturas": [
+    "https://dl.flathub.org/media/com/visualstudio/code/b5994af81dd42d767cf17eff83281671/screenshots/image-1_752x408@1.png"
+  ]
+}

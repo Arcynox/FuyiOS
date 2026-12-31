@@ -1,0 +1,16 @@
+{
+  "votos": [
+    210,
+    79,
+    112,
+    97,
+    404
+  ],
+  "odrs": "org.telegram.desktop",
+  "autor": "Telegram FZ-LLC",
+  "licencia": "GPL-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/telegram/desktop/b664a60b167b8faad664ec5fe22480fd/screenshots/image-1_752x519@1.png",
+    "https://dl.flathub.org/media/org/telegram/desktop/b664a60b167b8faad664ec5fe22480fd/screenshots/image-2_752x470@1.png"
+  ]
+}

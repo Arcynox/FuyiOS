@@ -1,0 +1,16 @@
+{
+  "votos": [
+    11,
+    3,
+    1,
+    2,
+    4
+  ],
+  "odrs": "com.jetbrains.PyCharm-Professional",
+  "autor": "JetBrains s.r.o.",
+  "licencia": "LicenseRef-proprietary=https://www.jetbrains.com/legal/docs/toolbox/user/",
+  "capturas": [
+    "https://dl.flathub.org/media/com/jetbrains/PyCharm-Professional/3394493a7778389bc8a6528e90fe3901/screenshots/image-1_752x526@1.png",
+    "https://dl.flathub.org/media/com/jetbrains/PyCharm-Professional/3394493a7778389bc8a6528e90fe3901/screenshots/image-2_752x526@1.png"
+  ]
+}

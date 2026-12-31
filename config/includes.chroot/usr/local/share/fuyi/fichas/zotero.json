@@ -1,0 +1,16 @@
+{
+  "votos": [
+    1,
+    1,
+    2,
+    3,
+    27
+  ],
+  "odrs": "org.zotero.Zotero",
+  "autor": "Corporation for Digital Scholarship",
+  "licencia": "AGPL-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/zotero/Zotero/4be4b1c65fa65d9a812f725264f1044f/screenshots/image-1_752x479@1.png",
+    "https://dl.flathub.org/media/org/zotero/Zotero/4be4b1c65fa65d9a812f725264f1044f/screenshots/image-2_752x479@1.png"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "votos": [
+    62,
+    15,
+    16,
+    38,
+    207
+  ],
+  "odrs": "com.bitwarden.desktop",
+  "autor": "Bitwarden Inc.",
+  "licencia": "LicenseRef-proprietary=https://raw.githubusercontent.com/bitwarden/clients/refs/heads/main/LICENSE_BITWARDEN.txt",
+  "capturas": [
+    "https://dl.flathub.org/media/com/bitwarden/desktop/bffbbc246a152456af41c9135ca3ba94/screenshots/image-1_752x513@1.png"
+  ]
+}

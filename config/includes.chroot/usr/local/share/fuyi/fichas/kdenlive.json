@@ -1,0 +1,16 @@
+{
+  "votos": [
+    134,
+    41,
+    49,
+    72,
+    251
+  ],
+  "odrs": "org.kde.kdenlive",
+  "autor": "KDE",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/kde/kdenlive.desktop/7857254a05677ecb995ff77ef549db66/screenshots/image-1_752x445@1.png",
+    "https://dl.flathub.org/media/org/kde/kdenlive.desktop/7857254a05677ecb995ff77ef549db66/screenshots/image-2_752x429@1.png"
+  ]
+}

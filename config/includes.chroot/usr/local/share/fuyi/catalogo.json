@@ -1,0 +1,2527 @@
+{
+  "firefox-esr": {
+    "nombre": "Firefox",
+    "categoria": "Navegadores",
+    "descripcion": "Explorá la web y sincronizá tus marcadores.",
+    "comando": "firefox-esr",
+    "color": "EF7141",
+    "orden": 2,
+    "flathub": "org.mozilla.firefox",
+    "detalle": "Agrupá tus sitios en marcadores, separá sesiones con perfiles y usá el modo lectura para concentrarte en un artículo. La edición ESR mantiene una base estable entre actualizaciones."
+  },
+  "libreoffice-writer": {
+    "nombre": "Writer",
+    "categoria": "Documentos",
+    "descripcion": "Escribí documentos y exportalos a PDF.",
+    "comando": "libreoffice --writer",
+    "color": "3478CF",
+    "flathub": "org.libreoffice.LibreOffice",
+    "detalle": "Prepará informes, cartas y trabajos largos con estilos, índices e imágenes. Podés revisar documentos DOCX, conservar el original en ODT y compartir una copia en PDF."
+  },
+  "mousepad": {
+    "nombre": "Mousepad",
+    "categoria": "Editores de texto",
+    "descripcion": "Editá texto sin distracciones.",
+    "comando": "mousepad",
+    "color": "278A93",
+    "icono": "notes.png",
+    "flathub": "org.xfce.mousepad",
+    "detalle": "Trabajá con archivos de texto en pestañas, buscá y reemplazá fragmentos y elegí el resaltado de sintaxis. Es práctico para notas rápidas y archivos de configuración."
+  },
+  "ristretto": {
+    "nombre": "Ristretto",
+    "categoria": "Fotos",
+    "descripcion": "Recorré las fotos de una carpeta.",
+    "comando": "ristretto",
+    "color": "AE528D",
+    "flathub": "org.xfce.ristretto",
+    "detalle": "Abrí una imagen y recorré el resto de la carpeta con el teclado. Usá el zoom, la rotación y el modo de pantalla completa para comparar fotos."
+  },
+  "parole": {
+    "nombre": "Parole",
+    "categoria": "Reproductores",
+    "descripcion": "Reproducí música y videos locales.",
+    "comando": "parole",
+    "color": "7344CA",
+    "detalle": "Abrí archivos locales de música o video y organizalos en listas de reproducción. La compatibilidad con formatos depende de los complementos de GStreamer instalados."
+  },
+  "xfce4-terminal": {
+    "nombre": "Terminal",
+    "categoria": "Terminal",
+    "descripcion": "Trabajá con comandos en varias pestañas.",
+    "comando": "xfce4-terminal",
+    "color": "36435C",
+    "detalle": "Abrí varias sesiones de línea de comandos en pestañas. Personalizá la tipografía y los colores para distinguir proyectos mientras trabajás."
+  },
+  "gimp": {
+    "nombre": "GIMP",
+    "categoria": "Editores de fotos",
+    "descripcion": "Retocá fotos con capas y máscaras.",
+    "comando": "gimp",
+    "color": "82603F",
+    "orden": 4,
+    "flathub": "org.gimp.GIMP",
+    "detalle": "Corregí color y exposición, recortá fotografías y combiná imágenes con capas, selecciones y máscaras. Guardá el proyecto en XCF para retomar la edición."
+  },
+  "inkscape": {
+    "nombre": "Inkscape",
+    "categoria": "Dibujo vectorial",
+    "descripcion": "Dibujá logotipos e ilustraciones vectoriales.",
+    "comando": "inkscape",
+    "color": "2C546C",
+    "recomendada": true,
+    "flathub": "org.inkscape.Inkscape",
+    "detalle": "Diseñá con curvas, formas y texto, y ajustá cada nodo sin perder nitidez al cambiar de tamaño. Guardá tus dibujos como SVG o exportá una imagen PNG."
+  },
+  "krita": {
+    "nombre": "Krita",
+    "categoria": "Editores de fotos",
+    "descripcion": "Pintá con pinceles digitales y texturas.",
+    "comando": "krita",
+    "color": "A13478",
+    "orden": 1,
+    "flathub": "org.kde.krita",
+    "detalle": "Empezá con un boceto, elegí un pincel y separá el trazo del color en capas. Incluye estabilización de líneas, asistentes de perspectiva y herramientas de animación."
+  },
+  "kdenlive": {
+    "nombre": "Kdenlive",
+    "categoria": "Edición de video",
+    "descripcion": "Montá videos con varias pistas.",
+    "comando": "kdenlive",
+    "color": "245595",
+    "orden": 3,
+    "flathub": "org.kde.kdenlive",
+    "detalle": "Organizá clips, títulos y sonido en una línea de tiempo multipista. Podés usar archivos proxy para editar material pesado y luego exportar con los originales."
+  },
+  "vlc": {
+    "nombre": "VLC",
+    "categoria": "Reproductores",
+    "descripcion": "Reproducí video, audio y subtítulos.",
+    "comando": "vlc",
+    "color": "CE580D",
+    "recomendada": true,
+    "flathub": "org.videolan.VLC",
+    "detalle": "Reproducí archivos o transmisiones de red, cambiá de pista de audio y ajustá la sincronización de los subtítulos."
+  },
+  "audacity": {
+    "nombre": "Audacity",
+    "categoria": "Edición de audio",
+    "descripcion": "Grabá y editá pistas de audio.",
+    "comando": "audacity",
+    "color": "3D58BD",
+    "recomendada": true,
+    "flathub": "org.audacityteam.Audacity",
+    "detalle": "Grabá desde un micrófono, recortá silencios y mezclá varias pistas. Aplicá efectos y exportá el resultado para compartirlo."
+  },
+  "geany": {
+    "nombre": "Geany",
+    "categoria": "Editores de texto",
+    "descripcion": "Escribí código en un editor liviano.",
+    "comando": "geany",
+    "color": "B06618",
+    "flathub": "org.geany.Geany",
+    "detalle": "Editá código con resaltado de sintaxis y una lista de símbolos. Configurá los comandos para compilar y ejecutar proyectos con las herramientas de tu sistema."
+  },
+  "gnome-builder": {
+    "nombre": "Builder",
+    "categoria": "Desarrollo",
+    "descripcion": "Creá y depurá aplicaciones para Linux.",
+    "comando": "gnome-builder",
+    "color": "395180",
+    "flathub": "org.gnome.Builder",
+    "detalle": "Explorá el código, compilá y depurá proyectos desde un mismo espacio. Incluye herramientas para desarrollar aplicaciones de GNOME y trabajar con Flatpak."
+  },
+  "thunderbird": {
+    "nombre": "Thunderbird",
+    "categoria": "Correo",
+    "descripcion": "Organizá varias cuentas de correo.",
+    "comando": "thunderbird",
+    "color": "2255BF",
+    "recomendada": true,
+    "flathub": "org.mozilla.thunderbird",
+    "detalle": "Reuní varias cuentas en una bandeja, clasificá mensajes con filtros y organizá contactos y calendarios."
+  },
+  "geary": {
+    "nombre": "Geary",
+    "categoria": "Correo",
+    "descripcion": "Leé tus correos por conversación.",
+    "comando": "geary",
+    "color": "367DBC",
+    "flathub": "org.gnome.Geary",
+    "detalle": "Seguí el hilo de cada intercambio sin abrir los mensajes uno por uno. Buscá en tus cuentas IMAP y respondé desde la misma conversación."
+  },
+  "evolution": {
+    "nombre": "Evolution",
+    "categoria": "Correo",
+    "descripcion": "Organizá correo, agenda y tareas.",
+    "comando": "evolution",
+    "color": "4374AB",
+    "flathub": "org.gnome.Evolution",
+    "detalle": "Coordiná reuniones desde la bandeja de entrada. Aceptá invitaciones, consultá la disponibilidad en el calendario y mantené tus contactos y tareas en la misma ventana."
+  },
+  "claws-mail": {
+    "nombre": "Claws Mail",
+    "categoria": "Correo",
+    "descripcion": "Clasificá mensajes con reglas y filtros.",
+    "comando": "claws-mail",
+    "color": "48749D",
+    "flathub": "org.claws_mail.Claws-Mail",
+    "detalle": "Administrá cuentas POP e IMAP en un cliente liviano. Definí reglas para separar listas de correo, usá plantillas para respuestas frecuentes y ampliá sus funciones con complementos."
+  },
+  "betterbird": {
+    "nombre": "Betterbird",
+    "categoria": "Correo",
+    "descripcion": "Personalizá la vista de tus mensajes.",
+    "web": "https://www.betterbird.eu/",
+    "color": "1B6098",
+    "flathub": "eu.betterbird.Betterbird",
+    "detalle": "Una alternativa basada en Thunderbird. Mostrá el asunto y el remitente en varias líneas, buscá mensajes y organizá tus cuentas en carpetas."
+  },
+  "mailspring": {
+    "nombre": "Mailspring",
+    "categoria": "Correo",
+    "descripcion": "Reuní tus cuentas en una sola bandeja.",
+    "web": "https://www.getmailspring.com/",
+    "color": "D57437",
+    "flathub": "com.getmailspring.Mailspring",
+    "detalle": "Consultá mensajes de distintas cuentas IMAP sin cambiar de bandeja. Usá atajos de teclado, firmas y búsquedas para responder más rápido. Algunas funciones requieren Mailspring Pro."
+  },
+  "tuta-mail": {
+    "nombre": "Tuta Mail",
+    "categoria": "Correo",
+    "descripcion": "Accedé a tu correo y calendario de Tuta.",
+    "web": "https://tuta.com/",
+    "color": "A32933",
+    "flathub": "com.tutanota.Tutanota",
+    "detalle": "Esta edición experimental de Flathub te permite organizar mensajes, contactos y eventos con una cuenta de Tuta. Para escribir a alguien que no usa el servicio, podés proteger la conversación con una contraseña compartida."
+  },
+  "proton-mail": {
+    "nombre": "Proton Mail",
+    "categoria": "Correo",
+    "descripcion": "Usá Proton Mail y Proton Calendar.",
+    "web": "https://proton.me/mail",
+    "color": "704DF1",
+    "flathub": "me.proton.Mail",
+    "detalle": "Consultá tus mensajes y tu agenda de Proton desde una ventana dedicada. Necesitás una cuenta de Proton y el acceso a la aplicación de escritorio depende de tu plan."
+  },
+  "fastmail": {
+    "nombre": "Fastmail",
+    "categoria": "Correo",
+    "descripcion": "Abrí tu cuenta de Fastmail en el escritorio.",
+    "web": "https://www.fastmail.com/",
+    "color": "20549E",
+    "flathub": "com.fastmail.Fastmail",
+    "detalle": "Revisá el correo, agendá eventos y consultá tus contactos sin abrir una pestaña del navegador. Requiere una cuenta de Fastmail."
+  },
+  "gnome-calculator": {
+    "nombre": "Calculadora",
+    "categoria": "Utilidades",
+    "descripcion": "Hacé cálculos básicos y científicos.",
+    "comando": "gnome-calculator",
+    "color": "307566",
+    "flathub": "org.gnome.Calculator",
+    "detalle": "Alterná entre operaciones básicas, científicas, financieras y de programación. Consultá el historial y reutilizá resultados anteriores."
+  },
+  "chromium": {
+    "nombre": "Chromium",
+    "categoria": "Navegadores",
+    "descripcion": "Navegá con la base abierta de Google Chrome.",
+    "color": "286BD2",
+    "comando": "chromium",
+    "flathub": "org.chromium.Chromium",
+    "detalle": "Creá perfiles independientes, agrupá pestañas e instalá extensiones compatibles. El navegador se actualiza desde los repositorios del sistema."
+  },
+  "epiphany-browser": {
+    "nombre": "GNOME Web (Epiphany)",
+    "categoria": "Navegadores",
+    "descripcion": "Explorá la web con la interfaz de GNOME y WebKitGTK.",
+    "color": "8548AA",
+    "comando": "epiphany",
+    "flathub": "org.gnome.Epiphany",
+    "detalle": "Marcá sitios como favoritos y convertí páginas frecuentes en aplicaciones web independientes. Usa el motor WebKitGTK."
+  },
+  "konqueror": {
+    "nombre": "Konqueror",
+    "categoria": "Navegadores",
+    "descripcion": "Recorré sitios y archivos con KDE.",
+    "color": "087D74",
+    "comando": "konqueror",
+    "detalle": "Alterná entre contenido web y carpetas, y aprovechá la integración con los servicios del escritorio KDE."
+  },
+  "falkon": {
+    "nombre": "Falkon",
+    "categoria": "Navegadores",
+    "descripcion": "Navegá con pestañas y marcadores en QtWebEngine.",
+    "color": "AF4A20",
+    "comando": "falkon",
+    "flathub": "org.kde.falkon",
+    "detalle": "Personalizá la página de inicio, organizá marcadores y gestioná las descargas desde una interfaz basada en Qt."
+  },
+  "angelfish": {
+    "nombre": "Angelfish",
+    "categoria": "Navegadores",
+    "descripcion": "Usá el navegador adaptable de KDE en pantallas táctiles.",
+    "color": "435480",
+    "comando": "angelfish",
+    "flathub": "org.kde.angelfish",
+    "detalle": "Alterná entre una ventana de escritorio y una vista angosta, con controles aptos para pantallas táctiles."
+  },
+  "qutebrowser": {
+    "nombre": "qutebrowser",
+    "categoria": "Navegadores",
+    "descripcion": "Seguí enlaces con atajos de teclado al estilo Vim.",
+    "color": "286BD2",
+    "comando": "qutebrowser",
+    "flathub": "org.qutebrowser.qutebrowser",
+    "detalle": "Usá teclas para seleccionar enlaces, moverte por el historial y abrir pestañas. El modo de comandos permite ajustar el navegador sin soltar el teclado."
+  },
+  "luakit": {
+    "nombre": "Luakit",
+    "categoria": "Navegadores",
+    "descripcion": "Personalizá controles y funciones con Lua.",
+    "color": "8548AA",
+    "comando": "luakit",
+    "detalle": "Configurá atajos y modificá el comportamiento de las pestañas con scripts Lua sobre WebKitGTK."
+  },
+  "surf": {
+    "nombre": "Surf",
+    "categoria": "Navegadores",
+    "descripcion": "Abrí una página por ventana con el navegador de suckless.",
+    "color": "087D74",
+    "comando": "surf https://github.com/Arcynox/FuyiOS",
+    "detalle": "Una interfaz mínima para abrir una dirección en cada ventana. Está pensado para quienes prefieren manejar la navegación con atajos y herramientas externas."
+  },
+  "dillo": {
+    "nombre": "Dillo",
+    "categoria": "Navegadores",
+    "descripcion": "Consultá páginas sencillas con pocos recursos.",
+    "color": "AF4A20",
+    "comando": "dillo",
+    "detalle": "Leé documentación y sitios HTML sencillos con una interfaz liviana. Las aplicaciones web que dependen de JavaScript requieren otro navegador."
+  },
+  "netsurf-gtk": {
+    "nombre": "NetSurf",
+    "categoria": "Navegadores",
+    "descripcion": "Visitá sitios con el motor propio de NetSurf y su interfaz GTK.",
+    "color": "435480",
+    "comando": "netsurf-gtk",
+    "flathub": "org.netsurf_browser.NetSurf",
+    "detalle": "Recorré páginas y documentación con una interfaz GTK y un motor independiente. La compatibilidad con aplicaciones web complejas es limitada."
+  },
+  "kristall": {
+    "nombre": "Kristall",
+    "categoria": "Web alternativa",
+    "descripcion": "Explorá cápsulas Gemini y servidores Gopher.",
+    "color": "286BD2",
+    "comando": "kristall",
+    "detalle": "Explorá documentos de la red Gemini y enlaces Gopher en una ventana gráfica con marcadores."
+  },
+  "lynx": {
+    "nombre": "Lynx",
+    "categoria": "Web en terminal",
+    "descripcion": "Leé páginas en modo texto desde la terminal.",
+    "color": "8548AA",
+    "comando": "xfce4-terminal -x lynx https://github.com/Arcynox/FuyiOS",
+    "detalle": "Recorré enlaces y formularios desde el teclado en una página de texto. Al abrirlo, Apps Lib inicia una sesión de terminal."
+  },
+  "links": {
+    "nombre": "Links",
+    "categoria": "Web en terminal",
+    "descripcion": "Recorré enlaces y tablas en la terminal.",
+    "color": "087D74",
+    "comando": "xfce4-terminal -x links https://github.com/Arcynox/FuyiOS",
+    "detalle": "Navegá por menús, enlaces y tablas usando el teclado en una sesión de terminal."
+  },
+  "links2": {
+    "nombre": "Links2",
+    "categoria": "Web en terminal",
+    "descripcion": "Navegá en la terminal o usá el modo gráfico con links2 -g.",
+    "color": "AF4A20",
+    "comando": "xfce4-terminal -x links2 https://github.com/Arcynox/FuyiOS",
+    "detalle": "Trabajá en modo texto desde la terminal. El programa también ofrece una interfaz gráfica básica para páginas con imágenes."
+  },
+  "w3m": {
+    "nombre": "w3m",
+    "categoria": "Web en terminal",
+    "descripcion": "Consultá sitios y documentos HTML en la terminal.",
+    "color": "435480",
+    "comando": "xfce4-terminal -x w3m https://github.com/Arcynox/FuyiOS",
+    "detalle": "Leé páginas y archivos HTML como documentos de texto. Podés seguir enlaces desde la misma ventana de terminal."
+  },
+  "elinks": {
+    "nombre": "ELinks",
+    "categoria": "Web en terminal",
+    "descripcion": "Usá pestañas y menús desde la terminal.",
+    "color": "286BD2",
+    "comando": "xfce4-terminal -x elinks https://github.com/Arcynox/FuyiOS",
+    "detalle": "Consultá varias páginas en pestañas, administrá marcadores y navegá por los menús sin salir de la terminal."
+  },
+  "google-chrome": {
+    "nombre": "Google Chrome",
+    "categoria": "Navegadores",
+    "descripcion": "Sincronizá marcadores y pestañas con tu cuenta de Google.",
+    "color": "8548AA",
+    "web": "https://www.google.com/chrome/",
+    "flathub": "com.google.Chrome",
+    "detalle": "Accedé a tus sitios desde varios perfiles y sincronizá marcadores y contraseñas con una cuenta de Google. La distribución para Linux se realiza mediante un paquete de Flathub."
+  },
+  "brave": {
+    "nombre": "Brave",
+    "categoria": "Navegadores",
+    "descripcion": "Bloqueá anuncios y rastreadores con controles por sitio.",
+    "color": "087D74",
+    "web": "https://brave.com/linux/",
+    "flathub": "com.brave.Browser",
+    "detalle": "Ajustá los controles de anuncios, cookies y rastreadores por sitio. Podés importar marcadores de otro navegador y organizar la navegación en perfiles."
+  },
+  "vivaldi": {
+    "nombre": "Vivaldi",
+    "categoria": "Navegadores",
+    "descripcion": "Agrupá pestañas y gestioná correo y calendario.",
+    "color": "AF4A20",
+    "web": "https://vivaldi.com/download/",
+    "flathub": "com.vivaldi.Vivaldi",
+    "detalle": "Agrupá pestañas en pilas, colocá dos páginas lado a lado y consultá notas, correo y calendario desde los paneles del navegador."
+  },
+  "microsoft-edge": {
+    "nombre": "Microsoft Edge",
+    "categoria": "Navegadores",
+    "descripcion": "Organizá colecciones y pestañas verticales.",
+    "color": "435480",
+    "web": "https://explore.microsoft.com/es-es/edge/download",
+    "flathub": "com.microsoft.Edge",
+    "detalle": "Organizá la investigación con colecciones y pestañas verticales. Los perfiles permiten separar tus sitios personales y de trabajo."
+  },
+  "opera": {
+    "nombre": "Opera",
+    "categoria": "Navegadores",
+    "descripcion": "Accedé a mensajería desde la barra lateral.",
+    "color": "286BD2",
+    "web": "https://www.opera.com/download",
+    "flathub": "com.opera.Opera",
+    "detalle": "Accedé a tus servicios favoritos desde la barra lateral y separá proyectos en espacios de trabajo."
+  },
+  "ungoogled-chromium": {
+    "nombre": "Ungoogled Chromium",
+    "categoria": "Navegadores",
+    "descripcion": "Usá Chromium con menos integración de servicios de Google.",
+    "color": "8548AA",
+    "web": "https://github.com/ungoogled-software/ungoogled-chromium",
+    "flathub": "io.github.ungoogled_software.ungoogled_chromium",
+    "detalle": "Usá la interfaz de Chromium con cambios que reducen la integración con Google. La gestión de extensiones y sincronización puede diferir de Chrome."
+  },
+  "yandex-browser": {
+    "nombre": "Yandex Browser",
+    "categoria": "Navegadores",
+    "descripcion": "Explorá la web con las herramientas de traducción de Yandex.",
+    "color": "087D74",
+    "web": "https://browser.yandex.com/",
+    "flathub": "ru.yandex.Browser",
+    "detalle": "Leé sitios con herramientas de traducción y usá los servicios integrados del ecosistema Yandex."
+  },
+  "librewolf": {
+    "nombre": "LibreWolf",
+    "categoria": "Navegadores",
+    "descripcion": "Probá una variante de Firefox con ajustes de privacidad.",
+    "color": "AF4A20",
+    "web": "https://librewolf.net/installation/",
+    "flathub": "io.gitlab.librewolf-community",
+    "detalle": "Navegá con preferencias de privacidad preconfiguradas y controlá permisos y cookies. Algunos sitios pueden necesitar excepciones para funcionar."
+  },
+  "zen-browser": {
+    "nombre": "Zen Browser",
+    "categoria": "Navegadores",
+    "descripcion": "Separá tareas en espacios de trabajo con pestañas verticales.",
+    "color": "435480",
+    "web": "https://zen-browser.app/download/",
+    "flathub": "app.zen_browser.zen",
+    "detalle": "Separá proyectos en espacios de trabajo y navegá con pestañas verticales. La vista dividida permite comparar páginas sin cambiar de ventana."
+  },
+  "floorp": {
+    "nombre": "Floorp",
+    "categoria": "Navegadores",
+    "descripcion": "Personalizá la interfaz y las barras de herramientas.",
+    "color": "286BD2",
+    "web": "https://floorp.app/",
+    "flathub": "one.ablaze.floorp",
+    "detalle": "Ajustá la distribución de las barras, personalizá pestañas y organizá tu actividad por espacios de trabajo."
+  },
+  "waterfox": {
+    "nombre": "Waterfox",
+    "categoria": "Navegadores",
+    "descripcion": "Explorá una alternativa basada en Firefox.",
+    "color": "8548AA",
+    "web": "https://www.waterfox.net/",
+    "flathub": "net.waterfox.waterfox",
+    "detalle": "Usá marcadores, pestañas y extensiones en un navegador derivado de Firefox con ajustes propios de interfaz y privacidad."
+  },
+  "mullvad-browser": {
+    "nombre": "Mullvad Browser",
+    "categoria": "Navegadores",
+    "descripcion": "Reducí la identificación por huella del navegador.",
+    "color": "087D74",
+    "web": "https://mullvad.net/browser",
+    "flathub": "net.mullvad.MullvadBrowser",
+    "detalle": "El navegador busca reducir la información que distingue a un dispositivo de otro. La conexión a una VPN se configura por separado."
+  },
+  "tor-browser": {
+    "nombre": "Tor Browser",
+    "categoria": "Navegadores",
+    "descripcion": "Navegá a través de la red Tor.",
+    "color": "AF4A20",
+    "web": "https://www.torproject.org/download/",
+    "flathub": "org.torproject.torbrowser-launcher",
+    "detalle": "Esta ficha instala Tor Browser Launcher. Al abrirlo por primera vez, el lanzador descarga y verifica Tor Browser antes de iniciar la conexión a la red Tor."
+  },
+  "icecat": {
+    "nombre": "GNU IceCat",
+    "categoria": "Navegadores",
+    "descripcion": "Conocé la variante de Firefox del proyecto GNU.",
+    "color": "435480",
+    "web": "https://www.gnu.org/software/gnuzilla/",
+    "detalle": "Edición del proyecto GNU que prioriza software libre y ofrece controles para gestionar el contenido de las páginas."
+  },
+  "midori": {
+    "nombre": "Midori",
+    "categoria": "Navegadores",
+    "descripcion": "Descubrí el navegador del proyecto Astian.",
+    "color": "286BD2",
+    "web": "https://astian.org/midori-browser/",
+    "detalle": "Consultá las características de la edición de escritorio de Astian y los formatos de distribución disponibles para Linux."
+  },
+  "palemoon": {
+    "nombre": "Pale Moon",
+    "categoria": "Navegadores",
+    "descripcion": "Usá una interfaz clásica con el motor Goanna.",
+    "color": "8548AA",
+    "web": "https://www.palemoon.org/",
+    "detalle": "Organizá las barras y los menús con una interfaz tradicional. Su motor Goanna usa un ecosistema propio de complementos."
+  },
+  "basilisk": {
+    "nombre": "Basilisk",
+    "categoria": "Navegadores",
+    "descripcion": "Explorá la experiencia clásica de Mozilla con Goanna.",
+    "color": "087D74",
+    "web": "https://www.basilisk-browser.org/",
+    "detalle": "El proyecto conserva un diseño clásico con barras y menús personalizables y usa el motor Goanna."
+  },
+  "nyxt": {
+    "nombre": "Nyxt",
+    "categoria": "Navegadores",
+    "descripcion": "Controlá el navegador con el teclado y configurá funciones en Lisp.",
+    "color": "AF4A20",
+    "web": "https://nyxt-browser.com/download",
+    "flathub": "engineer.atlas.Nyxt",
+    "detalle": "Usá comandos, búferes y atajos configurables para navegar. Es posible extender las funciones del navegador mediante Common Lisp."
+  },
+  "browsh": {
+    "nombre": "Browsh",
+    "categoria": "Web en terminal",
+    "descripcion": "Visualizá sitios desde la terminal mediante Firefox.",
+    "color": "435480",
+    "web": "https://www.brow.sh/",
+    "detalle": "Consultá páginas desde una consola local o remota con el motor de Firefox en segundo plano."
+  },
+  "firedragon": {
+    "nombre": "FireDragon",
+    "categoria": "Navegadores",
+    "descripcion": "Conocé la edición de Firefox de Garuda Linux.",
+    "color": "286BD2",
+    "web": "https://firedragon.garudalinux.org/",
+    "flathub": "org.garudalinux.firedragon",
+    "detalle": "Explorá la selección de extensiones y ajustes de Garuda Linux sobre una base de Firefox."
+  },
+  "mercury-browser": {
+    "nombre": "Mercury",
+    "categoria": "Navegadores",
+    "descripcion": "Consultá las compilaciones de Firefox optimizadas para distintas CPU.",
+    "color": "8548AA",
+    "web": "https://github.com/Alex313031/Mercury",
+    "detalle": "Las versiones del proyecto se distinguen por las instrucciones de CPU que requieren. Consultá la compatibilidad y fecha de la última publicación."
+  },
+  "thorium-browser": {
+    "nombre": "Thorium",
+    "categoria": "Navegadores",
+    "descripcion": "Consultá las variantes de Chromium para distintos procesadores.",
+    "color": "087D74",
+    "web": "https://github.com/Alex313031/thorium",
+    "detalle": "El proyecto distribuye compilaciones de Chromium optimizadas para distintos procesadores. Revisá el soporte de tu CPU en la página de versiones."
+  },
+  "cachyos-browser": {
+    "nombre": "CachyOS Browser",
+    "categoria": "Navegadores",
+    "descripcion": "Discontinuado. Consultá cómo migrar tu perfil a Firefox.",
+    "color": "AF4A20",
+    "web": "https://cachyos.org/blog/2505-may-release/",
+    "detalle": "El proyecto finalizó su mantenimiento. El enlace lleva al anuncio del equipo y a las instrucciones para migrar a otro navegador."
+  },
+  "srware-iron": {
+    "nombre": "SRWare Iron",
+    "categoria": "Navegadores",
+    "descripcion": "Conocé el navegador basado en Chromium de SRWare.",
+    "color": "435480",
+    "web": "https://www.srware.net/iron/",
+    "detalle": "Explorá los cambios de SRWare en la integración de servicios de Chromium y consultá las ediciones para Linux."
+  },
+  "slimjet": {
+    "nombre": "Slimjet",
+    "categoria": "Navegadores",
+    "descripcion": "Gestioná descargas y formularios desde el navegador.",
+    "color": "286BD2",
+    "web": "https://www.slimjet.com/",
+    "detalle": "Conocé las herramientas integradas para gestionar formularios, descargas y pestañas en una interfaz basada en Chromium."
+  },
+  "seamonkey": {
+    "nombre": "SeaMonkey",
+    "categoria": "Navegadores",
+    "descripcion": "Combiná navegador, correo, noticias y edición HTML.",
+    "color": "8548AA",
+    "web": "https://www.seamonkey-project.org/",
+    "detalle": "Un mismo programa reúne navegación web, correo, grupos de noticias, edición HTML y chat IRC."
+  },
+  "webcatalog": {
+    "nombre": "WebCatalog",
+    "categoria": "Apps web",
+    "descripcion": "Organizá aplicaciones web en ventanas independientes.",
+    "color": "087D74",
+    "web": "https://webcatalog.io/",
+    "detalle": "Separá servicios web en ventanas con iconos propios y administrá varias cuentas desde el escritorio."
+  },
+  "nativefier": {
+    "nombre": "Nativefier",
+    "categoria": "Apps web",
+    "descripcion": "Discontinuado. Herramienta para empaquetar sitios con Electron.",
+    "color": "AF4A20",
+    "web": "https://github.com/nativefier/nativefier",
+    "detalle": "El repositorio está archivado. Su documentación explica cómo se creaban aplicaciones de escritorio a partir de páginas web con Electron."
+  },
+  "webapp-manager": {
+    "nombre": "WebApp Manager",
+    "categoria": "Apps web",
+    "descripcion": "Creá accesos a aplicaciones web con la herramienta de Linux Mint.",
+    "color": "435480",
+    "web": "https://github.com/linuxmint/webapp-manager",
+    "detalle": "La herramienta de Linux Mint permite crear un lanzador para una dirección web y elegir el navegador que abre cada sitio."
+  },
+  "ladybird": {
+    "nombre": "Ladybird",
+    "categoria": "Navegadores",
+    "descripcion": "Seguí el desarrollo de este navegador con motor propio.",
+    "color": "286BD2",
+    "web": "https://ladybird.org/",
+    "detalle": "Seguí la evolución del motor de navegación y consultá la documentación del proyecto para probar versiones de desarrollo."
+  },
+  "servo": {
+    "nombre": "Servo",
+    "categoria": "Navegadores",
+    "descripcion": "Explorá el motor experimental escrito en Rust.",
+    "color": "8548AA",
+    "web": "https://servo.org/",
+    "detalle": "Explorá una implementación experimental del motor web en Rust y consultá las compilaciones de prueba del proyecto."
+  },
+  "otter-browser": {
+    "nombre": "Otter Browser",
+    "categoria": "Navegadores",
+    "descripcion": "Recuperá la disposición clásica de Opera 12.",
+    "color": "087D74",
+    "web": "https://otter-browser.org/",
+    "detalle": "Personalizá las barras, los menús y la posición de las pestañas con una interfaz inspirada en las versiones clásicas de Opera."
+  },
+  "agregore": {
+    "nombre": "Agregore",
+    "categoria": "Web alternativa",
+    "descripcion": "Explorá la web descentralizada y los protocolos P2P.",
+    "color": "AF4A20",
+    "web": "https://agregore.mauve.moe/",
+    "detalle": "Combiná páginas web con recursos de redes entre pares en un navegador orientado a explorar protocolos descentralizados."
+  },
+  "lagrange": {
+    "nombre": "Lagrange",
+    "categoria": "Web alternativa",
+    "descripcion": "Visitá cápsulas Gemini desde una interfaz gráfica.",
+    "color": "435480",
+    "web": "https://gmi.skyjake.fi/lagrange/",
+    "flathub": "fi.skyjake.Lagrange",
+    "detalle": "Leé documentos Gemini, organizá marcadores y personalizá la tipografía y el aspecto de las cápsulas."
+  },
+  "carbonyl": {
+    "nombre": "Carbonyl",
+    "categoria": "Web en terminal",
+    "descripcion": "Probá Chromium dentro de la terminal.",
+    "color": "286BD2",
+    "web": "https://github.com/fathyb/carbonyl",
+    "detalle": "Conocé cómo se representa el contenido de Chromium dentro de una terminal compatible y consultá los requisitos del proyecto."
+  },
+  "lmms": {
+    "nombre": "LMMS",
+    "categoria": "Producción musical",
+    "descripcion": "Componé melodías y programá ritmos.",
+    "color": "248651",
+    "detalle": "Armá una pista con instrumentos virtuales, programá una batería y mezclá efectos. El editor de piano te permite ajustar las notas antes de exportar la canción.",
+    "comando": "lmms",
+    "flathub": "io.lmms.LMMS",
+    "orden": 5
+  },
+  "musicgen": {
+    "nombre": "MusicGen",
+    "categoria": "Producción musical",
+    "descripcion": "Generá música con IA a partir de texto.",
+    "color": "7546CA",
+    "detalle": "Probá la demo de Meta en Hugging Face. El procesamiento se hace en línea y puede haber cola o límites de uso. Evitá subir material privado.",
+    "web": "https://huggingface.co/spaces/facebook/MusicGen"
+  },
+  "ace-step": {
+    "nombre": "ACE-Step",
+    "categoria": "Producción musical",
+    "descripcion": "Explorá modelos de IA para crear canciones.",
+    "color": "CF3956",
+    "detalle": "El proyecto ofrece modelos y herramientas para generar música con letra o instrumental. Consultá los requisitos de memoria y GPU antes de instalar por tu cuenta.",
+    "web": "https://github.com/ACE-Music/ACE-Step"
+  },
+  "steam": {
+    "nombre": "Steam",
+    "categoria": "Juegos",
+    "descripcion": "Organizá tu biblioteca de juegos.",
+    "color": "254877",
+    "detalle": "Descargá títulos de tu cuenta de Steam, gestioná actualizaciones y consultá la compatibilidad con Linux. El rendimiento 3D depende de la GPU y puede ser limitado en una máquina virtual.",
+    "web": "https://store.steampowered.com/",
+    "flathub": "com.valvesoftware.Steam"
+  },
+  "steam-link": {
+    "nombre": "Steam Link",
+    "categoria": "Juegos",
+    "descripcion": "Jugá por streaming desde otra computadora.",
+    "color": "315A94",
+    "detalle": "Vinculá un equipo que tenga Steam en ejecución para transmitir juegos por la red. El juego se ejecuta en el equipo de origen.",
+    "web": "https://store.steampowered.com/remoteplay/",
+    "flathub": "com.valvesoftware.SteamLink"
+  },
+  "slack": {
+    "nombre": "Slack",
+    "categoria": "Mensajería",
+    "descripcion": "Reuní las conversaciones de tu equipo.",
+    "color": "611F69",
+    "detalle": "Organizá proyectos por canales, seguí hilos de mensajes y buscá archivos compartidos entre tus espacios de trabajo. Requiere una cuenta de Slack.",
+    "web": "https://slack.com/",
+    "flathub": "com.slack.Slack"
+  },
+  "discord": {
+    "nombre": "Discord",
+    "categoria": "Mensajería",
+    "descripcion": "Chateá y participá en canales de voz.",
+    "color": "5865F2",
+    "detalle": "Creá o seguí comunidades, conversá por texto y compartí pantalla con tu grupo. Necesitás iniciar sesión en Discord.",
+    "web": "https://discord.com/",
+    "flathub": "com.discordapp.Discord"
+  },
+  "telegram": {
+    "nombre": "Telegram Desktop",
+    "categoria": "Mensajería",
+    "descripcion": "Sincronizá tus chats de Telegram.",
+    "color": "209BD6",
+    "detalle": "Accedé a grupos, canales y archivos desde el escritorio. Vinculá tu cuenta con el celular para continuar las conversaciones.",
+    "web": "https://desktop.telegram.org/",
+    "flathub": "org.telegram.desktop"
+  },
+  "spotify": {
+    "nombre": "Spotify",
+    "categoria": "Música",
+    "descripcion": "Escuchá música y podcasts.",
+    "color": "178640",
+    "detalle": "Buscá álbumes, armá listas y retomá la reproducción entre dispositivos. Necesitás una cuenta y algunas funciones requieren Premium.",
+    "web": "https://www.spotify.com/",
+    "flathub": "com.spotify.Client"
+  },
+  "blender": {
+    "nombre": "Blender",
+    "categoria": "Diseño 3D",
+    "descripcion": "Modelá, animá y renderizá escenas.",
+    "color": "DB6119",
+    "detalle": "Creá modelos, prepará materiales y luces y animá objetos con fotogramas clave. Para proyectos exigentes conviene usar una GPU compatible.",
+    "comando": "blender",
+    "flathub": "org.blender.Blender",
+    "orden": 6
+  },
+  "shotcut": {
+    "nombre": "Shotcut",
+    "categoria": "Edición de video",
+    "descripcion": "Editá video en una línea de tiempo multipista.",
+    "color": "276998",
+    "detalle": "Combiná clips, recortá tomas, agregá filtros y ajustá el sonido antes de exportar el montaje.",
+    "comando": "shotcut",
+    "flathub": "org.shotcut.Shotcut",
+    "orden": 7
+  },
+  "libreoffice": {
+    "nombre": "LibreOffice",
+    "categoria": "Documentos",
+    "descripcion": "Instalá la suite completa de oficina.",
+    "color": "24864D",
+    "detalle": "Trabajá con textos en Writer, hojas de cálculo en Calc, presentaciones en Impress, diagramas en Draw, bases de datos en Base y fórmulas en Math.",
+    "comando": "libreoffice",
+    "flathub": "org.libreoffice.LibreOffice",
+    "orden": 8
+  },
+  "powershell": {
+    "nombre": "PowerShell",
+    "categoria": "Terminal",
+    "descripcion": "Automatizá tareas con scripts de Microsoft.",
+    "color": "2763A9",
+    "detalle": "Abrí una sesión de PowerShell en la terminal y trabajá con comandos y objetos. Las funciones que dependen de Windows pueden no estar disponibles en Linux.",
+    "comando": "xfce4-terminal --execute pwsh"
+  },
+  "vscode": {
+    "nombre": "Visual Studio Code",
+    "categoria": "Visual Studio Code",
+    "descripcion": "Programá con extensiones y depuración.",
+    "color": "166EB5",
+    "detalle": "Editá proyectos en distintos lenguajes con control de versiones y terminal integrada. Esta edición de Flathub puede requerir permisos adicionales para acceder a herramientas del sistema.",
+    "web": "https://code.visualstudio.com/",
+    "flathub": "com.visualstudio.code"
+  },
+  "code-insiders": {
+    "nombre": "Visual Studio Code Insiders",
+    "categoria": "Visual Studio Code",
+    "descripcion": "Probá novedades de VS Code antes de su lanzamiento.",
+    "color": "19836D",
+    "detalle": "La compilación preliminar de Microsoft se instala junto a la edición estable. Puede presentar cambios o errores durante el desarrollo.",
+    "comando": "code-insiders"
+  },
+  "code-oss": {
+    "nombre": "Code - OSS",
+    "categoria": "Visual Studio Code",
+    "descripcion": "Editá código con la base abierta de VS Code.",
+    "color": "287BBB",
+    "detalle": "Esta compilación parte del código fuente abierto del editor. Las extensiones y servicios disponibles pueden diferir de los de Microsoft.",
+    "web": "https://github.com/microsoft/vscode",
+    "flathub": "com.visualstudio.code-oss"
+  },
+  "vscodium": {
+    "nombre": "VSCodium",
+    "categoria": "Visual Studio Code",
+    "descripcion": "Usá el editor comunitario con Open VSX.",
+    "color": "3287A9",
+    "detalle": "Abrí tus proyectos con una compilación comunitaria de VS Code y buscá complementos en Open VSX. Algunas extensiones de Microsoft no son compatibles.",
+    "web": "https://vscodium.com/",
+    "flathub": "com.vscodium.codium"
+  },
+  "vscodium-insiders": {
+    "nombre": "VSCodium Insiders",
+    "categoria": "Visual Studio Code",
+    "descripcion": "Probá las compilaciones anticipadas de VSCodium.",
+    "color": "359278",
+    "detalle": "Explorá las novedades de la edición comunitaria antes de su publicación estable. Recomendado para probar cambios y extensiones.",
+    "web": "https://vscodium.com/",
+    "flathub": "com.vscodium.codium-insiders"
+  },
+  "idea": {
+    "nombre": "IntelliJ IDEA",
+    "categoria": "JetBrains",
+    "descripcion": "Desarrollá aplicaciones en Java y Kotlin.",
+    "color": "6C3AA9",
+    "detalle": "Navegá proyectos JVM, refactorizá clases y ejecutá pruebas con Maven o Gradle. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/idea/",
+    "flathub": "com.jetbrains.IntelliJ-IDEA-Ultimate"
+  },
+  "idea-oss": {
+    "nombre": "IntelliJ IDEA OSS",
+    "categoria": "JetBrains",
+    "descripcion": "Trabajá con la edición abierta para la JVM.",
+    "color": "6C3AA9",
+    "detalle": "Compilación comunitaria del entorno para Java y Kotlin, con edición de código y depurador.",
+    "web": "https://www.jetbrains.com/idea/",
+    "flathub": "com.jetbrains.IntelliJ-IDEA-Community"
+  },
+  "pycharm": {
+    "nombre": "PyCharm",
+    "categoria": "JetBrains",
+    "descripcion": "Desarrollá y depurá proyectos Python.",
+    "color": "6C3AA9",
+    "detalle": "Configurá intérpretes y entornos virtuales, ejecutá pruebas y revisá tus dependencias. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/pycharm/",
+    "flathub": "com.jetbrains.PyCharm-Professional"
+  },
+  "pycharm-oss": {
+    "nombre": "PyCharm OSS",
+    "categoria": "JetBrains",
+    "descripcion": "Programá en Python con la edición abierta.",
+    "color": "6C3AA9",
+    "detalle": "Usá las funciones comunitarias del editor para explorar módulos, navegar el código y depurar scripts.",
+    "web": "https://www.jetbrains.com/pycharm/",
+    "flathub": "com.jetbrains.PyCharm-Community"
+  },
+  "webstorm": {
+    "nombre": "WebStorm",
+    "categoria": "JetBrains",
+    "descripcion": "Creá sitios con JavaScript y TypeScript.",
+    "color": "6C3AA9",
+    "detalle": "Revisá componentes, ejecutá pruebas y depurá aplicaciones del navegador o del servidor. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/webstorm/",
+    "flathub": "com.jetbrains.WebStorm"
+  },
+  "clion": {
+    "nombre": "CLion",
+    "categoria": "JetBrains",
+    "descripcion": "Compilá y depurá programas C y C++.",
+    "color": "6C3AA9",
+    "detalle": "Configurá toolchains, administrá proyectos CMake y recorré la pila durante la ejecución. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/clion/",
+    "flathub": "com.jetbrains.CLion"
+  },
+  "rider": {
+    "nombre": "Rider",
+    "categoria": "JetBrains",
+    "descripcion": "Desarrollá en C# y .NET.",
+    "color": "6C3AA9",
+    "detalle": "Abrí soluciones, inspeccioná clases y ejecutá pruebas de tus aplicaciones .NET. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/rider/",
+    "flathub": "com.jetbrains.Rider"
+  },
+  "rustrover": {
+    "nombre": "RustRover",
+    "categoria": "JetBrains",
+    "descripcion": "Creá proyectos de Rust con Cargo.",
+    "color": "6C3AA9",
+    "detalle": "Explorá módulos, ejecutá pruebas y revisá errores de tipos en tus proyectos Rust. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/rust/",
+    "flathub": "com.jetbrains.RustRover"
+  },
+  "goland": {
+    "nombre": "GoLand",
+    "categoria": "JetBrains",
+    "descripcion": "Programá servicios y herramientas con Go.",
+    "color": "6C3AA9",
+    "detalle": "Gestioná módulos de Go, refactorizá paquetes y analizá la ejecución con el depurador. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/go/",
+    "flathub": "com.jetbrains.GoLand"
+  },
+  "phpstorm": {
+    "nombre": "PhpStorm",
+    "categoria": "JetBrains",
+    "descripcion": "Desarrollá aplicaciones web en PHP.",
+    "color": "6C3AA9",
+    "detalle": "Navegá clases, gestioná paquetes con Composer e integrá pruebas en tu proyecto. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/phpstorm/",
+    "flathub": "com.jetbrains.PhpStorm"
+  },
+  "rubymine": {
+    "nombre": "RubyMine",
+    "categoria": "JetBrains",
+    "descripcion": "Construí aplicaciones con Ruby y Rails.",
+    "color": "6C3AA9",
+    "detalle": "Navegá entre modelos, vistas y controladores, ejecutá pruebas y depurá la aplicación. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/ruby/",
+    "flathub": "com.jetbrains.RubyMine"
+  },
+  "datagrip": {
+    "nombre": "DataGrip",
+    "categoria": "JetBrains",
+    "descripcion": "Consultá bases de datos con SQL.",
+    "color": "6C3AA9",
+    "detalle": "Explorá esquemas, escribí consultas y compará resultados desde una interfaz común. Consultá las condiciones de licencia de JetBrains para tu uso.",
+    "web": "https://www.jetbrains.com/datagrip/",
+    "flathub": "com.jetbrains.DataGrip"
+  },
+  "jetbrains-toolbox": {
+    "nombre": "JetBrains Toolbox",
+    "categoria": "JetBrains",
+    "descripcion": "Administrá tus IDE desde la herramienta oficial.",
+    "color": "B03B8C",
+    "detalle": "Desde el sitio de JetBrains podés descargar Toolbox para gestionar versiones y actualizaciones de los IDE compatibles con Linux.",
+    "web": "https://www.jetbrains.com/toolbox-app/"
+  },
+  "sober": {
+    "nombre": "Sober",
+    "categoria": "Juegos",
+    "descripcion": "Jugá a Roblox en Linux sin emuladores.",
+    "color": "D9472B",
+    "detalle": "Ejecutá experiencias de Roblox en Linux con un entorno propio de VinegarHQ, sin Wine ni máquinas virtuales. Requiere una cuenta de Roblox. Es un proyecto experimental de la comunidad, sin afiliación con Roblox.",
+    "web": "https://sober.vinegarhq.org/",
+    "flathub": "org.vinegarhq.Sober"
+  },
+  "vinegar": {
+    "nombre": "Vinegar",
+    "categoria": "Juegos",
+    "descripcion": "Usá Roblox Studio en Linux con este lanzador.",
+    "color": "B63A59",
+    "detalle": "Iniciá Roblox Studio en Linux con el lanzador configurable de VinegarHQ. Requiere una cuenta de Roblox y puede necesitar recursos gráficos adicionales para editar experiencias.",
+    "web": "https://vinegarhq.org/Vinegar/",
+    "flathub": "org.vinegarhq.Vinegar"
+  },
+  "lutris": {
+    "nombre": "Lutris",
+    "categoria": "Juegos",
+    "descripcion": "Reuní juegos de distintas tiendas y plataformas.",
+    "color": "FF8F2C",
+    "detalle": "Instalá títulos de Windows, Steam, GOG y emuladores con scripts de la comunidad. Algunos juegos requieren configuración adicional de Wine o una GPU compatible.",
+    "web": "https://lutris.net/",
+    "flathub": "net.lutris.Lutris"
+  },
+  "bottles": {
+    "nombre": "Bottles",
+    "categoria": "Utilidades",
+    "descripcion": "Ejecutá programas de Windows con entornos Wine.",
+    "color": "00A7E1",
+    "detalle": "Creá entornos aislados con distintas versiones de Wine para aplicaciones y juegos de Windows. El resultado depende de cada programa y del soporte gráfico disponible.",
+    "web": "https://usebottles.com/",
+    "flathub": "com.usebottles.bottles"
+  },
+  "obs-studio": {
+    "nombre": "OBS Studio",
+    "categoria": "Edición de video",
+    "descripcion": "Transmití en vivo y grabá tu pantalla.",
+    "color": "302E31",
+    "detalle": "Combiná cámaras, pantalla y audio en escenas para transmitir o grabar video. Configurá las fuentes y los servicios de transmisión antes de salir al aire.",
+    "web": "https://obsproject.com/",
+    "flathub": "com.obsproject.Studio"
+  },
+  "photocraft": {
+    "nombre": "PhotoCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Editá imágenes con capas, máscaras y vectores.",
+    "color": "2070F0",
+    "detalle": "Editá imágenes con capas, máscaras, estilos de capa, texto y vectores en una app nativa escrita en Rust. Está en alpha temprana y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/photocraft",
+    "flatpakref": "https://getartcraft.com/apps/photocraft/photocraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.photocraft"
+  },
+  "vectorcraft": {
+    "nombre": "VectorCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Ilustrá con pluma, paneles y atajos familiares.",
+    "color": "E05030",
+    "detalle": "Dibujá ilustraciones vectoriales con herramientas de pluma, paneles y atajos conocidos en una app nativa escrita en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/vectorcraft",
+    "flatpakref": "https://getartcraft.com/apps/vectorcraft/vectorcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.vectorcraft"
+  },
+  "filmcraft": {
+    "nombre": "FilmCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Editá videos con línea de tiempo y monitores.",
+    "color": "8050F0",
+    "detalle": "Montá videos con monitores de fuente y programa, línea de tiempo y modos de recorte en un editor nativo escrito en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/filmcraft",
+    "flatpakref": "https://getartcraft.com/apps/filmcraft/filmcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.filmcraft"
+  },
+  "lightcraft": {
+    "nombre": "LightCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Organizá tu fototeca y revelá imágenes RAW.",
+    "color": "F0A010",
+    "detalle": "Recorré una biblioteca de fotos y revelá imágenes RAW sin destruir el original en una app nativa escrita en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/lightcraft",
+    "flatpakref": "https://getartcraft.com/apps/lightcraft/lightcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.lightcraft"
+  },
+  "pdfcraft": {
+    "nombre": "PdfCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Leé, organizá y combiná archivos PDF.",
+    "color": "B00020",
+    "detalle": "Abrí, organizá, combiná, dividí y protegé documentos PDF en una app nativa escrita en Rust, sin cuentas ni nube. Está en alpha temprana y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/pdfcraft",
+    "flatpakref": "https://getartcraft.com/apps/pdfcraft/pdfcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.pdfcraft"
+  },
+  "effectcraft": {
+    "nombre": "EffectCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Armá composiciones, animaciones y efectos visuales.",
+    "color": "E03090",
+    "detalle": "Creá composiciones con capas, fotogramas clave, expresiones, cámaras y cola de render en un compositor nativo escrito en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/effectcraft",
+    "flatpakref": "https://getartcraft.com/apps/effectcraft/effectcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.effectcraft"
+  },
+  "anicraft": {
+    "nombre": "AniCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Animá vectores en 2D con línea de tiempo.",
+    "color": "D0C000",
+    "detalle": "Dibujá sobre el escenario, animá en la línea de tiempo y ajustá interpolaciones en un estudio de animación vectorial 2D escrito en Rust. Está en alpha temprana y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/anicraft",
+    "flatpakref": "https://getartcraft.com/apps/anicraft/anicraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.anicraft"
+  },
+  "designcraft": {
+    "nombre": "DesignCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Maquetá páginas y publicaciones con estilos.",
+    "color": "70B010",
+    "detalle": "Componé páginas y dobles páginas con estilos, muestras de color, texto enlazado y composición tipográfica en una app nativa escrita en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/designcraft",
+    "flatpakref": "https://getartcraft.com/apps/designcraft/designcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.designcraft"
+  },
+  "figcraft": {
+    "nombre": "FigCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Diseñá interfaces, componentes y prototipos.",
+    "color": "00D090",
+    "detalle": "Diseñá marcos, componentes, variantes, estilos y prototipos en una app nativa y offline escrita en Rust. Está en alpha temprana y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/figcraft",
+    "flatpakref": "https://getartcraft.com/apps/figcraft/figcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.figcraft"
+  },
+  "texturecraft": {
+    "nombre": "TextureCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Pintá texturas PBR sobre modelos 3D.",
+    "color": "C06020",
+    "detalle": "Pintá materiales PBR en capas sobre modelos 3D, horneá mapas y exportá texturas para distintos motores en una app nativa escrita en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/texturecraft",
+    "flatpakref": "https://getartcraft.com/apps/texturecraft/texturecraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.texturecraft"
+  },
+  "materialcraft": {
+    "nombre": "MaterialCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Creá materiales PBR con un grafo de nodos.",
+    "color": "108090",
+    "detalle": "Construí materiales PBR con ruidos, patrones, filtros y un grafo de nodos, y exportá los mapas en una app nativa escrita en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/materialcraft",
+    "flatpakref": "https://getartcraft.com/apps/materialcraft/materialcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.materialcraft"
+  },
+  "soundcraft": {
+    "nombre": "SoundCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Grabá y mezclá audio multipista con MIDI.",
+    "color": "10A0C0",
+    "detalle": "Editá y mezclá pistas de audio y MIDI con inserts, envíos, paneo surround y procesos offline en una estación de audio nativa escrita en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/soundcraft",
+    "flatpakref": "https://getartcraft.com/apps/soundcraft/soundcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.soundcraft"
+  },
+  "wordcraft": {
+    "nombre": "WordCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Escribí documentos compatibles con DOCX.",
+    "color": "3050D0",
+    "detalle": "Redactá textos con estilos, tablas, control de cambios y referencias en un procesador de textos nativo escrito en Rust que lee y escribe DOCX. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/wordcraft",
+    "flatpakref": "https://getartcraft.com/apps/wordcraft/wordcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.wordcraft"
+  },
+  "deckcraft": {
+    "nombre": "DeckCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Prepará presentaciones con diapositivas y plantillas.",
+    "color": "F06010",
+    "detalle": "Armá presentaciones con plantillas de diapositiva, formas vectoriales, transiciones y vista del presentador en una app nativa escrita en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/deckcraft",
+    "flatpakref": "https://getartcraft.com/apps/deckcraft/deckcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.deckcraft"
+  },
+  "cadcraft": {
+    "nombre": "CADCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Dibujá planos técnicos con capas y cotas.",
+    "color": "10A0C0",
+    "detalle": "Dibujá con línea de comandos, referencias a objetos, capas, cotas y bloques en una app de diseño asistido nativa escrita en Rust. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/cadcraft",
+    "flatpakref": "https://getartcraft.com/apps/cadcraft/cadcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.cadcraft"
+  },
+  "gridcraft": {
+    "nombre": "GridCraft",
+    "categoria": "ArtCraft",
+    "descripcion": "Armá planillas de cálculo y gráficos.",
+    "color": "109050",
+    "detalle": "Creá planillas con fórmulas, rangos, tablas dinámicas y gráficos en una app nativa escrita en Rust que lee y escribe XLSX. Está en desarrollo y se instala como Flatpak desde el repositorio OCI oficial de ArtCraft.",
+    "web": "https://getartcraft.com/apps/gridcraft",
+    "flatpakref": "https://getartcraft.com/apps/gridcraft/gridcraft-oci.flatpakref",
+    "flatpak": "ai.storyteller.gridcraft"
+  },
+  "zoom": {
+    "nombre": "Zoom",
+    "categoria": "Mensajería",
+    "descripcion": "Hacé videollamadas, reuniones y compartí pantalla.",
+    "color": "2D8CFF",
+    "detalle": "Organizá reuniones, compartí pantalla y coordiná clases o equipos de trabajo. Algunas funciones y la duración de las llamadas dependen del plan de tu cuenta.",
+    "web": "https://zoom.us/",
+    "flathub": "us.zoom.Zoom"
+  },
+  "signal": {
+    "nombre": "Signal",
+    "categoria": "Mensajería",
+    "descripcion": "Chateá y llamá con cifrado de extremo a extremo.",
+    "color": "3A76F0",
+    "detalle": "Enviá mensajes, fotos y archivos, y hacé llamadas o videollamadas. El cifrado de extremo a extremo protege las conversaciones y el número de teléfono se usa para registrar la cuenta.",
+    "web": "https://signal.org/download/",
+    "flathub": "org.signal.Signal"
+  },
+  "element": {
+    "nombre": "Element",
+    "categoria": "Mensajería",
+    "descripcion": "Conversá en salas y mensajes directos sobre Matrix.",
+    "color": "0DBD8B",
+    "detalle": "Usá salas, mensajes directos y llamadas con cuentas de Matrix. Podés elegir un servidor público o conectarte al servidor de tu organización.",
+    "web": "https://element.io/download",
+    "flathub": "im.riot.Riot"
+  },
+  "mattermost": {
+    "nombre": "Mattermost",
+    "categoria": "Mensajería",
+    "descripcion": "Reuní la comunicación de tu equipo en canales.",
+    "color": "1E325C",
+    "detalle": "Organizá conversaciones por canales, compartí archivos y seguí hilos de trabajo. Para usarlo necesitás la dirección del servidor de tu equipo o comunidad.",
+    "web": "https://mattermost.com/download/",
+    "flathub": "com.mattermost.Desktop"
+  },
+  "zulip": {
+    "nombre": "Zulip",
+    "categoria": "Mensajería",
+    "descripcion": "Seguí conversaciones organizadas por temas.",
+    "color": "52A3E5",
+    "detalle": "Separar cada tema en su propio hilo ayuda a retomar conversaciones sin perder contexto. Funciona con zulipchat.com o con un servidor propio.",
+    "web": "https://zulip.com/",
+    "flathub": "org.zulip.Zulip"
+  },
+  "jitsi": {
+    "nombre": "Jitsi Meet",
+    "categoria": "Mensajería",
+    "descripcion": "Iniciá videollamadas sin crear una cuenta.",
+    "color": "2E7BF6",
+    "detalle": "Creá una reunión, compartí el enlace e invitá a otras personas desde el navegador o la app. La calidad depende de la conexión y de los servicios de Jitsi que elijas.",
+    "web": "https://jitsi.org/",
+    "flathub": "org.jitsi.jitsi-meet"
+  },
+  "onlyoffice": {
+    "nombre": "ONLYOFFICE",
+    "categoria": "Documentos",
+    "descripcion": "Editá documentos, planillas y presentaciones.",
+    "color": "E64B2D",
+    "detalle": "Trabajá con archivos DOCX, XLSX y PPTX en un mismo paquete y guardá también en los formatos abiertos de documentos. Admite edición colaborativa si conectás un servidor compatible.",
+    "web": "https://www.onlyoffice.com/",
+    "flathub": "org.onlyoffice.desktopeditors"
+  },
+  "wps-office": {
+    "nombre": "WPS Office",
+    "categoria": "Documentos",
+    "descripcion": "Abrí y editá documentos, planillas y presentaciones.",
+    "color": "DC3E37",
+    "detalle": "Redactá textos, armá planillas y prepará presentaciones con archivos de Microsoft Office. Algunas herramientas y servicios en la nube requieren una cuenta o suscripción.",
+    "web": "https://www.wps.com/",
+    "flathub": "com.wps.Office"
+  },
+  "calibre": {
+    "nombre": "calibre",
+    "categoria": "Documentos",
+    "descripcion": "Organizá, convertí y leé tu biblioteca de libros.",
+    "color": "B24A2F",
+    "detalle": "Agregá libros en distintos formatos, editá sus metadatos y convertí entre EPUB, MOBI, PDF y otros. El lector integrado permite leer sin salir de la app.",
+    "web": "https://calibre-ebook.com/",
+    "flathub": "com.calibre_ebook.calibre"
+  },
+  "zotero": {
+    "nombre": "Zotero",
+    "categoria": "Documentos",
+    "descripcion": "Reuní fuentes y citas para tus investigaciones.",
+    "color": "CC2936",
+    "detalle": "Guardá artículos, páginas web y libros, organizalos por colecciones y generá citas y bibliografías. La sincronización entre equipos requiere una cuenta de Zotero.",
+    "web": "https://www.zotero.org/",
+    "flathub": "org.zotero.Zotero"
+  },
+  "okular": {
+    "nombre": "Okular",
+    "categoria": "Documentos",
+    "descripcion": "Leé y anotá documentos PDF.",
+    "color": "3B8C88",
+    "detalle": "Abrí PDF, cómics y libros electrónicos, resaltá texto y agregá notas o dibujos. También permite revisar formularios y documentos escaneados.",
+    "web": "https://apps.kde.org/okular/",
+    "flathub": "org.kde.okular"
+  },
+  "xournalpp": {
+    "nombre": "Xournal++",
+    "categoria": "Documentos",
+    "descripcion": "Escribí apuntes y anotá documentos a mano alzada.",
+    "color": "2E86AB",
+    "detalle": "Usá una tableta, el mouse o el teclado para escribir, dibujar y anotar PDF. Es útil para tomar notas de clase y completar formularios.",
+    "web": "https://xournalpp.github.io/",
+    "flathub": "com.github.xournalpp.xournalpp"
+  },
+  "foliate": {
+    "nombre": "Foliate",
+    "categoria": "Documentos",
+    "descripcion": "Leé libros electrónicos con una interfaz cómoda.",
+    "color": "8E44AD",
+    "detalle": "Abrí archivos EPUB, MOBI y otros formatos, ajustá tipografía, márgenes y tema de lectura, y seguí tus avances por capítulo.",
+    "web": "https://johnfactotum.github.io/foliate/",
+    "flathub": "com.github.johnfactotum.Foliate"
+  },
+  "obsidian": {
+    "nombre": "Obsidian",
+    "categoria": "Editores de texto",
+    "descripcion": "Tomá notas en Markdown y conectá tus ideas.",
+    "color": "6F43C2",
+    "detalle": "Escribí notas locales en Markdown, enlazalas entre sí y organizá proyectos con carpetas y etiquetas. Algunas funciones de publicación y sincronización requieren una cuenta.",
+    "web": "https://obsidian.md/",
+    "flathub": "md.obsidian.Obsidian"
+  },
+  "joplin": {
+    "nombre": "Joplin",
+    "categoria": "Editores de texto",
+    "descripcion": "Guardá notas y listas sincronizadas en Markdown.",
+    "color": "1769AA",
+    "detalle": "Tomá notas, armá listas de tareas y adjuntá archivos o imágenes. Podés sincronizar el contenido con Joplin Cloud, Nextcloud, Dropbox u otro servicio compatible.",
+    "web": "https://joplinapp.org/",
+    "flathub": "net.cozic.joplin_desktop"
+  },
+  "logseq": {
+    "nombre": "Logseq",
+    "categoria": "Editores de texto",
+    "descripcion": "Organizá notas y tareas con vínculos diarios.",
+    "color": "2A2933",
+    "detalle": "Usá una estructura de bloques y diarios para escribir, enlazar ideas y hacer seguimiento de tareas. Los archivos se guardan en tu equipo.",
+    "web": "https://logseq.com/",
+    "flathub": "com.logseq.Logseq"
+  },
+  "standardnotes": {
+    "nombre": "Standard Notes",
+    "categoria": "Editores de texto",
+    "descripcion": "Escribí notas cifradas y sincronizadas.",
+    "color": "0C7C84",
+    "detalle": "Creá notas simples o con formato, protegé tu cuenta con cifrado de extremo a extremo y sincronizá entre dispositivos. Las funciones avanzadas dependen del plan de Standard Notes.",
+    "web": "https://standardnotes.com/",
+    "flathub": "org.standardnotes.standardnotes"
+  },
+  "todoist": {
+    "nombre": "Todoist",
+    "categoria": "Utilidades",
+    "descripcion": "Organizá tareas y proyectos en un solo lugar.",
+    "color": "E44332",
+    "detalle": "Anotá tareas, agrupalas en proyectos y asignales fechas o prioridades. La sincronización y algunas vistas requieren una cuenta de Todoist.",
+    "web": "https://www.todoist.com/",
+    "flathub": "com.todoist.Todoist"
+  },
+  "ticktick": {
+    "nombre": "TickTick",
+    "categoria": "Utilidades",
+    "descripcion": "Planeá tareas, recordatorios y hábitos.",
+    "color": "4772FA",
+    "detalle": "Creá listas, fechas de vencimiento y recordatorios, y revisá tu agenda diaria o semanal. Algunas funciones requieren una cuenta o suscripción.",
+    "web": "https://ticktick.com/",
+    "flathub": "com.ticktick.TickTick"
+  },
+  "bitwarden": {
+    "nombre": "Bitwarden",
+    "categoria": "Utilidades",
+    "descripcion": "Guardá contraseñas y datos de acceso cifrados.",
+    "color": "175DDC",
+    "detalle": "Administrá contraseñas, notas seguras y claves de un solo uso en una bóveda cifrada. Para sincronizar entre equipos necesitás una cuenta de Bitwarden.",
+    "web": "https://bitwarden.com/download/",
+    "flathub": "com.bitwarden.desktop"
+  },
+  "onepassword": {
+    "nombre": "1Password",
+    "categoria": "Utilidades",
+    "descripcion": "Administrá contraseñas y códigos de un solo uso.",
+    "color": "1A8CFF",
+    "detalle": "Guardá contraseñas, documentos y códigos de verificación en una bóveda protegida. Requiere una cuenta de 1Password para sincronizar y desbloquear tus datos.",
+    "web": "https://1password.com/downloads/linux/",
+    "flathub": "com.onepassword.OnePassword"
+  },
+  "anydesk": {
+    "nombre": "AnyDesk",
+    "categoria": "Utilidades",
+    "descripcion": "Conectate a otra computadora para dar soporte.",
+    "color": "EF443B",
+    "detalle": "Controlá un escritorio remoto o compartí el tuyo para resolver tareas a distancia. La conexión necesita autorización en el equipo remoto y funciona mejor con buena red.",
+    "web": "https://anydesk.com/download",
+    "flathub": "com.anydesk.Anydesk"
+  },
+  "rustdesk": {
+    "nombre": "RustDesk",
+    "categoria": "Utilidades",
+    "descripcion": "Controlá escritorios remotos con una alternativa abierta.",
+    "color": "0091FF",
+    "detalle": "Conectate por ID o usá un servidor propio para coordinar el acceso remoto. Podés compartir pantalla, transferir archivos y ajustar la seguridad de cada sesión.",
+    "web": "https://rustdesk.com/",
+    "flathub": "com.rustdesk.RustDesk"
+  },
+  "dropbox": {
+    "nombre": "Dropbox",
+    "categoria": "Utilidades",
+    "descripcion": "Sincronizá tus archivos entre computadoras.",
+    "color": "0061FE",
+    "detalle": "Elegí carpetas para respaldarlas en Dropbox y acceder a ellas desde otros equipos. La cuenta gratuita tiene un espacio limitado y requiere iniciar sesión.",
+    "web": "https://www.dropbox.com/install-linux",
+    "flathub": "com.dropbox.Client"
+  },
+  "nextcloud": {
+    "nombre": "Nextcloud",
+    "categoria": "Utilidades",
+    "descripcion": "Sincronizá archivos con tu servidor Nextcloud.",
+    "color": "0082C9",
+    "detalle": "Conectá una cuenta de Nextcloud para mantener carpetas sincronizadas y compartir archivos. Podés usar un servidor propio, uno de tu organización o un proveedor público.",
+    "web": "https://nextcloud.com/install/",
+    "flathub": "com.nextcloud.desktopclient.nextcloud"
+  },
+  "localsend": {
+    "nombre": "LocalSend",
+    "categoria": "Utilidades",
+    "descripcion": "Compartí archivos por la red local sin cuentas.",
+    "color": "1E88E5",
+    "detalle": "Enviá fotos, documentos y carpetas a otros equipos que tengan LocalSend en la misma red Wi-Fi. No necesita internet ni servicios en la nube.",
+    "web": "https://localsend.org/",
+    "flathub": "org.localsend.localsend_app"
+  },
+  "flameshot": {
+    "nombre": "Flameshot",
+    "categoria": "Utilidades",
+    "descripcion": "Capturá pantallas y anotalas al instante.",
+    "color": "D73333",
+    "detalle": "Elegí una región de la pantalla, agregá flechas, texto o marcas y guardá o copiá la imagen. También permite capturar una ventana o todo el escritorio.",
+    "web": "https://flameshot.org/",
+    "flathub": "org.flameshot.Flameshot"
+  },
+  "jdownloader": {
+    "nombre": "JDownloader",
+    "categoria": "Utilidades",
+    "descripcion": "Descargá archivos alojados en servidores de enlaces.",
+    "color": "E0A800",
+    "detalle": "Pegá una lista de enlaces para descargar archivos y administrar la cola de espera. Algunos servidores piden espera, captcha o una cuenta premium.",
+    "web": "https://jdownloader.org/",
+    "flathub": "org.jdownloader.JDownloader"
+  },
+  "qbittorrent": {
+    "nombre": "qBittorrent",
+    "categoria": "Utilidades",
+    "descripcion": "Descargá archivos por BitTorrent.",
+    "color": "2F67B2",
+    "detalle": "Abrí archivos .torrent o agregá enlaces magnet, controlá la velocidad y elegí qué archivos descargar. No incluye contenido; compartí solo material que tengas derecho a distribuir.",
+    "web": "https://www.qbittorrent.org/",
+    "flathub": "org.qbittorrent.qBittorrent"
+  },
+  "flatseal": {
+    "nombre": "Flatseal",
+    "categoria": "Utilidades",
+    "descripcion": "Revisá y ajustá los permisos de las apps Flatpak.",
+    "color": "2C3E50",
+    "detalle": "Mirá qué carpetas, dispositivos y servicios puede usar cada app instalada como Flatpak y cambiá sus permisos. Los cambios se aplican a tu usuario.",
+    "web": "https://github.com/tchx84/Flatseal",
+    "flathub": "com.github.tchx84.Flatseal"
+  },
+  "warehouse": {
+    "nombre": "Warehouse",
+    "categoria": "Utilidades",
+    "descripcion": "Administrá apps Flatpak, sus datos y versiones.",
+    "color": "3E7BFA",
+    "detalle": "Consultá las apps instaladas, abrí sus carpetas de datos, borrá información que ya no usás y revisá versiones disponibles. También sirve para quitar Flatpaks sin usar la terminal.",
+    "web": "https://flathub.org/apps/io.github.flattool.Warehouse",
+    "flathub": "io.github.flattool.Warehouse"
+  },
+  "missioncenter": {
+    "nombre": "Mission Center",
+    "categoria": "Utilidades",
+    "descripcion": "Seguí el uso de CPU, memoria, disco y red.",
+    "color": "2D6CDF",
+    "detalle": "Revisá el consumo de recursos por proceso, la actividad de discos y el tráfico de red en tiempo real. Es útil para detectar qué app está usando más memoria o procesador.",
+    "web": "https://missioncenter.io/",
+    "flathub": "io.missioncenter.MissionCenter"
+  },
+  "pinta": {
+    "nombre": "Pinta",
+    "categoria": "Editores de fotos",
+    "descripcion": "Dibujá y retocá imágenes con capas.",
+    "color": "307566",
+    "detalle": "Trabajá con capas, selecciones, pinceles y ajustes de color para retocar fotos o hacer dibujos. Guardá tus proyectos y exportalos a PNG, JPEG u otros formatos.",
+    "web": "https://www.pinta-project.com/",
+    "flathub": "com.github.PintaProject.Pinta"
+  },
+  "darktable": {
+    "nombre": "darktable",
+    "categoria": "Editores de fotos",
+    "descripcion": "Revelá fotos RAW y ajustá su color.",
+    "color": "377D22",
+    "detalle": "Organizá tu archivo fotográfico y revelá archivos RAW con controles de exposición, color y detalle. Los cambios se guardan sin modificar la imagen original.",
+    "web": "https://www.darktable.org/",
+    "flathub": "org.darktable.Darktable"
+  },
+  "rawtherapee": {
+    "nombre": "RawTherapee",
+    "categoria": "Editores de fotos",
+    "descripcion": "Procesá fotografías RAW con control fino.",
+    "color": "5E5C5C",
+    "detalle": "Ajustá luz, color, ruido y nitidez en sesiones de revelado por lotes. Es una alternativa para fotógrafos que necesitan control detallado del revelado RAW.",
+    "web": "https://rawtherapee.com/",
+    "flathub": "com.rawtherapee.RawTherapee"
+  },
+  "handbrake": {
+    "nombre": "HandBrake",
+    "categoria": "Edición de video",
+    "descripcion": "Convertí videos a otros formatos y tamaños.",
+    "color": "E65625",
+    "detalle": "Elegí un archivo o una carpeta, definí el formato de salida y ajustá calidad, resolución o audio. Sirve para reducir el peso de videos y prepararlos para otros reproductores.",
+    "web": "https://handbrake.fr/",
+    "flathub": "fr.handbrake.ghb"
+  },
+  "musescore": {
+    "nombre": "MuseScore",
+    "categoria": "Producción musical",
+    "descripcion": "Escribí partituras y escuchá cómo suenan.",
+    "color": "1C5B9E",
+    "detalle": "Creá partituras con notación estándar o de percusión, reproducí el resultado y exportalo a PDF, MIDI o MusicXML. La descarga de partituras de la comunidad requiere una cuenta.",
+    "web": "https://musescore.org/",
+    "flathub": "org.musescore.MuseScore"
+  },
+  "ardour": {
+    "nombre": "Ardour",
+    "categoria": "Producción musical",
+    "descripcion": "Grabá y mezclá audio multipista.",
+    "color": "8B1E3F",
+    "detalle": "Armá sesiones con varias pistas, grabá desde la entrada de audio y mezclá con plugins y automatización. Podés conectar una placa o interfaz externa para trabajar.",
+    "web": "https://ardour.org/",
+    "flathub": "org.ardour.Ardour"
+  },
+  "tenacity": {
+    "nombre": "Tenacity",
+    "categoria": "Producción musical",
+    "descripcion": "Editá y grabá audio con una alternativa a Audacity.",
+    "color": "C73D52",
+    "detalle": "Cortá, mezclá y aplicá efectos a grabaciones de audio, y exportá el resultado a formatos como WAV, MP3 u OGG. Conserva el flujo clásico de edición multipista.",
+    "web": "https://tenacityaudio.org/",
+    "flathub": "org.tenacityaudio.Tenacity"
+  },
+  "hydrogen": {
+    "nombre": "Hydrogen",
+    "categoria": "Producción musical",
+    "descripcion": "Programá ritmos y secuencias de batería.",
+    "color": "00A0D2",
+    "detalle": "Armá patrones de batería con una caja de ritmos paso a paso, combiná capas y exportá la canción como audio o MIDI. Es útil para bosquejar bases musicales.",
+    "web": "https://hydrogen-music.org/",
+    "flathub": "org.hydrogenmusic.Hydrogen"
+  },
+  "strawberry": {
+    "nombre": "Strawberry",
+    "categoria": "Reproductores",
+    "descripcion": "Organizá y reproducí tu colección de música.",
+    "color": "C3272B",
+    "detalle": "Indexá tu biblioteca, editá etiquetas, armá listas de reproducción y reproducí formatos sin pérdida. También puede buscar portadas y letras en línea.",
+    "web": "https://www.strawberrymusicplayer.org/",
+    "flathub": "org.strawberrymusicplayer.strawberry"
+  },
+  "audacious": {
+    "nombre": "Audacious",
+    "categoria": "Reproductores",
+    "descripcion": "Reproducí música con un reproductor liviano.",
+    "color": "4A90D9",
+    "detalle": "Abrí carpetas o listas de reproducción y escuchá música con bajo consumo de recursos. Admite temas visuales y complementos para formatos adicionales.",
+    "web": "https://audacious-media-player.org/",
+    "flathub": "org.atheme.audacious"
+  },
+  "mpv": {
+    "nombre": "mpv",
+    "categoria": "Reproductores",
+    "descripcion": "Reproducí video con controles avanzados.",
+    "color": "7B2D8E",
+    "detalle": "Abrí archivos de video o enlaces en línea con aceleración por hardware y filtros de imagen. Los controles avanzados aparecen al mover el mouse o con atajos de teclado.",
+    "web": "https://mpv.io/",
+    "flathub": "io.mpv.Mpv"
+  },
+  "kodi": {
+    "nombre": "Kodi",
+    "categoria": "Reproductores",
+    "descripcion": "Convertí tu equipo en un centro multimedia.",
+    "color": "17B2E7",
+    "detalle": "Navegá películas, series, música y fotos con una interfaz pensada para pantalla grande o control remoto. Los complementos y las bibliotecas se configuran desde la misma app.",
+    "web": "https://kodi.tv/",
+    "flathub": "tv.kodi.Kodi"
+  },
+  "stremio": {
+    "nombre": "Stremio",
+    "categoria": "Reproductores",
+    "descripcion": "Reuní series, películas y canales en un catálogo.",
+    "color": "6D3DF5",
+    "detalle": "Armá tu biblioteca y descubrí contenido con complementos de catálogo. Algunos complementos o fuentes requieren una cuenta o configuración adicional.",
+    "web": "https://www.stremio.com/",
+    "flathub": "com.stremio.Stremio"
+  },
+  "plex": {
+    "nombre": "Plex",
+    "categoria": "Reproductores",
+    "descripcion": "Reproducí tu biblioteca multimedia de Plex.",
+    "color": "E5A00D",
+    "detalle": "Iniciá sesión con tu cuenta de Plex para ver películas, series y música desde tu servidor. El servidor puede estar en esta u otra computadora de tu red.",
+    "web": "https://www.plex.tv/",
+    "flathub": "tv.plex.PlexDesktop"
+  },
+  "jellyfin": {
+    "nombre": "Jellyfin Desktop",
+    "categoria": "Reproductores",
+    "descripcion": "Reproducí música y video desde tu servidor Jellyfin.",
+    "color": "00A4DC",
+    "detalle": "Conectate a un servidor Jellyfin propio o compartido para ver películas, series y música. No necesita una cuenta en la nube ni una suscripción.",
+    "web": "https://jellyfin.org/downloads/",
+    "flathub": "org.jellyfin.JellyfinDesktop"
+  },
+  "freetube": {
+    "nombre": "FreeTube",
+    "categoria": "Reproductores",
+    "descripcion": "Mirá videos de YouTube desde una app de escritorio.",
+    "color": "D50000",
+    "detalle": "Buscá canales, reproducí videos y guardá suscripciones o listas en tu equipo. Permite elegir cómo cargar los videos sin depender del navegador.",
+    "web": "https://freetubeapp.io/",
+    "flathub": "io.freetubeapp.FreeTube"
+  },
+  "postman": {
+    "nombre": "Postman",
+    "categoria": "Desarrollo",
+    "descripcion": "Probá y documentá APIs.",
+    "color": "FF6C37",
+    "detalle": "Armá colecciones de solicitudes HTTP, guardá ejemplos de respuestas y compartí pruebas con tu equipo. Para sincronizar en la nube necesitás una cuenta de Postman.",
+    "web": "https://www.postman.com/downloads/",
+    "flathub": "com.getpostman.Postman"
+  },
+  "insomnia": {
+    "nombre": "Insomnia",
+    "categoria": "Desarrollo",
+    "descripcion": "Diseñá y probá solicitudes HTTP y GraphQL.",
+    "color": "5849D9",
+    "detalle": "Organizá solicitudes en colecciones y espacios de trabajo, usá variables de entorno y revisá las respuestas. Algunas funciones de colaboración requieren una cuenta de Insomnia.",
+    "web": "https://insomnia.rest/download",
+    "flathub": "rest.insomnia.Insomnia"
+  },
+  "dbeaver": {
+    "nombre": "DBeaver Community",
+    "categoria": "Desarrollo",
+    "descripcion": "Administrá bases de datos SQL desde una interfaz.",
+    "color": "382923",
+    "detalle": "Conectate a PostgreSQL, MySQL, SQLite, MariaDB y otros motores para explorar tablas, ejecutar consultas y exportar resultados. Los controladores JDBC se configuran desde la app.",
+    "web": "https://dbeaver.io/download/",
+    "flathub": "io.dbeaver.DBeaverCommunity"
+  },
+  "beekeeperstudio": {
+    "nombre": "Beekeeper Studio",
+    "categoria": "Desarrollo",
+    "descripcion": "Consultá bases de datos SQL modernas.",
+    "color": "F59E0B",
+    "detalle": "Escribí consultas con autocompletado, editá filas en una grilla y guardá conexiones a distintos motores. Algunas funciones de pago se ofrecen dentro de la app.",
+    "web": "https://www.beekeeperstudio.io/",
+    "flathub": "io.beekeeperstudio.Studio"
+  },
+  "gitkraken": {
+    "nombre": "GitKraken",
+    "categoria": "Desarrollo",
+    "descripcion": "Gestioná ramas, commits y remotos de Git.",
+    "color": "13B4A6",
+    "detalle": "Visualizá el historial de Git, creá ramas, resolvé conflictos y trabajá con repositorios locales o de GitHub, GitLab y Bitbucket. Algunas integraciones requieren una cuenta de GitKraken.",
+    "web": "https://www.gitkraken.com/",
+    "flathub": "com.axosoft.GitKraken"
+  },
+  "zed": {
+    "nombre": "Zed",
+    "categoria": "Desarrollo",
+    "descripcion": "Editá código con un editor rápido y colaborativo.",
+    "color": "084C5A",
+    "detalle": "Abrí proyectos, editá con vim o atajos tradicionales y compartí sesiones de código con otras personas. Admite extensiones de lenguajes y servidores remotos.",
+    "web": "https://zed.dev/",
+    "flathub": "dev.zed.Zed"
+  },
+  "arduino": {
+    "nombre": "Arduino IDE",
+    "categoria": "Desarrollo",
+    "descripcion": "Programá placas Arduino y cargá tus bocetos.",
+    "color": "00979D",
+    "detalle": "Escribí bocetos, seleccioná la placa y el puerto y cargá el programa en tu Arduino. El gestor de placas y bibliotecas permite sumar soporte para otros modelos.",
+    "web": "https://www.arduino.cc/en/software",
+    "flathub": "cc.arduino.IDE2"
+  },
+  "termius": {
+    "nombre": "Termius",
+    "categoria": "Desarrollo",
+    "descripcion": "Administrá conexiones SSH y terminales.",
+    "color": "4C5FF9",
+    "detalle": "Guardá hosts, claves y grupos de servidores en una libreta de conexiones SSH. La sincronización entre equipos y algunas funciones requieren una cuenta de Termius.",
+    "web": "https://termius.com/",
+    "flathub": "com.termius.Termius"
+  },
+  "bruno": {
+    "nombre": "Bruno",
+    "categoria": "Desarrollo",
+    "descripcion": "Probá APIs con colecciones guardadas en archivos.",
+    "color": "F76B1C",
+    "detalle": "Creá solicitudes, colecciones y entornos guardados en tu equipo para probar APIs sin depender de la nube. Admite colecciones de equipo y exportación de datos.",
+    "web": "https://www.usebruno.com/",
+    "flathub": "com.usebruno.Bruno"
+  },
+  "heroic": {
+    "nombre": "Heroic Games Launcher",
+    "categoria": "Juegos",
+    "descripcion": "Abrí juegos de Epic, GOG y Amazon en Linux.",
+    "color": "4A4A4A",
+    "detalle": "Iniciá sesión para acceder a tu biblioteca, descargar juegos y configurar Proton o Wine. El rendimiento depende de la GPU y de cada título.",
+    "web": "https://heroicgameslauncher.com/",
+    "flathub": "com.heroicgameslauncher.hgl"
+  },
+  "retroarch": {
+    "nombre": "RetroArch",
+    "categoria": "Juegos",
+    "descripcion": "Jugá con emuladores y mandos desde un mismo frente.",
+    "color": "2A4D69",
+    "detalle": "Elegí núcleos de emulación, importá tus juegos y configurá controles o filtros de imagen. Cada sistema necesita sus propios archivos de juego.",
+    "web": "https://www.retroarch.com/",
+    "flathub": "org.libretro.RetroArch"
+  },
+  "prismlauncher": {
+    "nombre": "Prism Launcher",
+    "categoria": "Juegos",
+    "descripcion": "Iniciá y administrá instancias de Minecraft.",
+    "color": "42B883",
+    "detalle": "Creá instancias con distintas versiones y mods, asigná cuentas y revisá registros. Requiere una cuenta de Microsoft o un servicio alternativo para jugar en línea.",
+    "web": "https://prismlauncher.org/",
+    "flathub": "org.prismlauncher.PrismLauncher"
+  },
+  "dolphin-emu": {
+    "nombre": "Dolphin Emulator",
+    "categoria": "Juegos",
+    "descripcion": "Emulá juegos de GameCube y Wii.",
+    "color": "2C6EBD",
+    "detalle": "Configurá gráficos, audio y controles para ejecutar juegos de GameCube y Wii. Necesitás tus propias copias legales de los juegos para usarlo.",
+    "web": "https://dolphin-emu.org/",
+    "flathub": "org.DolphinEmu.dolphin-emu"
+  },
+  "ppsspp": {
+    "nombre": "PPSSPP",
+    "categoria": "Juegos",
+    "descripcion": "Emulá juegos de PSP en tu equipo.",
+    "color": "E53935",
+    "detalle": "Ajustá la resolución, los controles y el rendimiento para jugar títulos de PSP. Podés conectar un mando y usar tus propias copias de los juegos.",
+    "web": "https://www.ppsspp.org/",
+    "flathub": "org.ppsspp.PPSSPP"
+  },
+  "btop": {
+    "nombre": "btop++",
+    "categoria": "Terminal",
+    "descripcion": "Supervisá CPU, memoria, discos y red desde la terminal.",
+    "color": "D94F4F",
+    "detalle": "Seguí en tiempo real el uso de CPU, memoria, discos, red y procesos con gráficos en la terminal. La tienda descarga el código fuente fijado por su receta, lo compila y lo instala para tu usuario en esta sesión.",
+    "desarrollador": "Aristocratos",
+    "comando": "fuyi-receta abrir btop",
+    "receta": {
+      "repo": "https://github.com/aristocratos/btop.git",
+      "commit": "a1099d075fa914452366b28c67ff171e21a1f02e",
+      "paquetes": [
+        "g++",
+        "gcc",
+        "libc6-dev",
+        "make"
+      ],
+      "pasos": [
+        [
+          "make",
+          "-C",
+          "{fuente}",
+          "-j{jobs}"
+        ],
+        [
+          "make",
+          "-C",
+          "{fuente}",
+          "PREFIX={prefijo}",
+          "install"
+        ]
+      ],
+      "ejecutable": "bin/btop",
+      "terminal": true
+    }
+  },
+  "fastfetch": {
+    "nombre": "Fastfetch",
+    "categoria": "Terminal",
+    "descripcion": "Mostrá un resumen vistoso de tu sistema en la terminal.",
+    "color": "2F7BF6",
+    "detalle": "Consultá información del sistema, hardware y escritorio con un resumen rápido en la terminal. La tienda clona el código fuente fijado, lo compila con CMake y lo deja disponible para tu usuario.",
+    "desarrollador": "fastfetch-cli",
+    "comando": "fuyi-receta abrir fastfetch",
+    "receta": {
+      "repo": "https://github.com/fastfetch-cli/fastfetch.git",
+      "commit": "ec3902f5083caeb3caf8484c7759f76d9cf256ad",
+      "paquetes": [
+        "cmake",
+        "g++",
+        "gcc",
+        "libc6-dev",
+        "make",
+        "pkg-config"
+      ],
+      "pasos": [
+        [
+          "cmake",
+          "-S",
+          "{fuente}",
+          "-B",
+          "{compilacion}",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_INSTALL_PREFIX={prefijo}",
+          "-DBUILD_FLASHFETCH=OFF",
+          "-DENABLE_EMBEDDED_PCIIDS=OFF",
+          "-DENABLE_EMBEDDED_AMDGPUIDS=OFF"
+        ],
+        [
+          "cmake",
+          "--build",
+          "{compilacion}",
+          "-j{jobs}"
+        ],
+        [
+          "cmake",
+          "--install",
+          "{compilacion}"
+        ]
+      ],
+      "ejecutable": "bin/fastfetch",
+      "terminal": true
+    }
+  },
+  "tty-clock": {
+    "nombre": "tty-clock",
+    "categoria": "Terminal",
+    "descripcion": "Mostrá un reloj grande y colorido en la terminal.",
+    "color": "2C8C99",
+    "detalle": "Una pantalla de reloj en la terminal con colores, segundos y modo salvapantallas. La tienda descarga el código fuente fijado, lo compila con GCC y ncurses, y lo instala para tu usuario en esta sesión.",
+    "desarrollador": "xorg62 y colaboradores",
+    "comando": "fuyi-receta abrir tty-clock",
+    "receta": {
+      "repo": "https://github.com/xorg62/tty-clock.git",
+      "commit": "f2f847cf2cc2949c8a8b7779a778f366d3743474",
+      "paquetes": [
+        "gcc",
+        "libc6-dev",
+        "libncurses-dev",
+        "make"
+      ],
+      "pasos": [
+        [
+          "make",
+          "-C",
+          "{fuente}",
+          "-j{jobs}"
+        ],
+        [
+          "make",
+          "-C",
+          "{fuente}",
+          "PREFIX={prefijo}",
+          "install"
+        ]
+      ],
+      "ejecutable": "bin/tty-clock",
+      "terminal": true
+    }
+  },
+  "cmatrix": {
+    "nombre": "CMatrix",
+    "categoria": "Terminal",
+    "descripcion": "Mostrá la lluvia de Matrix en tu terminal.",
+    "detalle": "Ejecutá una animación estilo Matrix en la terminal, con colores y velocidad ajustables. La tienda descarga el código fuente fijado por su receta, lo compila y lo instala para tu usuario en esta sesión.",
+    "desarrollador": "Chris Allegretta y colaboradores",
+    "comando": "fuyi-receta abrir cmatrix",
+    "color": "1E7A3A",
+    "receta": {
+      "repo": "https://github.com/abishekvashok/cmatrix.git",
+      "commit": "5c082c64a1296859a11bee60c8c086655953a416",
+      "paquetes": [
+        "cmake",
+        "g++",
+        "gcc",
+        "libc6-dev",
+        "libncurses-dev",
+        "make"
+      ],
+      "pasos": [
+        [
+          "cmake",
+          "-S",
+          "{fuente}",
+          "-B",
+          "{compilacion}",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_INSTALL_PREFIX={prefijo}"
+        ],
+        [
+          "cmake",
+          "--build",
+          "{compilacion}",
+          "-j{jobs}"
+        ],
+        [
+          "cmake",
+          "--install",
+          "{compilacion}"
+        ]
+      ],
+      "ejecutable": "bin/cmatrix",
+      "terminal": true
+    }
+  },
+  "cbonsai": {
+    "nombre": "cbonsai",
+    "categoria": "Terminal",
+    "descripcion": "Hacé crecer un bonsái animado en la terminal.",
+    "detalle": "Generá árboles bonsái en ASCII con animación y opciones de crecimiento. La tienda descarga el código fuente fijado por su receta, lo compila y lo instala para tu usuario en esta sesión.",
+    "desarrollador": "John Allbritton",
+    "comando": "fuyi-receta abrir cbonsai",
+    "color": "3E7A3A",
+    "receta": {
+      "repo": "https://gitlab.com/jallbrit/cbonsai.git",
+      "commit": "9d6352087355ad4db5a3134e4fc22fb37eb01a48",
+      "paquetes": [
+        "gcc",
+        "libc6-dev",
+        "libncurses-dev",
+        "make",
+        "pkg-config"
+      ],
+      "pasos": [
+        [
+          "make",
+          "-C",
+          "{fuente}",
+          "-j{jobs}",
+          "PREFIX={prefijo}"
+        ],
+        [
+          "make",
+          "-C",
+          "{fuente}",
+          "PREFIX={prefijo}",
+          "install"
+        ]
+      ],
+      "ejecutable": "bin/cbonsai",
+      "terminal": true
+    }
+  },
+  "ninvaders": {
+    "nombre": "nInvaders",
+    "categoria": "Juegos",
+    "descripcion": "Jugá Space Invaders en la terminal.",
+    "detalle": "Defendé la Tierra de oleadas de invasores en este juego clásico para la terminal. La tienda descarga el código fuente fijado por su receta, lo compila y lo instala para tu usuario en esta sesión.",
+    "desarrollador": "Thomas Dettbarn y colaboradores",
+    "comando": "fuyi-receta abrir ninvaders",
+    "color": "3A4A8A",
+    "receta": {
+      "repo": "https://github.com/sf-refugees/ninvaders.git",
+      "commit": "ab121853c1d9d168f243687c800a73ca1223b079",
+      "paquetes": [
+        "cmake",
+        "gcc",
+        "libc6-dev",
+        "libncurses-dev",
+        "make"
+      ],
+      "pasos": [
+        [
+          "cmake",
+          "-S",
+          "{fuente}",
+          "-B",
+          "{compilacion}",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_INSTALL_PREFIX={prefijo}"
+        ],
+        [
+          "cmake",
+          "--build",
+          "{compilacion}",
+          "-j{jobs}"
+        ],
+        [
+          "cmake",
+          "--install",
+          "{compilacion}"
+        ]
+      ],
+      "ejecutable": "bin/ninvaders",
+      "terminal": true
+    }
+  },
+  "libreoffice-calc": {
+    "nombre": "Calc",
+    "categoria": "Documentos",
+    "descripcion": "Organizá datos en hojas de cálculo.",
+    "detalle": "Usá fórmulas, tablas dinámicas y gráficos para analizar presupuestos o listas.",
+    "comando": "libreoffice --calc",
+    "color": "354597"
+  },
+  "libreoffice-impress": {
+    "nombre": "Impress",
+    "categoria": "Documentos",
+    "descripcion": "Armá presentaciones con diapositivas.",
+    "detalle": "Combiná imágenes, esquemas y notas para exponer en otra pantalla.",
+    "comando": "libreoffice --impress",
+    "color": "236BB1"
+  },
+  "libreoffice-draw": {
+    "nombre": "Draw",
+    "categoria": "Documentos",
+    "descripcion": "Dibujá diagramas y esquemas.",
+    "detalle": "Conectá formas, agregá etiquetas y exportá el resultado en PDF.",
+    "comando": "libreoffice --draw",
+    "color": "176756"
+  },
+  "libreoffice-base": {
+    "nombre": "Base",
+    "categoria": "Documentos",
+    "descripcion": "Gestioná bases de datos.",
+    "detalle": "Creá tablas, consultas y formularios para trabajar con registros.",
+    "comando": "libreoffice --base",
+    "color": "236BB1"
+  },
+  "libreoffice-math": {
+    "nombre": "Math",
+    "categoria": "Documentos",
+    "descripcion": "Escribí expresiones matemáticas.",
+    "detalle": "Prepará ecuaciones para incorporarlas en tus documentos de LibreOffice.",
+    "comando": "libreoffice --math",
+    "color": "B14734"
+  },
+  "pdfarranger": {
+    "nombre": "PDF Arranger",
+    "categoria": "Documentos",
+    "descripcion": "Reordená y combiná archivos PDF.",
+    "detalle": "Arrastrá las miniaturas para juntar documentos, rotar páginas o separar una selección.",
+    "comando": "pdfarranger",
+    "color": "236BB1"
+  },
+  "simple-scan": {
+    "nombre": "Escáner de documentos",
+    "categoria": "Documentos",
+    "descripcion": "Digitalizá documentos y fotos.",
+    "detalle": "Escaneá varias páginas con un dispositivo compatible y guardalas en un PDF.",
+    "comando": "simple-scan",
+    "color": "236BB1"
+  },
+  "gscan2pdf": {
+    "nombre": "gscan2pdf",
+    "categoria": "Documentos",
+    "descripcion": "Convertí escaneos en PDF.",
+    "detalle": "Corregí la orientación y ordená las páginas antes de exportar.",
+    "comando": "gscan2pdf",
+    "color": "236BB1"
+  },
+  "scribus": {
+    "nombre": "Scribus",
+    "categoria": "Documentos",
+    "descripcion": "Diseñá publicaciones para imprimir.",
+    "detalle": "Componé revistas, folletos y libros con estilos, guías y marcos de texto.",
+    "comando": "scribus",
+    "color": "176756"
+  },
+  "abiword": {
+    "nombre": "AbiWord",
+    "categoria": "Documentos",
+    "descripcion": "Escribí documentos con formato.",
+    "detalle": "Trabajá con párrafos, tablas e imágenes en un procesador de texto liviano.",
+    "comando": "abiword",
+    "color": "236BB1"
+  },
+  "gnumeric": {
+    "nombre": "Gnumeric",
+    "categoria": "Documentos",
+    "descripcion": "Calculá y compará datos.",
+    "detalle": "Importá tablas, aplicá funciones estadísticas y creá gráficos.",
+    "comando": "gnumeric",
+    "color": "236BB1"
+  },
+  "zim": {
+    "nombre": "Zim",
+    "categoria": "Documentos",
+    "descripcion": "Conectá tus notas en una wiki personal.",
+    "detalle": "Organizá páginas por tema y enlazá apuntes entre sí.",
+    "comando": "zim",
+    "color": "236BB1"
+  },
+  "cherrytree": {
+    "nombre": "CherryTree",
+    "categoria": "Documentos",
+    "descripcion": "Agrupá apuntes en un árbol de temas.",
+    "detalle": "Guardá texto con formato, tablas y fragmentos de código.",
+    "comando": "cherrytree",
+    "color": "A32F66"
+  },
+  "ghostwriter": {
+    "nombre": "ghostwriter",
+    "categoria": "Documentos",
+    "descripcion": "Escribí en Markdown con vista previa.",
+    "detalle": "Revisá el documento mientras escribís y exportalo en HTML.",
+    "comando": "ghostwriter",
+    "color": "236BB1"
+  },
+  "texstudio": {
+    "nombre": "TeXstudio",
+    "categoria": "Documentos",
+    "descripcion": "Prepará documentos en LaTeX.",
+    "detalle": "Editá fórmulas y referencias. Para compilar necesitás una distribución de TeX.",
+    "comando": "texstudio",
+    "color": "A32F66"
+  },
+  "focuswriter": {
+    "nombre": "FocusWriter",
+    "categoria": "Documentos",
+    "descripcion": "Escribí a pantalla completa.",
+    "detalle": "Definí metas diarias y ocultá los controles mientras redactás.",
+    "comando": "focuswriter",
+    "color": "176756"
+  },
+  "meld": {
+    "nombre": "Meld",
+    "categoria": "Desarrollo",
+    "descripcion": "Compará archivos y carpetas.",
+    "detalle": "Revisá diferencias lado a lado y combiná cambios entre versiones.",
+    "comando": "meld",
+    "color": "354597"
+  },
+  "gitg": {
+    "nombre": "gitg",
+    "categoria": "Desarrollo",
+    "descripcion": "Explorá el historial de Git.",
+    "detalle": "Recorré ramas y revisá los archivos modificados en cada commit.",
+    "comando": "gitg",
+    "color": "176756"
+  },
+  "git-cola": {
+    "nombre": "Git Cola",
+    "categoria": "Desarrollo",
+    "descripcion": "Prepará cambios para Git.",
+    "detalle": "Seleccioná fragmentos de tus archivos para incluirlos en un commit.",
+    "comando": "git-cola",
+    "color": "354597"
+  },
+  "kate": {
+    "nombre": "Kate",
+    "categoria": "Desarrollo",
+    "descripcion": "Editá varios archivos de código.",
+    "detalle": "Usá vistas divididas, búsqueda entre documentos y resaltado de sintaxis.",
+    "comando": "kate",
+    "color": "176756"
+  },
+  "kdevelop": {
+    "nombre": "KDevelop",
+    "categoria": "Desarrollo",
+    "descripcion": "Desarrollá proyectos de software.",
+    "detalle": "Navegá entre definiciones, compilá y depurá desde el mismo entorno.",
+    "comando": "kdevelop",
+    "color": "236BB1"
+  },
+  "codeblocks": {
+    "nombre": "Code::Blocks",
+    "categoria": "Desarrollo",
+    "descripcion": "Programá en C y C++.",
+    "detalle": "Organizá proyectos y configurá el compilador y el depurador.",
+    "comando": "codeblocks",
+    "color": "A32F66"
+  },
+  "thonny": {
+    "nombre": "Thonny",
+    "categoria": "Desarrollo",
+    "descripcion": "Aprendé a programar en Python.",
+    "detalle": "Ejecutá tu código paso a paso y seguí los valores de las variables.",
+    "comando": "thonny",
+    "color": "236BB1"
+  },
+  "sqlitebrowser": {
+    "nombre": "DB Browser for SQLite",
+    "categoria": "Desarrollo",
+    "descripcion": "Abrí y editá bases SQLite.",
+    "detalle": "Inspeccioná tablas, importá datos y ejecutá consultas SQL.",
+    "comando": "sqlitebrowser",
+    "color": "8146AC"
+  },
+  "qtcreator": {
+    "nombre": "Qt Creator",
+    "categoria": "Desarrollo",
+    "descripcion": "Creá aplicaciones con Qt.",
+    "detalle": "Diseñá interfaces y depurá proyectos con las herramientas de Qt.",
+    "comando": "qtcreator",
+    "color": "B14734"
+  },
+  "godot3": {
+    "nombre": "Godot 3",
+    "categoria": "Desarrollo",
+    "descripcion": "Creá juegos en 2D y 3D.",
+    "detalle": "Armá escenas, animaciones y scripts para proyectos de la serie 3 de Godot.",
+    "comando": "godot3",
+    "color": "354597"
+  },
+  "freecad": {
+    "nombre": "FreeCAD",
+    "categoria": "Diseño 3D",
+    "descripcion": "Modelá piezas paramétricas.",
+    "detalle": "Definí medidas y restricciones para modificar tus diseños sin empezar de cero.",
+    "comando": "freecad",
+    "color": "236BB1"
+  },
+  "openscad": {
+    "nombre": "OpenSCAD",
+    "categoria": "Diseño 3D",
+    "descripcion": "Modelá objetos a partir de código.",
+    "detalle": "Combiná figuras con operaciones geométricas y exportá modelos para impresión 3D.",
+    "comando": "openscad",
+    "color": "A32F66"
+  },
+  "meshlab": {
+    "nombre": "MeshLab",
+    "categoria": "Diseño 3D",
+    "descripcion": "Inspeccioná mallas tridimensionales.",
+    "detalle": "Limpiá geometría, reducí polígonos y convertí modelos entre formatos.",
+    "comando": "meshlab",
+    "color": "236BB1"
+  },
+  "sweethome3d": {
+    "nombre": "Sweet Home 3D",
+    "categoria": "Diseño 3D",
+    "descripcion": "Planificá espacios interiores.",
+    "detalle": "Dibujá la planta, ubicá muebles y recorré las habitaciones en 3D.",
+    "comando": "sweethome3d",
+    "color": "236BB1"
+  },
+  "librecad": {
+    "nombre": "LibreCAD",
+    "categoria": "Dibujo vectorial",
+    "descripcion": "Dibujá planos técnicos en 2D.",
+    "detalle": "Organizá líneas por capas y agregá cotas a tus diseños.",
+    "comando": "librecad",
+    "color": "236BB1"
+  },
+  "dia": {
+    "nombre": "Dia",
+    "categoria": "Dibujo vectorial",
+    "descripcion": "Armá diagramas de flujo.",
+    "detalle": "Conectá símbolos y formas para explicar procesos o redes.",
+    "comando": "dia",
+    "color": "8146AC"
+  },
+  "digikam": {
+    "nombre": "digiKam",
+    "categoria": "Fotos",
+    "descripcion": "Organizá tu archivo fotográfico.",
+    "detalle": "Clasificá fotos por álbumes, etiquetas y fechas, y revisá sus metadatos.",
+    "comando": "digikam",
+    "color": "236BB1"
+  },
+  "gthumb": {
+    "nombre": "gThumb",
+    "categoria": "Fotos",
+    "descripcion": "Explorá y retocá imágenes.",
+    "detalle": "Recortá fotos, cambiá su tamaño y convertí grupos de archivos.",
+    "comando": "gthumb",
+    "color": "A32F66"
+  },
+  "shotwell": {
+    "nombre": "Shotwell",
+    "categoria": "Fotos",
+    "descripcion": "Importá y clasificá fotos.",
+    "detalle": "Recorré imágenes por evento y hacé ajustes de exposición y color.",
+    "comando": "shotwell",
+    "color": "236BB1"
+  },
+  "geeqie": {
+    "nombre": "Geeqie",
+    "categoria": "Fotos",
+    "descripcion": "Compará fotografías.",
+    "detalle": "Revisá varias tomas en paralelo para elegir la más nítida.",
+    "comando": "geeqie",
+    "color": "236BB1"
+  },
+  "mypaint": {
+    "nombre": "MyPaint",
+    "categoria": "Editores de fotos",
+    "descripcion": "Pintá con pinceles digitales.",
+    "detalle": "Dibujá en un lienzo continuo con capas y sensibilidad a la presión.",
+    "comando": "mypaint",
+    "color": "8146AC"
+  },
+  "drawing": {
+    "nombre": "Drawing",
+    "categoria": "Editores de fotos",
+    "descripcion": "Anotá imágenes y capturas.",
+    "detalle": "Agregá flechas y texto o recortá una zona antes de compartirla.",
+    "comando": "drawing",
+    "color": "354597"
+  },
+  "tuxpaint": {
+    "nombre": "Tux Paint",
+    "categoria": "Editores de fotos",
+    "descripcion": "Dibujá con sellos y pinceles.",
+    "detalle": "Explorá herramientas sencillas de dibujo y efectos para los más chicos.",
+    "comando": "tuxpaint",
+    "color": "A32F66"
+  },
+  "pencil2d": {
+    "nombre": "Pencil2D",
+    "categoria": "Edición de video",
+    "descripcion": "Animá dibujos cuadro a cuadro.",
+    "detalle": "Combiná capas de mapas de bits y vectores en una línea de tiempo.",
+    "comando": "pencil2d",
+    "color": "A32F66"
+  },
+  "pitivi": {
+    "nombre": "Pitivi",
+    "categoria": "Edición de video",
+    "descripcion": "Montá videos con varias pistas.",
+    "detalle": "Recortá escenas y combiná clips de video, títulos y audio.",
+    "comando": "pitivi",
+    "color": "176756"
+  },
+  "openshot-qt": {
+    "nombre": "OpenShot",
+    "categoria": "Edición de video",
+    "descripcion": "Editá videos con transiciones.",
+    "detalle": "Ordená clips, sumá títulos y exportá el montaje.",
+    "comando": "openshot-qt",
+    "color": "8146AC"
+  },
+  "simplescreenrecorder": {
+    "nombre": "SimpleScreenRecorder",
+    "categoria": "Edición de video",
+    "descripcion": "Grabá el escritorio X11.",
+    "detalle": "Elegí una región o la pantalla completa y configurá la fuente de audio.",
+    "comando": "simplescreenrecorder",
+    "color": "8146AC"
+  },
+  "cheese": {
+    "nombre": "Cheese",
+    "categoria": "Edición de video",
+    "descripcion": "Sacá fotos con la cámara web.",
+    "detalle": "Grabá clips cortos y probá efectos con una cámara compatible.",
+    "comando": "cheese",
+    "color": "B14734"
+  },
+  "clementine": {
+    "nombre": "Clementine",
+    "categoria": "Música",
+    "descripcion": "Escuchá tu colección de música.",
+    "detalle": "Ordená álbumes, editá etiquetas y prepará listas de reproducción.",
+    "comando": "clementine",
+    "color": "354597"
+  },
+  "rhythmbox": {
+    "nombre": "Rhythmbox",
+    "categoria": "Música",
+    "descripcion": "Reproducí música y radio.",
+    "detalle": "Importá tu biblioteca y organizá listas por artista o género.",
+    "comando": "rhythmbox",
+    "color": "176756"
+  },
+  "easytag": {
+    "nombre": "EasyTAG",
+    "categoria": "Música",
+    "descripcion": "Corregí etiquetas de audio.",
+    "detalle": "Editá títulos y números de pista en varios archivos a la vez.",
+    "comando": "easytag",
+    "color": "236BB1"
+  },
+  "sound-juicer": {
+    "nombre": "Sound Juicer",
+    "categoria": "Música",
+    "descripcion": "Importá tus discos de audio.",
+    "detalle": "Extraé pistas de un CD con una unidad de lectura compatible.",
+    "comando": "sound-juicer",
+    "color": "354597"
+  },
+  "mixxx": {
+    "nombre": "Mixxx",
+    "categoria": "Producción musical",
+    "descripcion": "Mezclá música en vivo.",
+    "detalle": "Prepará puntos de entrada, ajustá el tempo y conectá controladores compatibles.",
+    "comando": "mixxx",
+    "color": "354597"
+  },
+  "pianobooster": {
+    "nombre": "PianoBooster",
+    "categoria": "Producción musical",
+    "descripcion": "Practicá con un teclado MIDI.",
+    "detalle": "Seguí las notas de un archivo MIDI y ensayá por partes.",
+    "comando": "pianobooster",
+    "color": "A32F66"
+  },
+  "gnome-maps": {
+    "nombre": "Mapas",
+    "categoria": "Utilidades",
+    "descripcion": "Buscá lugares y recorridos.",
+    "detalle": "Consultá el mapa y ubicá direcciones con una conexión a internet.",
+    "comando": "gnome-maps",
+    "color": "354597"
+  },
+  "gnome-weather": {
+    "nombre": "Tiempo",
+    "categoria": "Utilidades",
+    "descripcion": "Consultá el pronóstico.",
+    "detalle": "Agregá ciudades y compará temperaturas y condiciones meteorológicas.",
+    "comando": "gnome-weather",
+    "color": "A32F66"
+  },
+  "gnome-clocks": {
+    "nombre": "Relojes",
+    "categoria": "Utilidades",
+    "descripcion": "Creá alarmas y temporizadores.",
+    "detalle": "Consultá otros husos horarios o usá el cronómetro.",
+    "comando": "gnome-clocks",
+    "color": "236BB1"
+  },
+  "gnome-calendar": {
+    "nombre": "Calendario",
+    "categoria": "Utilidades",
+    "descripcion": "Organizá eventos y recordatorios.",
+    "detalle": "Planificá la semana y consultá tu agenda por mes.",
+    "comando": "gnome-calendar",
+    "color": "176756"
+  },
+  "gnome-contacts": {
+    "nombre": "Contactos",
+    "categoria": "Utilidades",
+    "descripcion": "Administrá tu agenda de contactos.",
+    "detalle": "Reuní teléfonos, direcciones y correos en una ficha por persona.",
+    "comando": "gnome-contacts",
+    "color": "8146AC"
+  },
+  "baobab": {
+    "nombre": "Uso del disco",
+    "categoria": "Utilidades",
+    "descripcion": "Encontrá qué ocupa espacio.",
+    "detalle": "Explorá el tamaño de las carpetas con gráficos interactivos.",
+    "comando": "baobab",
+    "color": "A32F66"
+  },
+  "gnome-disk-utility": {
+    "nombre": "Discos",
+    "categoria": "Utilidades",
+    "descripcion": "Consultá las unidades de almacenamiento.",
+    "detalle": "Revisá particiones y datos de las unidades. Formatear elimina el contenido.",
+    "comando": "gnome-disks",
+    "color": "B14734"
+  },
+  "filezilla": {
+    "nombre": "FileZilla",
+    "categoria": "Utilidades",
+    "descripcion": "Transferí archivos a un servidor.",
+    "detalle": "Usá SFTP para copiar archivos entre el equipo y un servidor autorizado.",
+    "comando": "filezilla",
+    "color": "8146AC"
+  },
+  "remmina": {
+    "nombre": "Remmina",
+    "categoria": "Utilidades",
+    "descripcion": "Conectate a un escritorio remoto.",
+    "detalle": "Guardá perfiles para acceder a tus equipos por RDP o VNC.",
+    "comando": "remmina",
+    "color": "176756"
+  },
+  "transmission-gtk": {
+    "nombre": "Transmission",
+    "categoria": "Utilidades",
+    "descripcion": "Gestioná descargas BitTorrent.",
+    "detalle": "Descargá imágenes de sistemas y otros archivos distribuidos por torrent.",
+    "comando": "transmission-gtk",
+    "color": "176756"
+  },
+  "keepassxc": {
+    "nombre": "KeePassXC",
+    "categoria": "Utilidades",
+    "descripcion": "Organizá tus contraseñas.",
+    "detalle": "Guardá claves y notas en una base local cifrada.",
+    "comando": "keepassxc",
+    "color": "176756"
+  },
+  "deja-dup": {
+    "nombre": "Déjà Dup",
+    "categoria": "Utilidades",
+    "descripcion": "Programá copias de seguridad.",
+    "detalle": "Elegí carpetas y un destino para restaurar tus documentos más adelante.",
+    "comando": "deja-dup",
+    "color": "354597"
+  },
+  "gnome-boxes": {
+    "nombre": "Cajas",
+    "categoria": "Utilidades",
+    "descripcion": "Probá sistemas en máquinas virtuales.",
+    "detalle": "Usá imágenes ISO para crear entornos de prueba si tu equipo admite virtualización.",
+    "comando": "gnome-boxes",
+    "color": "8146AC"
+  },
+  "virt-manager": {
+    "nombre": "Virtual Machine Manager",
+    "categoria": "Utilidades",
+    "descripcion": "Administrá máquinas virtuales.",
+    "detalle": "Creá y configurá invitados con libvirt y QEMU.",
+    "comando": "virt-manager",
+    "color": "A32F66"
+  },
+  "openttd": {
+    "nombre": "OpenTTD",
+    "categoria": "Juegos",
+    "descripcion": "Administrá una red de transporte.",
+    "detalle": "Conectá ciudades e industrias con trenes, colectivos y barcos.",
+    "comando": "openttd",
+    "color": "354597"
+  },
+  "supertux": {
+    "nombre": "SuperTux",
+    "categoria": "Juegos",
+    "descripcion": "Recorré niveles de plataformas.",
+    "detalle": "Saltá obstáculos y explorá escenarios con Tux.",
+    "comando": "supertux2",
+    "color": "236BB1"
+  },
+  "hedgewars": {
+    "nombre": "Hedgewars",
+    "categoria": "Juegos",
+    "descripcion": "Jugá partidas de estrategia por turnos.",
+    "detalle": "Elegí tu equipo y competí en escenarios que cambian con cada turno.",
+    "comando": "hedgewars",
+    "color": "236BB1"
+  },
+  "neverball": {
+    "nombre": "Neverball",
+    "categoria": "Juegos",
+    "descripcion": "Guiá una pelota inclinando el escenario.",
+    "detalle": "Juntá monedas y llegá a la meta antes de que termine el tiempo.",
+    "comando": "neverball",
+    "color": "176756"
+  },
+  "gnome-chess": {
+    "nombre": "Ajedrez",
+    "categoria": "Juegos",
+    "descripcion": "Jugá al ajedrez.",
+    "detalle": "Practicá contra un motor o compartí el tablero con otra persona.",
+    "comando": "gnome-chess",
+    "color": "B14734"
+  },
+  "gnome-mahjongg": {
+    "nombre": "Mahjongg",
+    "categoria": "Juegos",
+    "descripcion": "Encontrá pares de fichas.",
+    "detalle": "Despejá el tablero combinando fichas libres del mismo tipo.",
+    "comando": "gnome-mahjongg",
+    "color": "236BB1"
+  },
+  "scummvm": {
+    "nombre": "ScummVM",
+    "categoria": "Juegos",
+    "descripcion": "Abrí aventuras gráficas clásicas.",
+    "detalle": "Agregá los archivos de tus juegos compatibles. No incluye los juegos.",
+    "comando": "scummvm",
+    "color": "8146AC"
+  },
+  "dosbox": {
+    "nombre": "DOSBox",
+    "categoria": "Juegos",
+    "descripcion": "Ejecutá programas para DOS.",
+    "detalle": "Usá tus archivos de juegos y aplicaciones compatibles en un entorno emulado.",
+    "comando": "dosbox",
+    "color": "176756"
+  },
+  "nnn": {
+    "nombre": "nnn",
+    "categoria": "Terminal",
+    "descripcion": "Explorá carpetas desde el teclado.",
+    "detalle": "Recorré y administrá archivos en un gestor liviano para la terminal.",
+    "comando": "xfce4-terminal -e nnn",
+    "color": "236BB1"
+  }
+}

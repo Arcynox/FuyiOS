@@ -1,0 +1,16 @@
+{
+  "votos": [
+    0,
+    0,
+    3,
+    0,
+    1
+  ],
+  "odrs": "com.mattermost.Desktop",
+  "autor": "Mattermost, Inc.",
+  "licencia": "Apache-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/com/mattermost/Desktop/288e4b5cfd0079db9c8464c9ae1fcde7/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/com/mattermost/Desktop/288e4b5cfd0079db9c8464c9ae1fcde7/screenshots/image-2_752x423@1.png"
+  ]
+}

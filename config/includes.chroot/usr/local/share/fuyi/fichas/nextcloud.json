@@ -1,0 +1,15 @@
+{
+  "votos": [
+    39,
+    22,
+    16,
+    21,
+    59
+  ],
+  "odrs": "com.nextcloud.desktopclient.nextcloud",
+  "autor": "Nextcloud GmbH",
+  "licencia": "GPL-2.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/com/nextcloud/desktopclient.nextcloud/450819cbc6b4ff6010d004e6517be43d/screenshots/image-1_752x750@1.png"
+  ]
+}

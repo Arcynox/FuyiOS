@@ -1,0 +1,62 @@
+#!/bin/sh
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+[ "$#" -ge 1 ] && { [ -d /run/live/medium ] || [ -f /etc/fuyios/instalado ]; } && [ "$(id -u)" = 0 ] || exit 64
+target=$1
+if [ "$target" = bienvenida ]; then
+    shift
+    [ "$#" -ge 1 ] && [ "$#" -le 6 ] || exit 64
+    for pkg in "$@"; do
+        case "$pkg" in libreoffice-writer|gimp|vlc|inkscape|geany|audacity) ;; *) exit 64 ;; esac
+        grep -Fxq -- "$pkg" /usr/local/share/fuyi/paquetes.txt || exit 64
+    done
+else
+    [ "$#" = 1 ] || exit 64
+fi
+recipe_deps=
+case "$target" in
+    receta:*)
+        recipe_key=${target#receta:}
+        case "$recipe_key" in ''|-*|*[!a-z0-9.+-]*) exit 64 ;; esac
+        recipe_deps=/usr/local/share/fuyi/recetas/$recipe_key.deps
+        [ -f "$recipe_deps" ] || exit 64
+        ;;
+    ''|-*|*[!a-z0-9.+-]*) exit 64 ;;
+esac
+# La fuente opcional de RAR se consulta sólo a pedido y no queda habilitada en el sistema.
+source_list=/usr/local/share/fuyi/debian.list
+case "$target" in
+    receta:*) ;;
+    rar) source_list=/usr/local/share/fuyi/rar.list ;;
+    powershell|code-insiders)
+        grep -Fxq -- "$target" /usr/local/share/fuyi/paquetes.txt || exit 64
+        source_list=/usr/local/share/fuyi/$target.list ;;
+    flatpak|bienvenida) ;;
+    *) grep -Fxq -- "$target" /usr/local/share/fuyi/paquetes.txt || exit 64 ;;
+esac
+exec 9>/run/fuyi-apt.lock
+flock -n 9 || exit 67
+export DEBIAN_FRONTEND=noninteractive
+apt() {
+    apt-get -o Acquire::Retries=1 -o Acquire::Languages=none \
+        -o Dir::Etc::sourcelist="$source_list" \
+        -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 "$@"
+}
+if [ -n "$recipe_deps" ]; then
+    missing=
+    while IFS= read -r pkg; do
+        case "$pkg" in ''|*[!a-z0-9.+-]*) exit 64 ;; esac
+        grep -Fxq -- "$pkg" /usr/local/share/fuyi/compilacion.txt || exit 64
+        status=$(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null || true)
+        if [ "$status" != installed ]; then
+            missing="$missing $pkg"
+        fi
+    done < "$recipe_deps"
+    [ -n "$missing" ] || exit 0
+    apt -o APT::Update::Error-Mode=any update
+    # Los nombres ya fueron validados y pertenecen a la lista permitida.
+    apt -y --no-remove --no-install-recommends install $missing
+    exit 0
+fi
+apt -o APT::Update::Error-Mode=any update
+apt -y --no-remove --no-install-recommends install "$@"

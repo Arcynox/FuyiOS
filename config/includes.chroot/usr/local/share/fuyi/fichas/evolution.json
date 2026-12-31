@@ -1,0 +1,16 @@
+{
+  "votos": [
+    50,
+    32,
+    20,
+    41,
+    84
+  ],
+  "odrs": "org.gnome.Evolution",
+  "autor": "The Evolution Team",
+  "licencia": "GPL-2.0+ and GFDL-1.3",
+  "capturas": [
+    "https://dl.flathub.org/media/org/gnome/Evolution.desktop/951e1e444609faee99f65dd5ce02db66/screenshots/image-1_752x436@1.png",
+    "https://dl.flathub.org/media/org/gnome/Evolution.desktop/951e1e444609faee99f65dd5ce02db66/screenshots/image-2_752x436@1.png"
+  ]
+}

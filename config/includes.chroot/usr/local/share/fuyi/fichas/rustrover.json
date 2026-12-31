@@ -1,0 +1,16 @@
+{
+  "votos": [
+    1,
+    0,
+    0,
+    1,
+    3
+  ],
+  "odrs": "com.jetbrains.RustRover",
+  "autor": "JetBrains s.r.o.",
+  "licencia": "LicenseRef-proprietary=https://www.jetbrains.com/legal/docs/toolbox/user/",
+  "capturas": [
+    "https://dl.flathub.org/media/com/jetbrains/RustRover/245c7f1072d498996f1890abe41cdb9e/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/com/jetbrains/RustRover/245c7f1072d498996f1890abe41cdb9e/screenshots/image-2_752x423@1.png"
+  ]
+}

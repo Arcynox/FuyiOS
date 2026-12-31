@@ -1,0 +1,16 @@
+{
+  "votos": [
+    9,
+    8,
+    5,
+    11,
+    37
+  ],
+  "odrs": "eu.betterbird.Betterbird",
+  "autor": "Betterbird Project",
+  "licencia": "MPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/eu/betterbird/Betterbird/e2a937dbf3268925c7f987f75f5380ec/screenshots/image-1_752x454@1.png",
+    "https://dl.flathub.org/media/eu/betterbird/Betterbird/e2a937dbf3268925c7f987f75f5380ec/screenshots/image-2_752x454@1.png"
+  ]
+}

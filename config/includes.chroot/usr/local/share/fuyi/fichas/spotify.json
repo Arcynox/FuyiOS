@@ -1,0 +1,16 @@
+{
+  "votos": [
+    485,
+    164,
+    138,
+    153,
+    527
+  ],
+  "odrs": "com.spotify.Client",
+  "autor": "Spotify",
+  "licencia": "LicenseRef-proprietary=https://www.spotify.com/us/legal/end-user-agreement/",
+  "capturas": [
+    "https://dl.flathub.org/media/com/spotify/Client/2be38d678bbcc0e04cec0c19c60a80fe/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/com/spotify/Client/2be38d678bbcc0e04cec0c19c60a80fe/screenshots/image-2_752x423@1.png"
+  ]
+}

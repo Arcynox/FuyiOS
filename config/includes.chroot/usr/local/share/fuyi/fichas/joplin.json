@@ -1,0 +1,16 @@
+{
+  "votos": [
+    6,
+    7,
+    4,
+    10,
+    58
+  ],
+  "odrs": "net.cozic.joplin_desktop",
+  "autor": "laurent22",
+  "licencia": "AGPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/net/cozic/joplin_desktop/5991ca25fd535982a426198af20dc33e/screenshots/image-1_752x458@1.png",
+    "https://dl.flathub.org/media/net/cozic/joplin_desktop/5991ca25fd535982a426198af20dc33e/screenshots/image-2_752x607@1.png"
+  ]
+}

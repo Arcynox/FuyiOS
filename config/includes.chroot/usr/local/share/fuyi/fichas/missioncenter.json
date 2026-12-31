@@ -1,0 +1,16 @@
+{
+  "votos": [
+    8,
+    4,
+    14,
+    27,
+    272
+  ],
+  "odrs": "io.missioncenter.MissionCenter",
+  "autor": "Mission Center Developers",
+  "licencia": "GPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/io/missioncenter/MissionCenter/7794bb57afc07c0aeeaf1a88f93f0f62/screenshots/image-1_752x516@1.png",
+    "https://dl.flathub.org/media/io/missioncenter/MissionCenter/7794bb57afc07c0aeeaf1a88f93f0f62/screenshots/image-2_752x516@1.png"
+  ]
+}

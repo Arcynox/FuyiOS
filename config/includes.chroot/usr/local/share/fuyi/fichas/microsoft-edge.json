@@ -1,0 +1,15 @@
+{
+  "votos": [
+    86,
+    17,
+    50,
+    29,
+    117
+  ],
+  "odrs": "com.microsoft.Edge",
+  "autor": "Microsoft Corporation",
+  "licencia": "LicenseRef-proprietary",
+  "capturas": [
+    "https://dl.flathub.org/media/com/microsoft/Edge/54acce4f913410f464fc93fe7d277d3b/screenshots/image-1_752x423@1.png"
+  ]
+}

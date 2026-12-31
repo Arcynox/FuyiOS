@@ -1,0 +1,56 @@
+#!/bin/bash
+# Solo dentro del árbol desechable de Debian Live, sin discos ni red del host.
+set -euo pipefail
+export LC_ALL=C DEBIAN_FRONTEND=noninteractive
+[[ $EUID == 0 && $$ == 1 && -f /run/fuyi/conservar && -e /usr/bin/dpkg ]] || exit 64
+list() { dpkg-query -W -f='${binary:Package}\t${Version}\t${db:Status-Status}\n' | awk '$3=="installed"{print $1"\t"$2}' | sort; }
+dpkg --configure -a
+list >/run/before
+grep -q '^live-config-systemd[[:space:]]' /run/before
+# No instalar paquetes alternativos, ni descargar índices en la compilación.
+mkdir -p /run/lists/partial
+opts=(-o Dir::State::lists=/run/lists -o Dir::Cache::pkgcache= -o Dir::Cache::srcpkgcache=
+      -o APT::Sandbox::User=root -o Dpkg::Use-Pty=0 -o Dpkg::Options::=--force-unsafe-io)
+mapfile -t keep < <(tr ' ' '\n' </run/fuyi/conservar | sort -u)
+mapfile -t drop < <({
+    tr ' ' '\n' </run/fuyi/retirar
+    dpkg-query -W -f='${binary:Package}\n' | grep -E '^(aspell-|myspell-|hunspell-|hyphen-|mythes-|fonts-tlwg-|xfonts-thai|w(american|brazilian|bulgarian|catalan|danish|dutch|french|italian|ngerman|norwegian|polish|portuguese|spanish|swedish)$)' | grep -vE '^(myspell-es|hunspell-en-us)$'
+} | sort -u | grep -xFf <(dpkg-query -W -f='${Package}\n'))
+apt-mark "${opts[@]}" manual "${keep[@]}"
+apt-get "${opts[@]}" -s --purge autoremove "${drop[@]}" >/run/plan
+awk '/^(Purg|Remv) / {print $2}' /run/plan | cut -d: -f1 | sort -u >/run/removed
+if grep -q '^Inst ' /run/plan || grep -xFf /run/removed <(printf '%s\n' "${keep[@]}") ||
+   grep -E '^(firmware-|linux-image-|live-boot(-initramfs-tools)?$|live-config(-systemd)?$|initramfs-tools|systemd$)' /run/removed; then
+    echo "Plan incompatible con el arranque o el escritorio" >&2
+    exit 1
+fi
+apt-get "${opts[@]}" --no-download -y --purge autoremove "${drop[@]}"
+# Usar el kernel firmado de Debian, sus módulos y un initramfs de la misma versión.
+cd /run/kernel
+sha256sum -c /run/fuyi/kernel.sha256
+mapfile -t debs < <(awk '{print $2}' /run/fuyi/kernel.sha256)
+kernel=$(dpkg-deb -f "${debs[0]}" Package)
+version=${kernel#linux-image-}
+[[ $kernel == linux-image-*-amd64 ]]
+dpkg -i "${debs[@]}"
+dpkg --purge linux-image-6.12.117+deb13-amd64
+if [[ -e /boot/initrd.img-6.12.117+deb13-amd64 ]]; then unlink /boot/initrd.img-6.12.117+deb13-amd64; fi
+cd /
+depmod -a "$version"
+mkinitramfs -o "/boot/initrd.img-$version" "$version"
+[[ -s /boot/vmlinuz-$version && -s /boot/initrd.img-$version ]]
+[[ $(ls -1 /boot/vmlinuz-* | wc -l) == 1 ]]
+dpkg --audit > /run/audit
+if [[ -s /run/audit ]]; then cat /run/audit; exit 1; fi
+apt-get "${opts[@]}" check
+list >/run/after
+cut -f1 /run/after | cut -d: -f1 | sort -u >/run/installed
+for p in "${keep[@]}"; do grep -Fxq "$p" /run/installed || { echo "Falta $p"; exit 1; }; done
+if grep -xFf /run/installed <(cat /run/fuyi/retirar | tr " " "\n"; printf '%s\n' "${drop[@]}"); then exit 1; fi
+for cmd in thunar xfce4-notes firefox-esr xfce4-appfinder xfce4-panel xfwm4 mousepad nm-connection-editor xfce4-clipman-history xfce4-screenshooter xfce4-terminal pactl xrandr pkexec zenity; do command -v "$cmd"; done
+python3 -c 'import gi, cairo; gi.require_version("Gtk","3.0"); from gi.repository import Gtk, Gio, GdkPixbuf'
+# Los índices de la ISO original quedarían desactualizados. Tienda y Actualizaciones
+# consultan índices actuales al iniciar una operación con conexión.
+find /var/lib/apt/lists -type f -delete
+apt-get clean
+wc -l /run/before /run/after

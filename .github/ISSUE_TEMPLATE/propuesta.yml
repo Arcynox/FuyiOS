@@ -1,0 +1,24 @@
+name: Proponer una mejora
+description: Contanos qué tarea te gustaría simplificar.
+title: "[Propuesta] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: ¿Qué querés hacer y dónde te trabás?
+      description: Describí una situación concreta y cómo la resolvés hoy.
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: ¿Cómo sabríamos que quedó resuelto?
+      description: Explicá qué debería poder completar una persona que usa FuyiOS por primera vez.
+    validations:
+      required: true
+  - type: input
+    id: referencia
+    attributes:
+      label: Tarea del plan o discusión relacionada
+      description: Si ya figura en TODO.md, indicá su número.

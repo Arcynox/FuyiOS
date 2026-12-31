@@ -1,0 +1,16 @@
+{
+  "votos": [
+    0,
+    0,
+    0,
+    0,
+    16
+  ],
+  "odrs": "org.xfce.mousepad",
+  "autor": "The Mousepad developers",
+  "licencia": "GPL-2.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/org/xfce/mousepad/377392648cf80f3695e74d4d68f413ce/screenshots/image-1_orig.png",
+    "https://screenshots.debian.net/screenshot/mousepad/29952"
+  ]
+}

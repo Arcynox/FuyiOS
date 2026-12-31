@@ -1,0 +1,113 @@
+
+/* Los indicadores externos de XFCE se dibujan en procesos separados. */
+.xfce4-panel { color: @bar_ink; }
+.xfce4-panel:not(.harbour) {
+  background: linear-gradient(to bottom, @bar_top, @bar_mid 48%, @bar_bottom);
+  border: none;
+  box-shadow: inset 0 1px @bar_glint, inset 0 -1px @bar_edge;
+}
+.xfce4-panel.bar-solid {
+  background-image: linear-gradient(to bottom, alpha(@bar_top,2), alpha(@bar_bottom,2));
+}
+#fuyi-menu { background: transparent; border: none; padding: 0; box-shadow: none; }
+#fuyi-menu > menuitem,
+.xfce4-panel button {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0 6px;
+  min-height: 0;
+  min-width: 0;
+  box-shadow: none;
+  color: @bar_ink;
+  text-shadow: 0 1px @bar_relief;
+  -gtk-icon-shadow: 0 1px @bar_relief;
+  font: 500 10pt Inter;
+  transition: background-color 95ms ease-out;
+}
+#fuyi-menu > menuitem { padding: 0 10px; }
+#applicationsmenu-1 button { padding: 0 11px 0 13px; }
+#applicationsmenu-1 label { font: bold 10pt Inter; }
+#clock-6 button { padding: 0 14px 0 8px; font-feature-settings: "tnum"; }
+.xfce4-panel button.fuyi-shortcut { padding: 0 7px; }
+/* Algunos indicadores de la bandeja entregan una máscara de baja opacidad. */
+#sn-button image { -gtk-icon-shadow: 0 0 @bar_ink, 0 0 @bar_ink, 0 0 @bar_ink; }
+.xfce4-panel button:hover { background: alpha(@bar_ink,.11); }
+#fuyi-menu > menuitem:hover, #fuyi-menu > menuitem:selected,
+.xfce4-panel button:active, .xfce4-panel button:checked {
+  color: white;
+  text-shadow: 0 -1px rgba(0,0,0,.25);
+  -gtk-icon-shadow: 0 -1px rgba(0,0,0,.25);
+  background: linear-gradient(to bottom, #4089ef, #1658c8);
+  box-shadow: inset 0 1px rgba(255,255,255,.26), inset 0 -1px rgba(0,0,0,.18);
+}
+.xfce4-panel button:focus, #fuyi-menu > menuitem:focus {
+  outline: 2px solid #3687fa;
+  outline-offset: -3px;
+}
+
+/* El menú de accesos sigue el tema de las ventanas. */
+menu.panel-solid, #fuyi-menu menu.panel-solid { border-radius: 0; }
+#fuyi-quick { padding: 5px; min-width: 216px; }
+#fuyi-quick > menuitem, #fuyi-styles > menuitem { padding: 6px 12px 6px 10px; border-radius: 7px; }
+#fuyi-quick > menuitem > box > image { min-width: 18px; }
+#fuyi-quick > menuitem > arrow { margin-left: 10px; }
+#fuyi-quick menuitem.heading {
+  font: 600 9pt Inter;
+  color: alpha(@theme_fg_color,.72);
+  padding: 4px 9px 2px;
+}
+#fuyi-styles menuitem check {
+  -gtk-icon-source: none; background: transparent; border: none; box-shadow: none;
+}
+#fuyi-styles menuitem check:checked {
+  -gtk-icon-source: -gtk-icontheme("object-select-symbolic"); color: @theme_fg_color;
+}
+#fuyi-styles menuitem:hover check:checked,
+#fuyi-quick menuitem:hover > box > image,
+#fuyi-quick menuitem:selected > box > image { color: white; }
+#fuyi-quick .swatch, #fuyi-styles .swatch {
+  min-width: 34px; min-height: 13px; border-radius: 4px;
+  border: 1px solid alpha(@theme_fg_color,.22);
+}
+#fuyi-quick .metal, #fuyi-styles .metal { background: linear-gradient(#fafafa, #dedfe1 48%, #bfc1c4); }
+#fuyi-quick .glass-light, #fuyi-styles .glass-light { background: linear-gradient(#fff, #e5eff9); }
+#fuyi-quick .glass-dark, #fuyi-styles .glass-dark { background: linear-gradient(#353a42, #101215); }
+
+/* Harbour conserva su superficie y sus controles propios. */
+.xfce4-panel.harbour {
+  background: linear-gradient(rgba(55,67,86,.84),rgba(17,25,40,.88));
+  border: 1px solid rgba(255,255,255,.36); border-radius: 20px; padding: 3px 8px;
+}
+.xfce4-panel.harbour.bar-solid {
+  background: linear-gradient(#374356,#111928); border-radius: 0;
+}
+.xfce4-panel.harbour button {
+  margin: 0; padding: 2px; background: transparent; border: none; box-shadow: none;
+  border-radius: 14px; transition: background-color 90ms ease-out, box-shadow 90ms ease-out;
+}
+.xfce4-panel.harbour button:hover, .xfce4-panel.harbour button:focus {
+  background-color: rgba(255,255,255,.14); box-shadow: inset 0 1px rgba(255,255,255,.16);
+}
+.xfce4-panel.harbour button:focus { outline-color: #a3e0ff; }
+.xfce4-panel.harbour button:active {
+  background-color: rgba(0,8,24,.35); box-shadow: inset 0 1px 3px rgba(0,0,0,.3);
+  transition: none;
+}
+.xfce4-panel.harbour.lateral { padding: 8px 3px; }
+.xfce4-panel.harbour.tareas {
+  padding: 0; border: none; border-radius: 0; background: #20252c;
+  box-shadow: inset 0 1px #363b43;
+}
+.xfce4-panel.harbour.tareas button {
+  border-radius: 0; color: white; padding: 0 7px;
+  text-shadow: none; -gtk-icon-shadow: none;
+}
+.xfce4-panel.harbour.tareas button:hover { background: #39404b; }
+.xfce4-panel.harbour.tareas button:active { background: #465364; }
+.xfce4-panel.harbour.tareas button.task { padding: 0; }
+.xfce4-panel.harbour.tareas #applicationsmenu-1 button { padding: 0 12px; }
+.xfce4-panel.harbour.tareas #showdesktop-28 button {
+  padding: 0 3px; border-left: 1px solid #747d8a;
+}

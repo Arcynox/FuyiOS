@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=FuyiOS
+Comment=Iniciar el escritorio de FuyiOS
+Exec=startxfce4
+Icon=distributor-logo
+DesktopNames=XFCE

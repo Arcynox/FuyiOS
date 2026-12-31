@@ -1,0 +1,16 @@
+{
+  "votos": [
+    194,
+    64,
+    77,
+    70,
+    135
+  ],
+  "odrs": "com.discordapp.Discord",
+  "autor": "Discord Inc.",
+  "licencia": "LicenseRef-proprietary=https://discord.com/terms",
+  "capturas": [
+    "https://dl.flathub.org/media/com/discordapp/Discord/d6ab1f948c499b0f61a3cf94e9f56715/screenshots/image-1_752x577@1.png",
+    "https://dl.flathub.org/media/com/discordapp/Discord/d6ab1f948c499b0f61a3cf94e9f56715/screenshots/image-2_752x577@1.png"
+  ]
+}

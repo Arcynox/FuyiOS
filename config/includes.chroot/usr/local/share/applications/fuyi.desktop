@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Creator de FuyiOS
+Comment=Creá acciones de clic derecho en Archivos y programá grupos de aplicaciones
+Keywords=Automatizar;Acciones;Menú contextual;Convertir;Comprimir;Grupos;
+Icon=applications-other
+Exec=/usr/local/bin/fuyi
+Categories=Settings;

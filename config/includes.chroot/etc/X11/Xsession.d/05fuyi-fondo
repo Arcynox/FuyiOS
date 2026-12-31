@@ -1,0 +1,5 @@
+# Xsession carga este archivo antes del escritorio. Nunca demorar el inicio
+# si un servidor X alternativo no permite cambiar el color de fondo.
+if [ -x /usr/bin/xsetroot ]; then
+    /usr/bin/xsetroot -solid '#10213c' || :
+fi

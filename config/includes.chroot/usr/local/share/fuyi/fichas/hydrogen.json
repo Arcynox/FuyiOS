@@ -1,0 +1,16 @@
+{
+  "votos": [
+    1,
+    1,
+    0,
+    2,
+    9
+  ],
+  "odrs": "org.hydrogenmusic.Hydrogen",
+  "autor": "Hydrogen Developers",
+  "licencia": "GPL-2.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/org/hydrogenmusic/Hydrogen/1a5e70986306c7a8182e96a388b7130b/screenshots/image-1_752x447@1.png",
+    "https://dl.flathub.org/media/org/hydrogenmusic/Hydrogen/1a5e70986306c7a8182e96a388b7130b/screenshots/image-2_752x532@1.png"
+  ]
+}

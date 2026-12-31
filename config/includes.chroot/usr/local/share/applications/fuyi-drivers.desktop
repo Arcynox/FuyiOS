@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Centro de controladores
+Comment=Chequear drivers y actualizar el firmware de tu equipo
+Type=Application
+Exec=/usr/local/bin/fuyi-drivers
+Icon=preferences-system
+Categories=Settings;HardwareSettings;System;
+Terminal=false

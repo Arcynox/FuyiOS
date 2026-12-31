@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Novedades de FuyiOS
+Comment=Consultá los cambios de cada versión sin conexión
+Keywords=Changelog;Cambios;Historial;Versiones;
+Type=Application
+Exec=/usr/local/bin/fuyi-novedades
+Icon=document-open-recent
+Categories=Utility;

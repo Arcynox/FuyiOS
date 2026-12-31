@@ -1,0 +1,16 @@
+{
+  "votos": [
+    10,
+    1,
+    0,
+    4,
+    113
+  ],
+  "odrs": "com.github.tchx84.Flatseal",
+  "autor": "Martin Abente Lahaye",
+  "licencia": "GPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/com/github/tchx84.Flatseal/6f69b1a33483cea6ee7602351537d540/screenshots/image-1_752x550@1.png",
+    "https://dl.flathub.org/media/com/github/tchx84.Flatseal/6f69b1a33483cea6ee7602351537d540/screenshots/image-2_752x550@1.png"
+  ]
+}

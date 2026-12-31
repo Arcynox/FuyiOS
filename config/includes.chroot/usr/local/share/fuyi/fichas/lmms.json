@@ -1,0 +1,16 @@
+{
+  "votos": [
+    14,
+    6,
+    5,
+    6,
+    29
+  ],
+  "odrs": "io.lmms.LMMS",
+  "autor": "LMMS Developers",
+  "licencia": "GPL-2.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/io/lmms/LMMS/90ac0520dc34fed9f05eaeefe624e3aa/screenshots/image-1_orig.png",
+    "https://screenshots.debian.net/screenshot/lmms/20252"
+  ]
+}

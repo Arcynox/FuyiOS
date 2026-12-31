@@ -1,0 +1,16 @@
+{
+  "votos": [
+    4,
+    4,
+    4,
+    4,
+    36
+  ],
+  "odrs": "com.logseq.Logseq",
+  "autor": "Logseq, Inc.",
+  "licencia": "AGPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/com/logseq/Logseq/e9fd7754757f106ceb422f684122ed63/screenshots/image-1_752x647@1.png",
+    "https://dl.flathub.org/media/com/logseq/Logseq/e9fd7754757f106ceb422f684122ed63/screenshots/image-2_752x647@1.png"
+  ]
+}

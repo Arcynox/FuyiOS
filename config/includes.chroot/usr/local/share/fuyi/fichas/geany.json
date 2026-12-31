@@ -1,0 +1,16 @@
+{
+  "votos": [
+    33,
+    4,
+    3,
+    9,
+    62
+  ],
+  "odrs": "org.geany.Geany",
+  "autor": "Geany Team",
+  "licencia": "GPL-2.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/org/geany/Geany/cf2391da58e4586f14c5547f9aef5b2a/screenshots/image-1_752x393@1.png",
+    "https://dl.flathub.org/media/org/geany/Geany/cf2391da58e4586f14c5547f9aef5b2a/screenshots/image-2_752x395@1.png"
+  ]
+}

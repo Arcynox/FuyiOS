@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Primeros pasos
+Comment=Ayuda para usar el escritorio, guardar archivos e instalar aplicaciones
+Exec=/usr/local/bin/fuyi-bienvenida --ayuda
+Icon=/usr/local/share/fuyi/originales/fuyios.svg
+Categories=System;Documentation;
+Keywords=ayuda;guía;manual;aprender;empezar;

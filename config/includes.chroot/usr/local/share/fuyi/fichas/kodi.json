@@ -1,0 +1,16 @@
+{
+  "votos": [
+    41,
+    4,
+    4,
+    10,
+    37
+  ],
+  "odrs": "tv.kodi.Kodi",
+  "autor": "Team Kodi",
+  "licencia": "GPL-2.0-only GPL-2.0-or-later LGPL-2.1-or-later MIT BSD-3-Clause BSD-4-Clause",
+  "capturas": [
+    "https://dl.flathub.org/media/tv/kodi/Kodi/2d9ff3beadcfdbced5b335e92b194717/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/tv/kodi/Kodi/2d9ff3beadcfdbced5b335e92b194717/screenshots/image-2_752x423@1.png"
+  ]
+}

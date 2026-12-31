@@ -1,0 +1,335 @@
+#!/usr/bin/python3
+import datetime
+import math
+import os
+import random
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import cairo
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gdk, Gio, GLib, Gtk
+
+LIVE = "--session" in sys.argv
+CONFIG = Path(GLib.get_user_config_dir()) / "fuyi/desktop.ini"
+DAYS = "Lunes Martes Miércoles Jueves Viernes Sábado Domingo".split()
+MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+THEMES = {
+    "Anochecer": ("192149", "795896", "f89687", "ffd89e", "835882", "3d365f", "191e40", "10182e"),
+    "Glaciar": ("082744", "18788c", "83cdc1", "fff6cf", "469099", "1b596c", "103148", "071c31"),
+    "Aurora": ("211847", "45459f", "a480eb", "f9cded", "675197", "363675", "201948", "120e30"),
+}
+
+
+def rgb(code):
+    return tuple(int(code[i:i+2], 16)/255 for i in (0, 2, 4))
+
+
+def landscape(width, height, theme):
+    surface = cairo.ImageSurface(cairo.FORMAT_RGB24, width, height)
+    c = cairo.Context(surface)
+    rng = random.Random(87)
+    colors = list(map(rgb, THEMES[theme]))
+    def gradient(y, end, stops):
+        g = cairo.LinearGradient(0, height*y, 0, height*end)
+        for t, index in stops:
+            g.add_color_stop_rgb(t, *colors[index])
+        c.set_source(g)
+        c.paint()
+    gradient(0, .61, [(0, 0), (.55, 1), (.88, 2), (1, 3)])
+    for _ in range(175):
+        c.set_source_rgba(1, 1, .98, rng.uniform(.15, .8))
+        c.arc(rng.random()*width, rng.random()*height*.34, rng.uniform(.35, 1.2), 0, math.tau)
+        c.fill()
+    x, y = width*.57, height*.52
+    glow = cairo.RadialGradient(x, y, 0, x, y, height*.36)
+    glow.add_color_stop_rgba(0, *colors[3], .68)
+    glow.add_color_stop_rgba(1, *colors[3], 0)
+    c.set_source(glow)
+    c.paint()
+    c.set_source_rgb(*colors[3])
+    c.arc(x, y, height*.069, 0, math.tau)
+    c.fill()
+    def ridge(points, index):
+        c.set_source_rgb(*colors[index])
+        c.move_to(0, height)
+        for i, (px, py) in enumerate(points):
+            if i:
+                ax, ay = points[i-1]
+                for j in range(1, 40):
+                    t = j/40
+                    c.line_to(width*(ax+(px-ax)*t), height*(ay+(py-ay)*t +
+                              math.sin(t*math.pi)*(.004*math.sin(j*.42)+rng.uniform(-.003,.003))))
+            c.line_to(px*width, py*height)
+        c.line_to(width, height)
+        c.fill()
+    ridge([(0,.34),(.22,.50),(.36,.41),(.52,.57),(.66,.535),(.77,.42),(.86,.46),(1,.28)],4)
+    ridge([(0,.44),(.16,.51),(.24,.47),(.42,.568),(.54,.61),(.67,.58),(.83,.49),(1,.45)],5)
+    c.save()
+    c.rectangle(0, .61*height, width, height)
+    c.clip()
+    gradient(.61, 1, [(0, 2), (.28, 1), (1, 0)])
+    for _ in range(1300):
+        t = rng.random()
+        px = rng.random()
+        color = 3 if abs(px-.57) < rng.random()*(.045+t*.09) else 5
+        c.set_source_rgba(*colors[color], rng.uniform(.06,.45)*(1-t))
+        c.rectangle(px*width, (.61+.39*t)*height, rng.uniform(2,32), 1+t)
+        c.fill()
+    c.restore()
+    for side in (0, 1):
+        c.save()
+        if side:
+            c.translate(width, height*.03)
+            c.scale(-1, 1)
+        c.rectangle(0, 0, width, height*.68)
+        c.clip()
+        ridge([(0,.4),(.13,.51),(.24,.59),(.37,.64),(.46-.09*side,.68),(.54,.78),(1,.82)],6)
+        c.restore()
+    ridge([(0,.59),(.08,.66),(.18,.72),(.29,.83),(.47,.99),(.65,.91),(.8,.79),(.92,.74),(1,.61)],7)
+    return surface
+
+
+CSS = b"""
+#desktop { font-family: Inter, sans-serif; color: white; }
+#desktop label { color: white; }
+#desktop button { background: transparent; border: none; box-shadow: none; color: white; padding: 7px 12px; border-radius: 12px; }
+#desktop button:hover { background: rgba(255,255,255,.2); }
+#desktop .panel { background: rgba(10,15,36,.55); padding: 3px 12px; }
+#desktop .glass { background: rgba(12,20,46,.67); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 18px; }
+#desktop .dock { padding: 8px; background: rgba(244,247,255,.21); border-radius: 24px; }
+#desktop .dock button { color: #42366b; background: #fafaff; border-radius: 15px; padding: 7px; margin: 2px; box-shadow: 0 3px 5px rgba(5,10,32,.3); }
+#desktop .dock button:hover { color: #272444; background: #d0eaff; box-shadow: 0 0 0 2px white; }
+#desktop .time { font-size: 78px; font-weight: 300; letter-spacing: -3px; }
+#desktop .date { font-size: 17px; font-weight: 500; }
+#desktop .detail { font-size: 13px; color: #d7def5; }
+#desktop progressbar trough { background: rgba(255,255,255,.14); border: none; min-height: 5px; }
+#desktop progressbar progress { background: #91ece3; border: none; min-height: 5px; }
+"""
+
+
+def style(widget, name):
+    widget.get_style_context().add_class(name)
+    return widget
+
+
+class Desktop(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="FuyiOS · Harbour")
+        self.set_name("desktop")
+        self.set_default_size(1140, 700)
+        if LIVE:
+            self.set_decorated(False)
+            self.set_keep_below(True)
+            self.set_skip_taskbar_hint(True)
+            self.set_skip_pager_hint(True)
+            self.stick()
+            self.maximize()
+        self.connect("destroy", lambda *_: Gtk.main_quit() if Gtk.main_level() else None)
+        css = Gtk.CssProvider()
+        css.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(self.get_screen(), css, 600)
+        self.settings = GLib.KeyFile()
+        try:
+            self.settings.load_from_file(str(CONFIG), GLib.KeyFileFlags.NONE)
+        except GLib.Error:
+            pass
+        self.theme = self.read("Paisaje", "Anochecer")
+        if self.theme not in THEMES:
+            self.theme = "Anochecer"
+        root = Gtk.Overlay()
+        self.add(root)
+        self.canvas = Gtk.DrawingArea()
+        root.add(self.canvas)
+        self.cached = None
+        self.canvas.connect("draw", self.paint)
+        bar = style(Gtk.Box(halign=Gtk.Align.FILL, valign=Gtk.Align.START), "panel")
+        root.add_overlay(bar)
+        self.button(bar, "◈  FuyiOS", self.home)
+        self.button(bar, "Aplicaciones", self.search)
+        if LIVE:
+            bar.set_no_show_all(True)
+        bar.pack_start(Gtk.Box(), True, True, 0)
+        self.button(bar, "Personalizar", self.options)
+        if not LIVE:
+            self.button(bar, "Salir", lambda _: self.close())
+        clock = Gtk.Box(orientation=1, halign=Gtk.Align.CENTER, valign=Gtk.Align.START, margin_top=66)
+        root.add_overlay(clock)
+        self.date = style(Gtk.Label(), "date")
+        self.hour = style(Gtk.Label(), "time")
+        clock.add(self.date)
+        clock.add(self.hour)
+        cards = Gtk.Box(orientation=1, spacing=12, margin_start=26, halign=Gtk.Align.START, valign=Gtk.Align.CENTER)
+        root.add_overlay(cards)
+        system = style(Gtk.Box(orientation=1, spacing=9), "glass")
+        cards.add(system)
+        system.add(style(Gtk.Label(label="Este equipo", xalign=0), "date"))
+        self.meters = []
+        for _ in range(2):
+            label = style(Gtk.Label(xalign=0), "detail")
+            meter = Gtk.ProgressBar()
+            meter.set_size_request(177, -1)
+            system.add(label)
+            system.add(meter)
+            self.meters.append((label, meter))
+        note = style(Gtk.Box(orientation=1, spacing=8), "glass")
+        cards.add(note)
+        note.add(style(Gtk.Label(label="Nota rápida", xalign=0), "date"))
+        entry = Gtk.Entry(placeholder_text="Escribí un recordatorio…", max_length=180, width_chars=18)
+        entry.set_text(self.read("Nota", ""))
+        entry.connect("changed", lambda e: self.save("Nota", e.get_text()))
+        note.add(entry)
+        self.widgets = {"Reloj": clock, "Recursos": system, "Notas": note}
+        for key, widget in self.widgets.items():
+            widget.show_all()
+            widget.set_no_show_all(True)
+            widget.set_visible(self.read(key, "1") == "1")
+        dock = style(style(Gtk.Box(spacing=4, halign=Gtk.Align.CENTER, valign=Gtk.Align.END,
+                                   margin_bottom=22), "glass"), "dock")
+        root.add_overlay(dock)
+        for label, icon, action in [
+            ("Aplicaciones", "view-app-grid-symbolic", self.search),
+            ("Archivos", "system-file-manager", lambda _: self.uri(Path.home().as_uri())),
+            ("Navegador", "web-browser", lambda _: self.command("firefox-esr", "firefox")),
+            ("Editor", "accessories-text-editor", lambda _: self.command("mousepad","gnome-text-editor","gedit")),
+            ("Calculadora", "accessories-calculator", lambda _: self.command("galculator","gnome-calculator")),
+            ("Creator y programas", "system-software-install", self.home),
+            ("Personalizar", "preferences-desktop-wallpaper", self.options),
+            ("Papelera", "user-trash", lambda _: self.uri("trash:///")),
+        ]:
+            button = self.button(dock, None, action)
+            button.set_tooltip_text(label)
+            button.get_accessible().set_name(label)
+            image = Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.DIALOG)
+            image.set_pixel_size(36)
+            button.add(image)
+        self.tick()
+        self.timer = GLib.timeout_add_seconds(4, self.tick)
+        self.connect("destroy", lambda *_: GLib.source_remove(self.timer))
+
+    def read(self, key, default):
+        try:
+            return self.settings.get_string("Desktop", key)
+        except GLib.Error:
+            return default
+
+    def save(self, key, value):
+        self.settings.set_string("Desktop", key, value)
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        self.settings.save_to_file(str(CONFIG))
+
+    def paint(self, widget, context):
+        size = widget.get_allocated_width(), widget.get_allocated_height()
+        if self.cached != (size, self.theme):
+            self.surface = landscape(*size, self.theme)
+            self.cached = size, self.theme
+        context.set_source_surface(self.surface)
+        context.paint()
+
+    def tick(self):
+        now = datetime.datetime.now()
+        self.hour.set_text(now.strftime("%H:%M"))
+        self.date.set_text(f"{DAYS[now.weekday()]} {now.day} de {MONTHS[now.month-1]}")
+        mem = dict((s.split(":")[0], int(s.split()[1])) for s in Path("/proc/meminfo").read_text().splitlines())
+        disk = shutil.disk_usage(Path.home())
+        for (label, meter), name, fraction in zip(self.meters, ["Memoria", "Disco"],
+                [1-mem["MemAvailable"]/mem["MemTotal"], disk.used/disk.total]):
+            label.set_text(f"{name}    {fraction:.0%}")
+            meter.set_fraction(fraction)
+        return True
+
+    def button(self, box, label, callback):
+        button = Gtk.Button(label=label) if label else Gtk.Button()
+        button.connect("clicked", lambda b: self.invoke(callback, b))
+        box.add(button)
+        return button
+
+    def invoke(self, action, button):
+        try:
+            action(button)
+        except (GLib.Error, OSError) as error:
+            dialog = Gtk.MessageDialog(transient_for=self, message_type=Gtk.MessageType.INFO,
+                                       buttons=Gtk.ButtonsType.CLOSE, text=str(error))
+            dialog.run()
+            dialog.destroy()
+
+    def command(self, *choices):
+        for name in choices:
+            if shutil.which(name):
+                subprocess.Popen([name])
+                return
+        raise FileNotFoundError("Esta aplicación no está instalada en tu equipo.")
+
+    def uri(self, url):
+        Gio.AppInfo.launch_default_for_uri(url, None)
+
+    def home(self, _):
+        env = os.environ.copy()
+        if not LIVE:
+            env["FUYI_DEMO"] = "1"
+        subprocess.Popen([str(Path(__file__).with_name("fuyi").resolve())], env=env)
+
+    def options(self, anchor):
+        pop = Gtk.Popover.new(anchor)
+        box = Gtk.Box(orientation=1, margin=14, spacing=8)
+        pop.add(box)
+        combo = Gtk.ComboBoxText()
+        for theme in THEMES:
+            combo.append_text(theme)
+        combo.set_active(list(THEMES).index(self.theme))
+        combo.connect("changed", self.change_theme)
+        box.add(combo)
+        for name, widget in self.widgets.items():
+            check = Gtk.CheckButton(label=name, active=widget.get_visible())
+            check.connect("toggled", self.toggle, name)
+            box.add(check)
+        pop.connect("closed", lambda p: p.destroy())
+        pop.show_all()
+        pop.popup()
+
+    def change_theme(self, combo):
+        self.theme = combo.get_active_text()
+        self.save("Paisaje", self.theme)
+        self.canvas.queue_draw()
+
+    def toggle(self, check, name):
+        active = check.get_active()
+        self.widgets[name].set_visible(active)
+        self.save(name, str(int(active)))
+
+    def search(self, anchor):
+        pop = Gtk.Popover.new(anchor)
+        box = Gtk.Box(orientation=1, margin=12, spacing=8)
+        pop.add(box)
+        entry = Gtk.SearchEntry(placeholder_text="Buscar aplicaciones")
+        box.add(entry)
+        scroll = Gtk.ScrolledWindow(min_content_width=290, min_content_height=255)
+        box.add(scroll)
+        rows = Gtk.ListBox()
+        scroll.add(rows)
+        apps = sorted((a for a in Gio.AppInfo.get_all() if a.should_show()), key=lambda a: a.get_name().casefold())
+        for app in apps:
+            row = Gtk.ListBoxRow()
+            row.app = app
+            row.add(Gtk.Label(label=app.get_name(), xalign=0, margin=7))
+            rows.add(row)
+        rows.set_filter_func(lambda r: entry.get_text().casefold() in r.app.get_name().casefold())
+        entry.connect("changed", lambda _: rows.invalidate_filter())
+        def launch(_, row):
+            pop.popdown()
+            self.invoke(lambda b: row.app.launch([], None), anchor)
+        rows.connect("row-activated", launch)
+        pop.connect("closed", lambda p: p.destroy())
+        pop.show_all()
+        pop.popup()
+        entry.grab_focus()
+
+
+if __name__ == "__main__":
+    desktop = Desktop()
+    desktop.show_all()
+    Gtk.main()

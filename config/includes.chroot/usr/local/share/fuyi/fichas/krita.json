@@ -1,0 +1,16 @@
+{
+  "votos": [
+    94,
+    30,
+    34,
+    70,
+    243
+  ],
+  "odrs": "org.kde.krita",
+  "autor": "Krita Foundation",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/kde/krita/fd8997858cedcfabc3b4278d54d5cb47/screenshots/image-1_752x408@1.png",
+    "https://dl.flathub.org/media/org/kde/krita/fd8997858cedcfabc3b4278d54d5cb47/screenshots/image-2_752x408@1.png"
+  ]
+}

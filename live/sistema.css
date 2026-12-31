@@ -1,0 +1,274 @@
+/* Superficies comunes a GTK 3. Los colores semánticos siguen a Adwaita. */
+@define-color fuyi_surface mix(@theme_base_color, @theme_bg_color, .36);
+@define-color fuyi_line alpha(@theme_fg_color,.12);
+@define-color fuyi_blue #2469db;
+/* GTK usa el margen de la decoración para detectar los bordes de ajuste. */
+window.csd decoration {
+  margin: 10px;
+  border-radius: 17px;
+  box-shadow: 0 0 0 1px rgba(8,16,40,.16), 0 2px 4px rgba(8,16,40,.14), 0 8px 14px rgba(8,16,40,.23);
+}
+/* Mismos límites en reposo y en foco para que no se mueva el borde de ajuste. */
+window.csd:backdrop decoration {
+  box-shadow: 0 0 0 1px rgba(8,16,40,.12), 0 2px 4px rgba(8,16,40,.06), 0 8px 14px rgba(8,16,40,.09);
+}
+window.csd.maximized decoration, window.csd.fullscreen decoration, window.csd.tiled decoration {
+  margin: 0; border-radius: 0; box-shadow: none;
+}
+headerbar.titlebar {
+  background: linear-gradient(to bottom, @fuyi_surface, @theme_bg_color);
+  border-radius: 17px 17px 0 0; border-bottom: 1px solid @fuyi_line;
+  box-shadow: inset 0 1px alpha(white,.16); padding: 4px 10px; min-height: 38px;
+}
+window.maximized headerbar, window.tiled headerbar { border-radius: 0; }
+headerbar .title { font-weight: 600; }
+
+/* Menús de escritorio, aplicaciones, panel y acciones contextuales. */
+menu, .context-menu, #fuyi-menu menu {
+  background: @fuyi_surface; color: @theme_fg_color;
+  padding: 6px; border: 1px solid @fuyi_line; border-radius: 12px;
+}
+menu menuitem, #fuyi-menu menu menuitem {
+  padding: 5px 10px; min-height: 20px; border-radius: 7px;
+  color: @theme_fg_color; font: 10pt Inter; text-shadow: none;
+}
+menu menuitem:focus { outline: 2px solid @fuyi_blue; outline-offset: -2px; }
+menu menuitem > box > image { margin-right: 3px; }
+menu menuitem:disabled { color: alpha(@theme_fg_color,.45); }
+menu menuitem:hover, menu menuitem:selected, #fuyi-menu menu menuitem:hover {
+  background: @fuyi_blue; color: white;
+}
+/* Un submenú cuelga de la fila activa. No hereda el blanco del renglón padre. */
+menu menuitem:hover > label, menu menuitem:hover > box > label,
+menu menuitem:hover > arrow, menu menuitem:hover > accelerator,
+menu menuitem:selected > label, menu menuitem:selected > box > label,
+menu menuitem:selected > arrow, menu menuitem:selected > accelerator {
+  color: white; text-shadow: none;
+}
+menu accelerator { font: 9pt Inter; color: alpha(@theme_fg_color,.70); margin-left: 18px; }
+menu separator { margin: 4px 8px; min-height: 1px; background: @fuyi_line; }
+window menubar { background: @theme_bg_color; padding: 2px 5px; box-shadow: none; }
+window menubar > menuitem { padding: 4px 8px; border-radius: 7px; }
+window menubar > menuitem:hover { background: alpha(@theme_fg_color,.10); color: @theme_fg_color; }
+popover.background { background: @fuyi_surface; border-radius: 14px; border-color: @fuyi_line; }
+dialog button, toolbar button, headerbar button, filechooser button {
+  border-radius: 9px; box-shadow: none; transition: background-color 120ms ease-out;
+}
+dialog button.suggested-action { background: @fuyi_blue; color: white; border-color: transparent; }
+dialog button.suggested-action:hover { background: #1756c2; }
+dialog button.suggested-action:disabled { background: alpha(@theme_fg_color,.1); color: alpha(@theme_fg_color,.5); }
+entry, spinbutton { border-radius: 10px; border-color: @fuyi_line; }
+entry:focus { border-color: @fuyi_blue; box-shadow: 0 0 0 2px alpha(@fuyi_blue,.19); }
+window toolbar { background: @theme_bg_color; padding: 4px; border-bottom: 1px solid @fuyi_line; }
+window.thunar .sidebar, filechooser placessidebar, placessidebar list {
+  background: mix(@theme_bg_color,@theme_base_color,.32); padding: 5px;
+}
+placessidebar row { border-radius: 8px; padding: 3px; margin: 1px; }
+placessidebar row:selected { background: alpha(@fuyi_blue,.18); color: @theme_fg_color; }
+notebook > header { background: @theme_bg_color; border-color: @fuyi_line; }
+notebook > header > tabs > tab {
+  padding: 5px 12px; margin: 4px 2px; border-radius: 8px; box-shadow: none;
+}
+notebook > header > tabs > tab:checked { background: @theme_base_color; box-shadow: 0 1px 3px rgba(0,0,0,.13); }
+notebook > header > tabs > tab:hover { background: alpha(@theme_fg_color,.075); }
+scrollbar slider { border-radius: 10px; }
+tooltip.background { border-radius: 9px; padding: 4px; }
+VteTerminal, vte-terminal { padding: 12px 15px; }
+
+/* Terminal mantiene su propio contraste al cambiar la apariencia del escritorio. */
+
+window.fuyi-terminal, window.fuyi-terminal:backdrop,
+window.fuyi-terminal headerbar.titlebar, window.fuyi-terminal headerbar.titlebar:backdrop,
+window.fuyi-terminal notebook, window.fuyi-terminal notebook > stack,
+window.fuyi-terminal notebook > stack *, window.fuyi-terminal box.background,
+window.fuyi-terminal scrolledwindow, window.fuyi-terminal menubar {
+  background: transparent; color: #e0e9fa; border: 0; box-shadow: none;
+}
+window.fuyi-terminal { border-radius: 17px; }
+window.fuyi-terminal.csd decoration {
+  border: none; border-radius: 17px;
+  box-shadow: 0 0 0 1px rgba(3,9,21,.25), 0 2px 4px rgba(3,9,21,.18), 0 8px 14px rgba(3,9,21,.30);
+}
+window.fuyi-terminal headerbar.titlebar { min-height: 40px; padding: 4px 12px 0; border-radius: 17px 17px 0 0; }
+window.fuyi-terminal notebook > header { background: transparent; border: 0; color: #b7c3d8; }
+window.fuyi-terminal notebook > header tab { color: #b7c3d8; }
+window.fuyi-terminal notebook > header tab:checked { background: rgba(218,235,255,.14); color: #edf2ff; box-shadow: none; }
+window.fuyi-terminal vte-terminal { background: transparent; padding: 7px 17px 16px; }
+window.fuyi-terminal.maximized, window.fuyi-terminal.maximized headerbar.titlebar,
+window.fuyi-terminal.maximized decoration, window.fuyi-terminal.fullscreen,
+window.fuyi-terminal.fullscreen decoration, window.fuyi-terminal.tiled decoration {
+  margin: 0; border-radius: 0; box-shadow: none;
+}
+
+/* El CSS de la sesión prevalece sobre el de la app. Solo las ventanas
+   que pintan el vidrio deben ceder el fondo de la ventana a Cairo. */
+window.fuyi:not(.store), window.fuyi:not(.store):backdrop,
+window.fuyi headerbar.titlebar,
+window.fuyi headerbar.titlebar:backdrop, window.fuyi scrolledwindow,
+window.fuyi viewport, window.fuyi stack, window.fuyi notebook,
+window.fuyi notebook > header {
+  background: transparent; border: none; box-shadow: none;
+}
+window.fuyi headerbar.titlebar { min-height: 40px; }
+window.fuyi scrolledwindow.navigation {
+  background: mix(@theme_bg_color,@theme_base_color,.38);
+  border-radius: 14px; border: 1px solid alpha(@theme_fg_color,.09);
+}
+window.fuyi .navigation button {
+  background: transparent; border: none; box-shadow: none; text-shadow: none;
+  color: @theme_fg_color; padding: 7px 10px; border-radius: 9px;
+  transition: background-color 120ms ease-out;
+}
+window.fuyi .navigation button:hover { background: alpha(@theme_fg_color,.07); }
+window.fuyi .navigation button:checked {
+  background: @fuyi_blue; color: white;
+}
+window.fuyi .navigation button:focus { outline-offset: -3px; }
+window.fuyi .navigation button:checked:focus { outline-color: white; }
+window.fuyi notebook > header > tabs > tab:checked {
+  background: alpha(@theme_base_color,.76);
+}
+window.fuyi.maximized decoration, window.fuyi.fullscreen decoration,
+window.fuyi.tiled decoration { border-radius: 0; box-shadow: none; }
+
+/* Los paneles de navegación de GTK conservan una superficie opaca. */
+window.thunar .sidebar, window.thunar .sidebar treeview,
+window.thunar .sidebar viewport, filechooser placessidebar,
+placessidebar list { background-color: mix(@theme_bg_color,@theme_base_color,.38); }
+window.thunar .sidebar treeview:selected { background-color: @fuyi_blue; color: white; }
+
+/* Aplicaciones GTK 3 de la sesión. Los documentos conservan sus propios colores. */
+window.fuyi-system, window.fuyi-system:backdrop,
+window.fuyi-system headerbar.titlebar, window.fuyi-system headerbar.titlebar:backdrop,
+window.fuyi-system menubar, window.fuyi-system toolbar,
+window.fuyi-system notebook, window.fuyi-system notebook > stack,
+window.fuyi-system notebook > header, window.fuyi-system scrolledwindow,
+window.fuyi-system viewport, window.fuyi-system statusbar {
+  background: transparent; border: none; box-shadow: none;
+}
+window.fuyi-system headerbar.titlebar { min-height: 40px; padding: 4px 12px 0; }
+window.fuyi-system.maximized decoration, window.fuyi-system.fullscreen decoration,
+window.fuyi-system.tiled decoration { border-radius: 0; box-shadow: none; }
+window.fuyi-files .files-header {
+  background: transparent; border: none; box-shadow: none;
+  min-height: 48px; padding: 5px 14px 5px 22px;
+}
+window.fuyi-files toolbar { padding: 0; }
+window.fuyi-files toolbar button {
+  min-width: 24px; min-height: 26px; padding: 2px 5px; margin: 0 1px;
+  border-radius: 9px; border: none; box-shadow: none; background: transparent;
+}
+window.fuyi-files toolbar button:hover { background: alpha(@theme_fg_color,.08); }
+window.fuyi-files toolbar button:checked { background: alpha(@theme_fg_color,.12); }
+window.fuyi-files toolbar entry { background: alpha(@theme_base_color,.55); border: none; }
+window.fuyi-files .fuyi-places treeview { -GtkTreeView-vertical-separator: 12; font: 10pt Inter; }
+window.fuyi-files notebook { margin: 0 0 9px; }
+window.fuyi-files treeview.files-list.view:not(:selected) {
+  background-color: transparent; -GtkTreeView-vertical-separator: 6;
+}
+window.fuyi-files treeview.files-list.view:selected { background-color: @fuyi_blue; color: white; }
+window.fuyi-files treeview.files-list header button {
+  background: alpha(@theme_base_color,.84); box-shadow: none; color: alpha(@theme_fg_color,.7);
+  border: none; border-bottom: 1px solid @fuyi_line; padding: 4px 8px; font: 9pt Inter;
+}
+window.fuyi-files notebook > stack { background: alpha(@theme_base_color,.82); }
+window.fuyi-files .view { font: 10pt Inter; }
+window.fuyi-files statusbar { padding: 4px 12px 8px; }
+window.fuyi-files paned > separator { background: transparent; border: none; box-shadow: none; min-width: 1px; }
+window.fuyi-files .view:not(:selected), window.fuyi-files iconview:not(:selected),
+window.fuyi-files treeview.view:not(:selected) { background-color: transparent; }
+window.fuyi-files .fuyi-places, window.fuyi-files .fuyi-places treeview.view:not(:selected),
+window.fuyi-files .fuyi-places scrolledwindow {
+  background-color: transparent;
+}
+window.fuyi-files .fuyi-places { margin: 0; padding: 4px 10px 12px; }
+window.fuyi-files .fuyi-places treeview.view:selected { background-color: alpha(@fuyi_blue,.16); color: @theme_fg_color; border-radius: 8px; }
+window.fuyi-files .files-preview {
+  background: alpha(@theme_base_color,.90); border-left: 1px solid @fuyi_line;
+  padding: 14px 12px; margin-bottom: 9px; color: alpha(@theme_fg_color,.76);
+  font: 10pt Inter;
+}
+window.fuyi-files .preview-name { font: 600 12pt Inter; color: @theme_fg_color; }
+window.fuyi-files .files-header > button {
+  background: transparent; border: none; box-shadow: none; border-radius: 9px;
+}
+window.fuyi-files .files-header > button:checked { background: alpha(@theme_fg_color,.11); }
+
+/* La superficie continúa hasta los controles, sin una segunda franja de título. */
+window.fuyi-terminal .fuyi-controls, window.fuyi-system .fuyi-controls {
+  background: transparent; border: none; box-shadow: none; padding: 10px 16px 5px;
+}
+
+/* La entrada de Aplicaciones está siempre sobre el paisaje oscurecido. */
+window.launchpad entry, window.launchpad entry:focus {
+  border-radius: 22px; border: 1px solid rgba(255,255,255,.58);
+  box-shadow: 0 2px 8px rgba(0,0,0,.14);
+}
+.quick-canvas, .quick-canvas viewport {
+  background: alpha(@theme_fg_color,.075);
+  border-radius: 14px;
+}
+
+/* GTK 3 separa los botones de su cabecera. El fondo va en el grupo completo. */
+headerbar.titlebar > box.right.horizontal, window .fuyi-pill {
+  padding: 2px;
+  border-radius: 19px;
+  border: 1px solid alpha(@theme_fg_color,.14);
+  background: linear-gradient(to bottom,alpha(@theme_base_color,.92),alpha(mix(@theme_base_color,@theme_fg_color,.07),.8));
+  box-shadow: inset 0 1px alpha(white,.23), 0 1px 2px rgba(10,22,40,.10), 0 3px 6px rgba(10,22,40,.05);
+}
+window.fuyi-terminal .fuyi-pill {
+  background: linear-gradient(to bottom,rgba(240,248,255,.22),rgba(200,220,246,.09));
+  border-color: rgba(13,24,44,.32);
+}
+window:backdrop headerbar.titlebar > box.right.horizontal,
+window:backdrop .fuyi-pill { opacity: .72; box-shadow: none; }
+window:backdrop headerbar.titlebar > box.right.horizontal:hover,
+window:backdrop .fuyi-pill:hover { opacity: 1; }
+headerbar button.titlebutton, window .fuyi-pill button {
+  background: transparent; color: @theme_fg_color;
+  padding: 0; margin: 0; min-width: 36px; min-height: 30px;
+  border: none; border-radius: 15px; box-shadow: none;
+  transition: background-color 80ms ease-out, color 80ms ease-out;
+}
+headerbar button.titlebutton { min-width: 32px; }
+headerbar.titlebar > box.right > separator.titlebutton {
+  opacity: 0; min-width: 0; margin-left: -6px;
+}
+window.fuyi-terminal .fuyi-pill button { color: #f5f9ff; }
+headerbar button.titlebutton:hover, window .fuyi-pill button:hover { background: alpha(@theme_fg_color,.135); }
+headerbar button.titlebutton.maximize:hover,
+window .fuyi-pill button:nth-child(2):hover { color: white; background: #126ddc; }
+headerbar button.titlebutton.close:hover,
+window .fuyi-pill button:last-child:hover { color: white; background: #d53946; }
+headerbar button.titlebutton:active, window .fuyi-pill button:active {
+  color:white; background: #546276;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.26); transition: none;
+}
+headerbar button.titlebutton.maximize:active,
+window .fuyi-pill button:nth-child(2):active { background: #0954ba; }
+headerbar button.titlebutton.close:active,
+window .fuyi-pill button:last-child:active { background: #ae2034; }
+headerbar button.titlebutton:focus,
+window .fuyi-pill button:focus { outline: 2px solid #338aff; outline-offset: -2px; }
+window .fuyi-pill button:disabled { opacity: .38; }
+menu menuitem .window-state { font: 9pt Inter; opacity: .75; }
+menu menuitem:hover > box > .window-state, menu menuitem:selected > box > .window-state { color: white; opacity: 1; }
+
+/* En la búsqueda flotante, el campo es la cabecera del panel. */
+window.spot entry, window.spot entry:focus {
+  border-radius: 0; box-shadow: none; border-color: alpha(@theme_fg_color,.11);
+}
+
+/* La marca y el foco se distinguen incluso al reducir los efectos. */
+window.fuyi checkbutton check {
+  min-width: 16px; min-height: 16px; border-radius: 5px;
+  transition: background-color 110ms ease-out, box-shadow 110ms ease-out;
+}
+window.fuyi checkbutton check:checked:not(:disabled) {
+  background: #156ad9; color: white; border-color: #125ec2;
+  box-shadow: inset 0 1px alpha(white,.21);
+}
+window.fuyi checkbutton:focus check { box-shadow: 0 0 0 3px alpha(#3788ef,.31); }
+window.fuyi checkbutton:active check { box-shadow: inset 0 2px 3px alpha(black,.22); }
+window.fuyi entry { transition: box-shadow 130ms ease-out, border-color 100ms ease-out; }

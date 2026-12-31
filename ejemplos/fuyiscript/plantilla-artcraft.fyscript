@@ -1,0 +1,45 @@
+# Plantilla de Fuyiscript para un Flatpak de un repositorio OCI propio.
+# Reemplazá la clave, el ID y los enlaces antes de compilar.
+[APP_ID]
+mi-app
+
+[APP_NAME]
+Mi App
+
+[APP_CATEGORY]
+ArtCraft
+
+[APP_BIO]
+Una aplicación de ejemplo con enlaces y recursos externos.
+
+[APP_DETAIL]
+Reemplazá este texto por la descripción que verá quien abra la ficha.
+
+[APP_COLOR]
+#3b62c4
+
+[APP_DEV_NAME]
+Equipo de ejemplo
+
+[SYSTEM_REQ]
+Linux amd64 con Flatpak
+
+[APP_REQUIEREMENTS]
+Conexión a internet para descargar el Flatpak
+
+[INSTALL]
+web: https://example.com/mi-app
+flatpak: org.ejemplo.MiApp
+flatpakref: https://example.com/mi-app/mi-app-oci.flatpakref
+
+[APP_ICON]
+https://example.com/mi-app/icono.png
+
+[APP_PHOTOS]
+https://example.com/mi-app/captura-1.png
+
+[COMMANDS]
+# Cloná un repositorio o bajá un archivo puntual a fuentes/mi-app/.
+proyecto Arcynox/FuyiOS@main -> proyecto
+descargar github:Arcynox/FuyiOS@main/README.md -> docs/README.md
+descargar https://example.com/mi-app/guia.pdf -> docs/guia.pdf

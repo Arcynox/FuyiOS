@@ -1,0 +1,15 @@
+{
+  "votos": [
+    18,
+    12,
+    14,
+    30,
+    246
+  ],
+  "odrs": "app.zen_browser.zen",
+  "autor": "Zen Team",
+  "licencia": "MPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/app/zen_browser/zen/f762e4016169583a62ec79f33161592d/screenshots/image-1_752x518@1.png"
+  ]
+}

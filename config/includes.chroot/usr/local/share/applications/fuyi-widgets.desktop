@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Widgets
+Comment=Editar y organizar widgets del escritorio
+Exec=/usr/local/bin/fuyi-widgets --editar
+Icon=preferences-desktop
+Terminal=false
+Categories=Settings;DesktopSettings;GTK;
+Keywords=widgets;escritorio;dashboard;

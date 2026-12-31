@@ -1,0 +1,48 @@
+name: Informar un error
+description: Algo no funciona como esperabas en FuyiOS.
+title: "[Error] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "No publiques datos personales ni informes sensibles. Para seguridad, consultá [SECURITY.md](https://github.com/Arcynox/FuyiOS/blob/main/SECURITY.md)."
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit
+      description: Buscá la versión en Ayuda → Acerca de FuyiOS.
+      placeholder: 0.9.81
+    validations:
+      required: true
+  - type: dropdown
+    id: entorno
+    attributes:
+      label: ¿Dónde ocurrió?
+      options:
+        - Sesión Live en máquina virtual
+        - Instalación en máquina virtual
+        - Sesión Live en equipo físico
+        - Sistema instalado en equipo físico
+        - Construcción o pruebas
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: ¿Qué hiciste antes del problema?
+      description: Enumerá los pasos desde que abriste la aplicación o encendiste el equipo.
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: ¿Qué pasó y qué esperabas?
+      description: Incluí el mensaje de error si lo tenés. Indicá si se repite.
+    validations:
+      required: true
+  - type: textarea
+    id: equipo
+    attributes:
+      label: Equipo y contexto
+      description: Si corresponde, indicá modelo, GPU, resolución, escala, tema o configuración de la VM. Revisá las capturas antes de adjuntarlas.

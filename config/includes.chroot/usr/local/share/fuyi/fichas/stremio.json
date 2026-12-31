@@ -1,0 +1,16 @@
+{
+  "votos": [
+    26,
+    11,
+    13,
+    6,
+    69
+  ],
+  "odrs": "com.stremio.Stremio",
+  "autor": "Stremio",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/com/stremio/Stremio/1358014ef172ee92933afb8bb2d666ff/screenshots/image-1_752x483@1.png",
+    "https://dl.flathub.org/media/com/stremio/Stremio/1358014ef172ee92933afb8bb2d666ff/screenshots/image-2_752x483@1.png"
+  ]
+}

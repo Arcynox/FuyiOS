@@ -1,0 +1,15 @@
+{
+  "votos": [
+    20,
+    4,
+    4,
+    4,
+    42
+  ],
+  "odrs": "org.torproject.torbrowser-launcher",
+  "autor": "Tor Project",
+  "licencia": "MIT",
+  "capturas": [
+    "https://dl.flathub.org/media/org/torproject/torbrowser-launcher/159e561fb04136a254cb33a31f7bed08/screenshots/image-1_752x611@1.png"
+  ]
+}

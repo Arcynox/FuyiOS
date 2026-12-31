@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar FuyiOS
+Exec=/usr/local/bin/fuyi-bienvenida --instalar
+Icon=/usr/local/share/fuyi/originales/fuyios.svg
+Comment=Elegí tus apps y revisá dónde instalar el sistema
+Categories=System;
+Keywords=instalador;calamares;disco;idioma;instalación;

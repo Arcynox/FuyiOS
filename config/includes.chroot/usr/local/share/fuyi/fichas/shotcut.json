@@ -1,0 +1,16 @@
+{
+  "votos": [
+    41,
+    14,
+    13,
+    17,
+    66
+  ],
+  "odrs": "org.shotcut.Shotcut",
+  "autor": "Meltytech, LLC",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/shotcut/Shotcut/c6c9911162213f0f4e4f246342019836/screenshots/image-1_752x464@1.png",
+    "https://dl.flathub.org/media/org/shotcut/Shotcut/c6c9911162213f0f4e4f246342019836/screenshots/image-2_orig.png"
+  ]
+}

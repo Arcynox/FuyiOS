@@ -1,0 +1,9 @@
+live-task-xfce live-task-recommended live-task-localisation live-task-localisation-desktop task-xfce-desktop task-desktop
+libreoffice-core libreoffice-common synaptic quodlibet xsane xfburn
+xfce4-goodies xfce4-dict goldendict-ng xterm ukui-polkit
+cups cups-daemon cups-browsed system-config-printer sane-utils
+ibus uim fcitx5 fcitx-modules im-config anthy mozc-server
+fonts-noto fonts-noto-extra fonts-noto-ui-extra fonts-noto-cjk-extra
+build-essential dkms gcc g++ debian-reference-common
+aspell ispell fcitx5-chinese-addons-bin fcitx5-module-lua ipp-usb xiterm+thai fonts-thai-tlwg
+fortune-mod fortunes-it fortunes-debian-hints vim-tiny gcc-14 dpkg-dev manpages-dev live-boot-doc live-config-doc x11-apps xfonts-100dpi xfonts-75dpi

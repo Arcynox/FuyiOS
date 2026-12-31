@@ -1,0 +1,16 @@
+{
+  "votos": [
+    54,
+    12,
+    12,
+    7,
+    46
+  ],
+  "odrs": "tv.plex.PlexDesktop",
+  "autor": "Plex",
+  "licencia": "LicenseRef-proprietary=https://www.plex.tv/en-gb/about/privacy-legal/plex-terms-of-service/",
+  "capturas": [
+    "https://dl.flathub.org/media/tv/plex/PlexDesktop/8f47778b3ea5bdcfc25f82145c6087fb/screenshots/image-1_752x445@1.png",
+    "https://dl.flathub.org/media/tv/plex/PlexDesktop/8f47778b3ea5bdcfc25f82145c6087fb/screenshots/image-2_752x445@1.png"
+  ]
+}

@@ -1,0 +1,8 @@
+linux-image-amd64 live-boot live-config live-config-systemd systemd-sysv
+xorg lightdm lightdm-gtk-greeter xfce4 xfce4-notifyd xfce4-pulseaudio-plugin
+network-manager-gnome pipewire-audio wireplumber mate-polkit
+fonts-inter papirus-icon-theme libjson-c5 libgtk-3-0t64 packagekit packagekit-tools pkexec
+xfce4-terminal firefox-esr parole evince gnome-clocks mousepad thunar poppler-utils gvfs-backends
+galculator xfce4-taskmanager font-manager gnome-disk-utility gnome-logs
+synaptic gnome-software desktop-base
+libgstreamer1.0-0 gstreamer1.0-plugins-good curl

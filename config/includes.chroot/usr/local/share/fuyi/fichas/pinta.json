@@ -1,0 +1,15 @@
+{
+  "votos": [
+    136,
+    39,
+    23,
+    30,
+    124
+  ],
+  "odrs": "com.github.PintaProject.Pinta",
+  "autor": "Jonathan Pobst",
+  "licencia": "MIT",
+  "capturas": [
+    "https://dl.flathub.org/media/com/github/PintaProject.Pinta/3d838c1bc7087f7f33cad13a670c93ae/screenshots/image-1_752x484@1.png"
+  ]
+}

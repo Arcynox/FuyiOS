@@ -1,0 +1,16 @@
+{
+  "votos": [
+    82,
+    31,
+    28,
+    28,
+    174
+  ],
+  "odrs": "org.inkscape.Inkscape",
+  "autor": "The Inkscape Community",
+  "licencia": "GPL-2.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/org/inkscape/Inkscape/d06b79da7ad6df73032683fbcf8c4d56/screenshots/image-1_752x462@1.png",
+    "https://dl.flathub.org/media/org/inkscape/Inkscape/d06b79da7ad6df73032683fbcf8c4d56/screenshots/image-2_752x461@1.png"
+  ]
+}

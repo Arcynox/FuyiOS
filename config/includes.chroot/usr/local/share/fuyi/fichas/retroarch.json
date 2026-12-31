@@ -1,0 +1,16 @@
+{
+  "votos": [
+    60,
+    18,
+    13,
+    17,
+    68
+  ],
+  "odrs": "org.libretro.RetroArch",
+  "autor": "libretro",
+  "licencia": "GPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/org/libretro/RetroArch/3ee0774bac871b4ff7a8a6927c43b394/screenshots/image-1_752x413@1.png",
+    "https://dl.flathub.org/media/org/libretro/RetroArch/3ee0774bac871b4ff7a8a6927c43b394/screenshots/image-2_orig.png"
+  ]
+}

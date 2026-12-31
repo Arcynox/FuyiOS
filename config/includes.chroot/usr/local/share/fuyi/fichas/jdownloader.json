@@ -1,0 +1,15 @@
+{
+  "votos": [
+    16,
+    5,
+    6,
+    5,
+    23
+  ],
+  "odrs": "org.jdownloader.JDownloader",
+  "autor": "Appwork GmbH",
+  "licencia": "LicenseRef-proprietary",
+  "capturas": [
+    "https://dl.flathub.org/media/org/jdownloader/JDownloader/a016cccd011e5fb2f9b3dfa9efe045e3/screenshots/image-1_752x564@1.png"
+  ]
+}

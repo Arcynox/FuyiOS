@@ -1,0 +1,39 @@
+Grupo,Archivo,Nombre,Ubicación,Lienzo sugerido,Referencia
+01 Harbour,apps.svg,Aplicaciones,Dock · Buscador XFCE,64 × 64,Cuadrícula de aplicaciones
+01 Harbour,files.svg,Archivos,Dock · Thunar,64 × 64,Carpeta
+01 Harbour,firefox-esr.svg,Firefox,Dock · Internet · Tienda,64 × 64,Navegador web
+01 Harbour,mousepad.svg,Mousepad,Dock · Editor · Tienda,64 × 64,Hoja y lápiz
+01 Harbour,notes.svg,Notas,Dock · Notas de XFCE,64 × 64,Nota adhesiva
+01 Harbour,store.svg,Tienda,Dock · App FuyiOS,64 × 64,Bolsa de compras
+01 Harbour,fuyi.svg,Creator,Dock · App FuyiOS,64 × 64,Grupos y automatizaciones
+01 Harbour,wall.svg,Personalizar,Dock · Personalización · Centro de control,64 × 64,Muestras de color
+01 Harbour,settings.svg,Centro de control,Dock · App FuyiOS,64 × 64,Deslizadores
+01 Harbour,trash.svg,Papelera,Dock · Thunar · Papelera,64 × 64,Cesto
+02 FuyiOS,fondos.svg,Fondos,Menú y ventana,64 × 64,Paisaje de montaña
+02 FuyiOS,novedades.svg,Novedades,Menú y ventana · Centro de control,64 × 64,Historial de versiones
+02 FuyiOS,actualizaciones.svg,Actualizaciones,Menú y ventana · Centro de control,64 × 64,Flechas de actualización
+02 FuyiOS,drivers.svg,Centro de controladores,Menú y ventana · Centro de control,64 × 64,Chip y anillo de detección
+03 Tienda,libreoffice-writer.svg,Writer,Tienda · Oficina,64 × 64,Escribí documentos y exportalos a PDF.
+03 Tienda,ristretto.svg,Ristretto,Tienda · Creación,64 × 64,Recorré las fotos de una carpeta.
+03 Tienda,parole.svg,Parole,Tienda · Multimedia,64 × 64,Reproducí música y videos locales.
+03 Tienda,xfce4-terminal.svg,Terminal,Tienda · Desarrollo,64 × 64,Trabajá con comandos en varias pestañas.
+03 Tienda,gimp.svg,GIMP,Tienda · Creación,64 × 64,Retocá fotos con capas y máscaras.
+03 Tienda,inkscape.svg,Inkscape,Tienda · Creación,64 × 64,Dibujá logotipos e ilustraciones vectoriales.
+03 Tienda,krita.svg,Krita,Tienda · Creación,64 × 64,Pintá con pinceles digitales y texturas.
+03 Tienda,kdenlive.svg,Kdenlive,Tienda · Multimedia,64 × 64,Montá videos con varias pistas.
+03 Tienda,vlc.svg,VLC,Tienda · Multimedia,64 × 64,"Reproducí video, audio y subtítulos."
+03 Tienda,audacity.svg,Audacity,Tienda · Multimedia,64 × 64,Grabá y editá pistas de audio.
+03 Tienda,geany.svg,Geany,Tienda · Desarrollo,64 × 64,Escribí código en un editor liviano.
+03 Tienda,gnome-builder.svg,Builder,Tienda · Desarrollo,64 × 64,Creá y depurá aplicaciones para Linux.
+03 Tienda,thunderbird.svg,Thunderbird,Tienda · Internet,64 × 64,Organizá varias cuentas de correo.
+03 Tienda,gnome-calculator.svg,Calculadora,Tienda · Oficina,64 × 64,Hacé cálculos básicos y científicos.
+04 Control,audio-volume-high.svg,Sonido,Centro de control,24 × 24,Parlante
+04 Control,network-wired.svg,Conexiones,Centro de control,24 × 24,Red
+04 Control,video-display.svg,Pantalla,Centro de control,24 × 24,Monitor
+04 Control,preferences-system-notifications.svg,Avisos,Centro de control,24 × 24,Campana
+04 Control,preferences-system.svg,Ajustes,Centro de control,24 × 24,Engranaje
+04 Control,utilities-system-monitor.svg,Procesos,Centro de control,24 × 24,Gráfico de actividad
+05 Barra,monte.svg,FuyiOS,Barra superior,30 × 24,Monte y sol en negro o blanco
+05 Barra,system-search-symbolic.svg,Buscar,Barra superior,24 × 24,Lupa adaptable
+05 Barra,preferences-system-symbolic.svg,Control,Barra superior,24 × 24,Deslizadores adaptables
+05 Barra,fuyi-widgets-symbolic.svg,Widgets,Barra superior,24 × 24,Paneles adaptables

@@ -1,0 +1,16 @@
+{
+  "votos": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "odrs": "org.flameshot.Flameshot.desktop",
+  "autor": "Flameshot Developers",
+  "licencia": "GPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/org/flameshot/Flameshot/274c25b4edc1826e788b8068cf8d8b14/screenshots/image-1_752x321@1.png",
+    "https://dl.flathub.org/media/org/flameshot/Flameshot/274c25b4edc1826e788b8068cf8d8b14/screenshots/image-2_orig.png"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "votos": [
+    9,
+    2,
+    4,
+    5,
+    39
+  ],
+  "odrs": "dev.zed.Zed",
+  "autor": "Zed Industries, Inc.",
+  "licencia": "AGPL-3.0-or-later and Apache-2.0 and GPL-3.0-or-later",
+  "capturas": [
+    "https://dl.flathub.org/media/dev/zed/Zed/84d65dbadee8c5ab1d291386f8eb0186/screenshots/image-1_752x575@1.png",
+    "https://dl.flathub.org/media/dev/zed/Zed/84d65dbadee8c5ab1d291386f8eb0186/screenshots/image-2_752x575@1.png"
+  ]
+}

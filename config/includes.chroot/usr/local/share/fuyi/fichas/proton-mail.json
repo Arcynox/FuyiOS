@@ -1,0 +1,15 @@
+{
+  "votos": [
+    31,
+    8,
+    8,
+    5,
+    27
+  ],
+  "odrs": "me.proton.Mail",
+  "autor": "Proton AG",
+  "licencia": "GPL-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/me/proton/Mail/c29d742ba868000d394b1a7f7982ee02/screenshots/image-1_752x423@1.png"
+  ]
+}

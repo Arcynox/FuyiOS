@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Agenda de Creator
+Exec=/usr/local/bin/fuyi --agenda
+OnlyShowIn=XFCE;
+NoDisplay=true

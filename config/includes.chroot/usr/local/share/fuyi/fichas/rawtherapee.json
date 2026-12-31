@@ -1,0 +1,16 @@
+{
+  "votos": [
+    5,
+    1,
+    4,
+    3,
+    17
+  ],
+  "odrs": "com.rawtherapee.RawTherapee",
+  "autor": "The RawTherapee Team",
+  "licencia": "GPL-3.0+",
+  "capturas": [
+    "https://dl.flathub.org/media/com/rawtherapee/RawTherapee/1690c20ece4741e6dcb2ed7346d3747e/screenshots/image-1_752x423@1.png",
+    "https://dl.flathub.org/media/com/rawtherapee/RawTherapee/1690c20ece4741e6dcb2ed7346d3747e/screenshots/image-2_752x423@1.png"
+  ]
+}

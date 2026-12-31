@@ -1,0 +1,16 @@
+{
+  "votos": [
+    127,
+    20,
+    21,
+    31,
+    207
+  ],
+  "odrs": "com.heroicgameslauncher.hgl",
+  "autor": "Heroic Games Launcher",
+  "licencia": "GPL-3.0",
+  "capturas": [
+    "https://dl.flathub.org/media/com/heroicgameslauncher/hgl/3010bf4192244742b46c6217801eee22/screenshots/image-1_752x526@1.png",
+    "https://dl.flathub.org/media/com/heroicgameslauncher/hgl/3010bf4192244742b46c6217801eee22/screenshots/image-2_752x526@1.png"
+  ]
+}

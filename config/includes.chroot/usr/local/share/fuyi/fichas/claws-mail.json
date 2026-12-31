@@ -1,0 +1,16 @@
+{
+  "votos": [
+    0,
+    1,
+    2,
+    0,
+    1
+  ],
+  "odrs": "org.claws_mail.Claws-Mail",
+  "autor": "The Claws Mail Team",
+  "licencia": "GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/org/claws_mail/Claws-Mail/5e39f8bd4244e9b4d83bf6b6aa70583f/screenshots/image-1_752x390@1.png",
+    "https://dl.flathub.org/media/org/claws_mail/Claws-Mail/5e39f8bd4244e9b4d83bf6b6aa70583f/screenshots/image-2_752x390@1.png"
+  ]
+}

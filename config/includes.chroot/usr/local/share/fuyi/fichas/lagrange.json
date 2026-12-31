@@ -1,0 +1,15 @@
+{
+  "votos": [
+    1,
+    0,
+    1,
+    0,
+    7
+  ],
+  "odrs": "fi.skyjake.Lagrange",
+  "autor": "Jaakko Keränen",
+  "licencia": "BSD-2-Clause",
+  "capturas": [
+    "https://dl.flathub.org/media/fi/skyjake/Lagrange/b8aa41789cb9b8948ab1110b83266700/screenshots/image-1_752x435@1.png"
+  ]
+}

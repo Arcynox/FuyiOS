@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "net.example.reloj",
+  "name": "Reloj de prueba",
+  "version": "1.0.0",
+  "developer": "Ejemplo local",
+  "command": ["/usr/bin/sleep", "60"],
+  "lifecycle": "managed",
+  "permissions": [],
+  "dependencies": ["coreutils"],
+  "capabilities": ["timer"],
+  "protocols": [],
+  "fileAssociations": [],
+  "backgroundServices": []
+}

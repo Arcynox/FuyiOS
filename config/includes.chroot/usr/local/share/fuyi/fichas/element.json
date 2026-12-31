@@ -1,0 +1,15 @@
+{
+  "votos": [
+    30,
+    15,
+    11,
+    13,
+    22
+  ],
+  "odrs": "im.riot.Riot",
+  "autor": "Element Creations Ltd",
+  "licencia": "AGPL-3.0-only OR GPL-3.0-only",
+  "capturas": [
+    "https://dl.flathub.org/media/im/riot/Riot/7fe93ad3b1b62ca5ffeeebcb32323738/screenshots/image-1_752x409@1.png"
+  ]
+}

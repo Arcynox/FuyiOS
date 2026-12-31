@@ -1,0 +1,16 @@
+{
+  "votos": [
+    4,
+    3,
+    3,
+    6,
+    15
+  ],
+  "odrs": "org.jellyfin.JellyfinDesktop",
+  "autor": "Jellyfin",
+  "licencia": "GPL-2.0",
+  "capturas": [
+    "https://dl.flathub.org/media/org/jellyfin/JellyfinDesktop/327f0750235154557b9d79138cc59a3f/screenshots/image-1_752x445@1.png",
+    "https://dl.flathub.org/media/org/jellyfin/JellyfinDesktop/327f0750235154557b9d79138cc59a3f/screenshots/image-2_752x445@1.png"
+  ]
+}

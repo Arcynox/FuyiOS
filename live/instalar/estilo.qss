@@ -1,0 +1,16 @@
+QWidget {
+    font-family: "Inter", "DejaVu Sans";
+    font-size: 10pt;
+}
+QPushButton {
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: #18304c;
+    background: #edf2f8;
+    border: 1px solid #cbd5e1;
+}
+QPushButton:hover { background: #ddeafe; border-color: #89b7ee; }
+QPushButton:default { background: #0969ed; color: white; border-color: #0969ed; }
+QPushButton:pressed { background: #0659cc; color: white; }
+QPushButton:disabled { color: #727d8a; background: #f4f6f8; border-color: #dfe4eb; }
+QPushButton:focus, QLineEdit:focus, QComboBox:focus { border: 2px solid #2387ed; }

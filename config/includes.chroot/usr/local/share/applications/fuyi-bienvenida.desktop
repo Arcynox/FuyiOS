@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenida
+Comment=Conocé FuyiOS y elegí tus primeras aplicaciones
+Exec=/usr/local/bin/fuyi-bienvenida
+Icon=/usr/local/share/fuyi/originales/fuyios.svg
+Categories=System;
+Keywords=inicio;instalar;hola;
