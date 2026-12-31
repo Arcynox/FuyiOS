@@ -9,7 +9,7 @@ def install(share):
 
     def app(key, name, command, capability, *, package=None, mode="managed", desktop=None,
             permissions=(), dependencies=(), protocols=(), files=(), services=(), executable=None):
-        identity = "org.fuyios." + key
+        identity = "com.arcynox.fuyios." + key
         manifest = dict(schema=1, id=identity, name=name, version=None if package else version,
                         developer="Xfce" if package else "Arcynox", command=command,
                         lifecycle=mode, capabilities=[capability], permissions=list(permissions),
@@ -50,7 +50,7 @@ def install(share):
         ("music", "Música", "fuyi-musica", "play-audio", ["filesystem"]),
         ("icons", "Íconos", "fuyi-iconos", "customize-icons", ["settings"]),
         ("controlcenter", "Centro de control", "fuyi-control", "control-center", ["settings"]),
-        ("appstore", "Apps Lib", "fuyi-tienda", "install-applications", ["network", "polkit"]),
+        ("appslib", "Apps Lib", "fuyi-tienda", "install-applications", ["network", "polkit"]),
         ("drivers", "Centro de controladores", "fuyi-drivers", "drivers", ["network", "polkit"]),
         ("updater", "Actualizaciones de FuyiOS", "fuyi-actualizaciones", "updates", ["network", "polkit"]),
         ("creator", "Creator", "fuyi", "automation", ["execute"]),

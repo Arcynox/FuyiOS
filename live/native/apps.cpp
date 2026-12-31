@@ -619,14 +619,30 @@ struct Store {
     }
 
     W logo(const Strings &a, int size) {
-        auto path = base + "tienda/" + a[0] + ".svg";
-        auto small = base + "compactos/" + a[0] + ".svg";
-        if (size <= 48 && g_file_test(small.c_str(), G_FILE_TEST_IS_REGULAR))
-            path = small;
-        if (a[8] == "1")
+        if (a[8] == "1") {
+            auto path = base + (size <= 48 ? "compactos/" : "originales/") + a[0] + ".svg";
             if (auto image = ajustes::dibujo(path, size)) return image;
-        auto fallback = ajustes::dibujo(base + "tienda/no-icon.svg", size);
-        return fallback ? fallback : gtk_image_new_from_icon_name("application-x-executable", GTK_ICON_SIZE_DIALOG);
+        }
+        for (const auto &key : {a[11], a[0]}) {
+            if (key == "-") continue;
+            auto pix = gtk_icon_theme_load_icon(gtk_icon_theme_get_default(), key.c_str(), size,
+                                                GTK_ICON_LOOKUP_FORCE_SIZE, nullptr);
+            if (!pix) continue;
+            auto image = gtk_image_new_from_pixbuf(pix);
+            g_object_unref(pix);
+            return image;
+        }
+        auto tile = label(a[1].substr(0, g_utf8_next_char(a[1].c_str()) - a[1].c_str()));
+        gtk_widget_set_size_request(tile, size, size);
+        gtk_widget_set_valign(tile, GTK_ALIGN_CENTER);
+        gtk_label_set_xalign(GTK_LABEL(tile), .5);
+        auto provider = gtk_css_provider_new();
+        string css = "label {background:#" + a[5] + ";color:white;border-radius:" +
+                     to_string(size/4) + "px;font-weight:700;font-size:" + to_string(size/2) + "px;}";
+        gtk_css_provider_load_from_data(provider, css.c_str(), -1, nullptr);
+        gtk_style_context_add_provider(gtk_widget_get_style_context(tile), GTK_STYLE_PROVIDER(provider), 700);
+        g_object_unref(provider);
+        return tile;
     }
 
     size_t pageCount() const { return (featured.size() + perPage - 1) / perPage; }
@@ -830,10 +846,6 @@ struct Store {
             gtk_label_set_max_width_chars(GTK_LABEL(copy), 25);
             style(copy, "tagline");
             string background = "#" + a[5];
-            if (a[7] != "-") {
-                auto uri = take(g_filename_to_uri((base + "tienda/" + a[7]).c_str(), nullptr, nullptr));
-                background = "url(\"" + uri + "\") center / cover";
-            }
             string css = "button.cover {background:linear-gradient(to right,rgba(5,15,38,.86),"
                          "rgba(5,15,38,.58) 60%,rgba(5,15,38,.12)), " + background +
                          ";border:none;box-shadow:none;border-radius:16px;}";
@@ -2017,7 +2029,7 @@ int main(int argc, char **argv) {
             if (!calendar.load() || !calendar.active()) return 0;
         }
         static Creator home;
-        auto app = gtk_application_new(smoke ? nullptr : "org.fuyios.creator",
+        auto app = gtk_application_new(smoke ? nullptr : "com.arcynox.fuyios.creator",
                                        G_APPLICATION_HANDLES_COMMAND_LINE);
         g_signal_connect(app, "command-line",
                          G_CALLBACK(+[](GtkApplication *a, GApplicationCommandLine *l, gpointer) -> int {

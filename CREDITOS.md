@@ -14,4 +14,4 @@ La lista efectiva de paquetes y versiones de la base está en /live/filesystem.p
 
 ## Paisajes e íconos
 
-Las fotos de Argentina conservan sus créditos y términos de origen. La guía de uso (docs/guia.md) identifica cada paisaje, autor y enlace. Los logos de Apps Lib pertenecen a sus respectivos proyectos. Las fuentes se detallan en iconos/tienda/README.md. La presencia de una aplicación en el catálogo no implica que esté incluida en la imagen ni que se distribuya con licencia MIT.
+Las fotos de Argentina conservan sus créditos y términos de origen. La guía de uso (docs/guia.md) identifica cada paisaje, autor y enlace. Los logos de Apps Lib pertenecen a sus respectivos proyectos. Apps Lib utiliza el tema instalado o una inicial. Los recursos del escritorio para Firefox ESR, Parole y Ristretto identifican a sus respectivos proyectos. La presencia de una aplicación en el catálogo no implica que esté incluida en la imagen ni que se distribuya con licencia MIT.

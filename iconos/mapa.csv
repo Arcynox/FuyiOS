@@ -13,19 +13,8 @@ Grupo,Archivo,Nombre,Ubicación,Lienzo sugerido,Referencia
 02 FuyiOS,novedades.svg,Novedades,Menú y ventana · Centro de control,64 × 64,Historial de versiones
 02 FuyiOS,actualizaciones.svg,Actualizaciones,Menú y ventana · Centro de control,64 × 64,Flechas de actualización
 02 FuyiOS,drivers.svg,Centro de controladores,Menú y ventana · Centro de control,64 × 64,Chip y anillo de detección
-03 Tienda,libreoffice-writer.svg,Writer,Tienda · Oficina,64 × 64,Escribí documentos y exportalos a PDF.
 03 Tienda,ristretto.svg,Ristretto,Tienda · Creación,64 × 64,Recorré las fotos de una carpeta.
 03 Tienda,parole.svg,Parole,Tienda · Multimedia,64 × 64,Reproducí música y videos locales.
-03 Tienda,xfce4-terminal.svg,Terminal,Tienda · Desarrollo,64 × 64,Trabajá con comandos en varias pestañas.
-03 Tienda,gimp.svg,GIMP,Tienda · Creación,64 × 64,Retocá fotos con capas y máscaras.
-03 Tienda,inkscape.svg,Inkscape,Tienda · Creación,64 × 64,Dibujá logotipos e ilustraciones vectoriales.
-03 Tienda,krita.svg,Krita,Tienda · Creación,64 × 64,Pintá con pinceles digitales y texturas.
-03 Tienda,kdenlive.svg,Kdenlive,Tienda · Multimedia,64 × 64,Montá videos con varias pistas.
-03 Tienda,vlc.svg,VLC,Tienda · Multimedia,64 × 64,"Reproducí video, audio y subtítulos."
-03 Tienda,audacity.svg,Audacity,Tienda · Multimedia,64 × 64,Grabá y editá pistas de audio.
-03 Tienda,geany.svg,Geany,Tienda · Desarrollo,64 × 64,Escribí código en un editor liviano.
-03 Tienda,gnome-builder.svg,Builder,Tienda · Desarrollo,64 × 64,Creá y depurá aplicaciones para Linux.
-03 Tienda,thunderbird.svg,Thunderbird,Tienda · Internet,64 × 64,Organizá varias cuentas de correo.
 03 Tienda,gnome-calculator.svg,Calculadora,Tienda · Oficina,64 × 64,Hacé cálculos básicos y científicos.
 04 Control,audio-volume-high.svg,Sonido,Centro de control,24 × 24,Parlante
 04 Control,network-wired.svg,Conexiones,Centro de control,24 × 24,Red

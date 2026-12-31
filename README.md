@@ -45,7 +45,7 @@ FuyiOS está pensado para quienes quieren usar Linux sin depender de la terminal
 
 ## Probalo en una máquina virtual
 
-**Código fuente 0.9.83** · [Cambios de la versión](CHANGELOG.md) · [Prueba de instalación UEFI](docs/pruebas-0.9.81.md)
+**Código fuente 0.9.84** · [Cambios de la versión](CHANGELOG.md) · [Prueba de instalación UEFI](docs/pruebas-0.9.81.md)
 
 Las capturas y las pruebas de instalación corresponden a versiones anteriores. Para obtener la ISO de esta versión, construí la imagen en Linux amd64. Reservá al menos 25 GB libres, 4 GB de memoria para QEMU y conexión para el primer armado. Antes de empezar, instalá las [dependencias](docs/guia.md#probar-la-iso).
 
@@ -55,7 +55,7 @@ cd FuyiOS
 make iso && make verificar && make probar
 ```
 
-La imagen queda en `dist/FuyiOS-0.9.83-amd64.iso`. QEMU arranca sin conectar los discos del equipo. Consultá la [guía de construcción](docs/construccion.md) para probar UEFI, ajustar la resolución o diagnosticar un fallo.
+La imagen queda en `dist/FuyiOS-0.9.84-amd64.iso`. QEMU arranca sin conectar los discos del equipo. Consultá la [guía de construcción](docs/construccion.md) para probar UEFI, ajustar la resolución o diagnosticar un fallo.
 
 | Entorno | Alcance de las pruebas |
 | --- | --- |

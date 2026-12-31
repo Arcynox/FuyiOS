@@ -1,5 +1,4 @@
 """Compila el catálogo local para GTK y la lista permitida de fuyi-instalar."""
-from base64 import b64encode
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -7,14 +6,13 @@ import shutil
 import sys
 from urllib.parse import urlsplit
 
-from PIL import Image
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from iconos import TIENDA, recursos, tema
+from iconos import tema
 
 BASE = Path("config/includes.chroot/usr/local/share/fuyi")
 FIELDS = ("nombre", "categoria", "descripcion", "comando", "color")
-OPTIONAL = {"detalle", "web", "flathub", "flatpak", "flatpakref", "icono", "orden",
+OPTIONAL = {"detalle", "web", "flathub", "flatpak", "flatpakref", "orden",
             "recomendada", "desarrollador", "receta"}
 FLATPAK_ID = r"[A-Za-z][A-Za-z0-9_-]*(?:[.][A-Za-z0-9_-]+){2,}"
 BUILD_PACKAGES = ("cmake", "g++", "gcc", "git", "libc6-dev", "libncurses-dev", "make", "pkg-config")
@@ -126,19 +124,12 @@ def unique(pairs):
     return result
 
 
-def asset(folder, name):
-    if not isinstance(name, str) or Path(name).name != name or not (folder / name).is_file():
-        raise ValueError(f"Recurso inválido en {folder}: {name}")
-    return folder / name
-
-
 def compile_store(dest):
     data = json.loads((BASE / "catalogo.json").read_text(), object_pairs_hook=unique)
-    originals, _ = recursos.check()
     media = dest / "tienda"
     media.mkdir(parents=True, exist_ok=True)
     if (dest.resolve() != BASE.resolve()):
-        shutil.copytree(BASE / "fichas", dest / "fichas", dirs_exist_ok=True)
+        shutil.copytree(BASE / "fichas", dest / "fichas", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.img"))
         shutil.copyfile(BASE / "catalogo.json", dest / "catalogo.json")
     (media / "no-icon.svg").write_text(tema.framed(None))
     recipes = dest / "recetas"
@@ -196,26 +187,9 @@ def compile_store(dest):
             raise ValueError(f"Orden inválido en {package}")
         if order:
             orders.add(order)
-        dest_icon = media / (package + ".svg")
-        raw = TIENDA / (package + ".png")
-        if package in tema.NAMES:
-            dest_icon.write_text(tema.svg(package))
-        elif "icono" in app or package in originals:
-            logo = asset(TIENDA, app["icono"]) if "icono" in app else originals[package]
-            if logo.suffix not in (".png", ".svg"):
-                raise ValueError(logo)
-            recursos.export(logo, dest_icon)
-        else:
-            logo = b64encode(raw.read_bytes()).decode() if raw.is_file() else None
-            dest_icon.write_text(tema.framed(logo, app["nombre"], "#"+app["color"]))
+        # La tienda comparte el tema instalado. Los recursos externos se resuelven al usarla.
+        system_icon = package in tema.NAMES
         cover = "-"
-        # Las portadas sólo usan capturas publicadas para la app destacada.
-        shot = BASE / "fichas" / (package + "-0.img")
-        if order and shot.is_file():
-            cover = package + ".jpg"
-            with Image.open(shot) as image:
-                image.thumbnail((1200, 800))
-                image.convert("RGB").save(media / cover, quality=92)
         recommended = app.get("recomendada", False)
         if type(recommended) != bool:
             raise ValueError(package)
@@ -226,7 +200,7 @@ def compile_store(dest):
                 json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             (recipes / (package + ".deps")).write_text("".join(p + "\n" for p in recipe["paquetes"]))
         reference = app["flatpakref"] if custom else "-"
-        rows.append("\t".join([package, *values, str(order), cover, "1", str(int(recommended)),
+        rows.append("\t".join([package, *values, str(order), cover, str(int(system_icon)), str(int(recommended)),
                                provider, app.get("flatpak") or hub or "-", reference]))
     if not rows:
         raise ValueError("Catálogo vacío")

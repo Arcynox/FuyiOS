@@ -115,7 +115,7 @@ struct Launcher {
                 continue;
             if (incluirAjustes) store.push_back(a);
             auto id = (a[10] == "flatpak" ? a[11] : a[0]) + ".desktop";
-            logos[id] = base + "tienda/" + a[0] + ".svg";
+            if (a[8] == "1") logos[id] = base + "originales/" + a[0] + ".svg";
             aliases[id] = a[1] + " " + a[2];
         }
         set<string> installed;
@@ -148,7 +148,7 @@ struct Launcher {
             for (const auto &row : store) {
                 bool present=installed.count(row[0]+".desktop") || installed.count(row[11]+".desktop") ||
                              installed.count(row[0]);
-                offers.push_back({{},row[1],norm(row[1]+" "+row[0]),base+"tienda/"+row[0]+".svg",
+                offers.push_back({{},row[1],norm(row[1]+" "+row[0]),row[8]=="1" ? base+"originales/"+row[0]+".svg" : "",
                                    "", "", "", row[0],norm(row[1]),"",present});
             }
             auto place=[this](string name, string keywords, string icon, string uri) {
@@ -608,7 +608,7 @@ struct Launcher {
     }
 };
 inline int run(int argc, char **argv) {
-    auto app = gtk_application_new(smoke ? nullptr : "com.arcynox.FuyiAplicaciones", GApplicationFlags(0));
+    auto app = gtk_application_new(smoke ? nullptr : "com.arcynox.fuyios.launcher", GApplicationFlags(0));
     Launcher launcher;
     g_signal_connect(app, "activate", G_CALLBACK(+[](GtkApplication *app, gpointer data) {
         if (gtk_application_get_active_window(app))

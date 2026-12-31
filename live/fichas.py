@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlparse
 
 from catalogo import BASE, unique
-from logos import download
+from iconos.logos import download
 from PIL import Image
 from io import BytesIO
 from subprocess import CalledProcessError
@@ -63,7 +63,6 @@ def update(key, app, ratings):
                 if img.width < 360 or img.width * img.height > 12000000:
                     continue
                 img.verify()
-            (CACHE / f"{key}-{len(links)}.img").write_bytes(raw)
             links.append(url)
             if len(links) == 2:
                 break

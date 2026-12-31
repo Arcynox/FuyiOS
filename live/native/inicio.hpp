@@ -321,7 +321,7 @@ struct Menu {
     }
 };
 inline int run(char **argv) {
-    auto app=gtk_application_new(smoke?nullptr:"com.arcynox.FuyiInicio",GApplicationFlags(0));
+    auto app=gtk_application_new(smoke?nullptr:"com.arcynox.fuyios.start",GApplicationFlags(0));
     Menu menu;
     g_signal_connect(app,"activate",G_CALLBACK(+[](GtkApplication *a,Menu *m) {
         if (auto windows=gtk_application_get_windows(a)) gtk_widget_destroy(GTK_WIDGET(windows->data));

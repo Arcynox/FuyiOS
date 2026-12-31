@@ -403,7 +403,8 @@ static void write_desktop(const Recipe &recipe, const string &base) {
     string content = "[Desktop Entry]\nType=Application\n";
     content += "Name=" + recipe.name + "\n";
     content += "Comment=" + recipe.description + "\n";
-    content += "Icon=" + base + "tienda/" + recipe.key + ".svg\n";
+    auto logo = base + "tienda/" + recipe.key + ".svg";
+    content += "Icon=" + (fs::is_regular_file(logo) ? logo : "utilities-terminal") + "\n";
     content += "Exec=" + desktop_quote(self_executable()) + " abrir " + recipe.key + "\n";
     content += "Terminal=false\nStartupNotify=true\nCategories=Utility;\n";
     content += "X-Fuyi-Receta=" + recipe.key + "\n";

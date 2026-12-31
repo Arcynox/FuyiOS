@@ -86,14 +86,16 @@ struct Welcome {
 
     void icon(W image, const string &key) {
         string name = key=="fuyi-musica" ? "musica" : key;
-        for (auto dir : {"tienda/", "originales/"}) {
+        for (auto dir : {"originales/"}) {
             auto p = gdk_pixbuf_new_from_file_at_scale((base+dir+name+".svg").c_str(),32,32,true,nullptr);
             if (!p) continue;
             gtk_image_set_from_pixbuf(GTK_IMAGE(image),p);
             g_object_unref(p);
             return;
         }
-        gtk_image_set_from_icon_name(GTK_IMAGE(image),"application-x-executable",GTK_ICON_SIZE_DND);
+        gtk_image_set_from_icon_name(GTK_IMAGE(image),
+            gtk_icon_theme_has_icon(gtk_icon_theme_get_default(), name.c_str()) ? name.c_str() : "application-x-executable",
+            GTK_ICON_SIZE_DND);
     }
 
     void explain() {

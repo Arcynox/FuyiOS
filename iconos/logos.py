@@ -4,10 +4,11 @@ from io import BytesIO
 import json
 import re
 import subprocess
+from pathlib import Path
 from PIL import Image
 
 from live.catalogo import BASE
-from . import TIENDA
+TIENDA = Path(".vm/recursos/tienda")
 
 
 def download(url, limit="2097152"):
@@ -39,6 +40,6 @@ def fetch(item):
 
 
 if __name__ == "__main__":
-    TIENDA.mkdir(exist_ok=True)
+    TIENDA.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(5) as pool:
         list(pool.map(fetch, json.loads((BASE / "catalogo.json").read_text()).items()))

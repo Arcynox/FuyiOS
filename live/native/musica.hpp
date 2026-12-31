@@ -872,7 +872,7 @@ int command(GtkApplication *app, GApplicationCommandLine *line, gpointer) {
 }
 int run(int argc, char **argv) {
     gst_init(nullptr, nullptr);
-    auto app = gtk_application_new("org.fuyios.music", G_APPLICATION_HANDLES_COMMAND_LINE);
+    auto app = gtk_application_new("com.arcynox.fuyios.music", G_APPLICATION_HANDLES_COMMAND_LINE);
     g_signal_connect(app, "command-line", G_CALLBACK(command), nullptr);
     int result = g_application_run(G_APPLICATION(app), argc, argv);
     ++generation;

@@ -206,19 +206,19 @@ NAMES = {
     "clock":"org.gnome.clocks gnome-clocks", "drivers":"fuyi-drivers", "ristretto":"org.xfce.ristretto",
     "gnome-calculator":"org.gnome.Calculator accessories-calculator galculator",
     "contacts":"x-office-address-book org.gnome.Contacts", "aspecto":"org.xfce.settings.appearance",
-    "notes":"org.xfce.notes xfce4-notes", "krita":"org.kde.krita",
+    "notes":"org.xfce.notes xfce4-notes",
     "actualizaciones":"fuyi-actualizaciones system-software-update", "tasks":"org.gnome.Todo",
     "messages":"org.gnome.Chat", "maps":"org.gnome.Maps", "xfce4-terminal":"org.xfce.terminal org.xfce.terminal-settings utilities-terminal",
-    "files":"org.xfce.thunar org.xfce.filemanager system-file-manager folder folder-open", "thunderbird":"org.xfce.mailreader",
+    "files":"org.xfce.thunar org.xfce.filemanager system-file-manager folder folder-open",
     "firefox-esr":"org.xfce.webbrowser firefox", "utilities-system-monitor":"org.xfce.taskmanager",
     "settings":"fuyi-control", "apps":"harbour.apps", "mousepad":"org.xfce.mousepad accessories-text-editor",
     "store":"fuyi-tienda", "fuyi":"", "fuyios":"org.xfce.about distributor-logo", "wall":"harbour.wall",
     "trash":"user-trash harbour.trash", "fondos":"fuyi-fondos", "novedades":"fuyi-novedades",
     "widgets":"fuyi-widgets", "iconos":"fuyi-iconos", "buscar":"org.xfce.appfinder",
-    "libreoffice-writer":"libreoffice-startcenter", "parole":"org.xfce.parole",
-    "gimp":"org.gimp.GIMP", "inkscape":"org.inkscape.Inkscape", "kdenlive":"org.kde.kdenlive",
-    "vlc":"org.videolan.VLC", "audacity":"org.audacityteam.Audacity", "geany":"org.geany.Geany",
-    "gnome-builder":"org.gnome.Builder", "audio-volume-high":"multimedia-volume-control",
+    "parole":"org.xfce.parole",
+
+
+    "audio-volume-high":"multimedia-volume-control",
     "network-wired":"preferences-system-network", "video-display":"org.xfce.settings.display",
     "preferences-system-notifications":"org.xfce.notification", "preferences-system":"org.xfce.settings.manager",
     "archive":"xarchiver", "atril":"org.gnome.Evince", "camera":"org.xfce.screenshooter",
@@ -236,11 +236,7 @@ NAMES = {
 
 # Estos originales ya traen su marco blanco. La clave verde sólo se quita
 # del exterior, como en la importación de los originales del diseñador.
-BRANDS = frozenset({
-    "firefox-esr", "inkscape", "audacity", "geany", "libreoffice-writer",
-    "krita", "gimp", "gnome-builder", "thunderbird", "vlc", "kdenlive",
-    "parole", "ristretto",
-})
+BRANDS = frozenset({"firefox-esr", "ristretto", "parole"})
 
 
 @lru_cache

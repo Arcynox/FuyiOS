@@ -177,7 +177,7 @@ with tempfile.TemporaryDirectory() as folder:
             assert imagen_tema("folder") == imagen_tema("files")
             assert imagen_tema("user-trash-full") != imagen_tema("user-trash")
             assert imagen_tema("folder-pictures") != imagen_tema("folder-documents")
-    assert {"firefox-esr", "inkscape"} <= tema_iconos.BRANDS
+    assert {"firefox-esr", "parole", "ristretto"} == tema_iconos.BRANDS
     for key in tema_iconos.BRANDS:
         logo = tema_iconos.brand_image(key)
         original = (share / "originales" / (key + ".svg")).read_text()
@@ -637,7 +637,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for key in ("betterbird", "tuta-mail", "proton-mail", "mailspring", "fastmail"):
         assert mail[key] == "flatpak"
     assert "Sin ícono publicado" in (layer / "tienda/no-icon.svg").read_text()
-    assert "Sin ícono publicado" in (layer / "tienda/musicgen.svg").read_text()
+    assert {f.name for f in (layer / "tienda").iterdir()} == {"no-icon.svg"}
     assert {"steam", "discord", "telegram", "slack", "spotify", "vscode", "vscodium", "clion", "idea", "pycharm"} <= {
         row[0] for row in rows if row[10] == "flatpak"}
     assert {"lmms", "powershell", "code-insiders", "blender", "libreoffice", "shotcut"} <= {
@@ -654,7 +654,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert isinstance(url, str) and url and not any(char in url for char in "\r\n\t")
             assert "://" not in url or url.startswith("https://")
             shot = layer / "fichas" / f"{key}-{idx}.img"
-            GdkPixbuf.Pixbuf.new_from_file_at_scale(str(shot), 90, 90, True)
+            assert not shot.exists()
     allowed = set((layer / "paquetes.txt").read_text().splitlines())
     assert allowed == {a.package for a in catalog if not a.external and not a.recipe}
     compilation = set((layer / "compilacion.txt").read_text().splitlines())
@@ -715,13 +715,9 @@ with tempfile.TemporaryDirectory() as tmp:
         if row[0] == "nativefier":
             assert row[10] == "web"
         assert (row[10] == "apt") == (row[0] in allowed)
-        if row[8] == "1":
-            GdkPixbuf.Pixbuf.new_from_file_at_scale(str(layer / "tienda" / (row[0] + ".svg")), 48, 48, True)
-        if row[7] != "-":
-            assert row[6] != "0" and (layer / "fichas" / (row[0] + "-0.img")).exists()
-            assert "portada" not in apps[row[0]]
-            GdkPixbuf.Pixbuf.new_from_file(str(layer / "tienda" / row[7]))
-    assert len(names) == 38
+        assert row[8] == str(int(row[0] in tema_iconos.NAMES))
+        assert row[7] == "-"
+    assert "firefox-esr.svg" in names and "inkscape.svg" not in names
     for key in ("audio-volume-high", "network-wired", "video-display", "preferences-system-notifications",
                 "preferences-system", "utilities-system-monitor", "system-search-symbolic", "preferences-system-symbolic",
                 "fuyi-widgets-symbolic"):
@@ -730,12 +726,6 @@ with tempfile.TemporaryDirectory() as tmp:
         assert GdkPixbuf.Pixbuf.new_from_file_at_scale(str(svg), 16, 16, True).get_width() == 16
     from PIL import Image
     from io import BytesIO
-    for key in expected_custom:
-        with Image.open(Path("iconos/tienda") / (key + ".png")) as image:
-            assert image.mode == "RGBA" and image.size == (256, 256)
-    for key in ("sober", "vinegar", "lutris", "bottles", "obs-studio"):
-        with Image.open(Path("iconos/tienda") / (key + ".png")) as image:
-            assert image.mode == "RGBA" and image.size == (128, 128)
     sample = Image.new("RGB", (32, 32), (0, 191, 99))
     sample.paste("white", (4, 4, 28, 28))
     sample.putpixel((16, 16), (0, 191, 99))

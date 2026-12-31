@@ -21,9 +21,10 @@ with tempfile.TemporaryDirectory() as tmp:
         return result
 
     apps = {app["id"]: app for app in call("list")}
-    for key in ("desktop", "dock", "files", "music", "settings", "terminal", "appstore",
+    for key in ("desktop", "dock", "files", "music", "settings", "terminal", "appslib",
                 "windowmanager", "notificationcenter", "controlcenter", "systemmonitor", "updater", "drivers"):
-        assert "org.fuyios." + key in apps
+        assert "com.arcynox.fuyios." + key in apps
+    assert call("info", "org.fuyios.appstore")["id"] == "com.arcynox.fuyios.appslib"
     for identity, app in apps.items():
         if "desktopEntry" in app:
             entry = (root / "share/applications" / app["desktopEntry"]).read_text()
@@ -42,7 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
                    lifecycle="managed", command=command, permissions=[], capabilities=["example"],
                    dependencies=[], protocols=["example"], fileAssociations=["text/plain"],
                    backgroundServices=[])
-        for change in ({"command": ["sleep"]}, {"id": "org.fuyios.dock"}, {"id": "invalid"},
+        for change in ({"command": ["sleep"]}, {"id": "org.fuyios.dock"}, {"id": "com.arcynox.fuyios.fake"}, {"id": "invalid"},
                        {"schema": 2}, {"permissions": "all"}, {"lifecycle": "session"}):
             manifest.write_text(json.dumps(app | change))
             call("register", manifest, ok=False)

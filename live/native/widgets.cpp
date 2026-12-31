@@ -2215,9 +2215,9 @@ void widgets(Strings args) {
                args.size() > 2 ? args[2] : "");
         return;
     }
-    g_bus_watch_name(G_BUS_TYPE_SESSION, "org.fuyios.music", G_BUS_NAME_WATCHER_FLAGS_NONE,
+    g_bus_watch_name(G_BUS_TYPE_SESSION, "com.arcynox.fuyios.music", G_BUS_NAME_WATCHER_FLAGS_NONE,
         [](GDBusConnection *bus, const char *, const char *owner, gpointer) {
-            musicApp = G_ACTION_GROUP(g_dbus_action_group_get(bus, owner, "/org/fuyios/music"));
+            musicApp = G_ACTION_GROUP(g_dbus_action_group_get(bus, owner, "/com/arcynox/fuyios/music"));
             g_signal_connect(musicApp, "action-added", G_CALLBACK(+[](GActionGroup *, const char *, gpointer) {
                 updateMusic();
             }), nullptr);

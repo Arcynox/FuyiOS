@@ -375,7 +375,7 @@ struct Search {
     }
 };
 inline int run(int argc,char **argv) {
-    auto app = gtk_application_new(smoke ? nullptr : "com.arcynox.FuyiBuscar",GApplicationFlags(0));
+    auto app = gtk_application_new(smoke ? nullptr : "com.arcynox.fuyios.search",GApplicationFlags(0));
     Search search;
     g_signal_connect(app,"activate",G_CALLBACK(+[](GtkApplication *app,gpointer data) {
         if (auto current = gtk_application_get_active_window(app))

@@ -95,7 +95,8 @@ for theme in Fondo-FitzRoy Color-Lima Blanco-Rojo Oscuro-Naranja Grafito; do
     grep -Fxq "squashfs-root/usr/share/icons/FuyiOS-$theme/compactos/fuyi-settings.svg" "$work/paths"
 done
 grep -Fxq "squashfs-root/usr/local/share/fuyi/tonos.tsv" "$work/paths"
-for driver_file in drivers.list firmware.tsv originales/drivers.svg applications/org.fuyios.drivers.json; do
+if grep -E '/fichas/.*[.]img$|/tienda/[^/]+[.](jpg|png)$' "$work/paths"; then exit 1; fi
+for driver_file in drivers.list firmware.tsv originales/drivers.svg applications/com.arcynox.fuyios.drivers.json; do
     grep -Fxq "squashfs-root/usr/local/share/fuyi/$driver_file" "$work/paths"
 done
 unsquashfs -cat -o "$native_offset" "$iso" usr/local/share/fuyi/firmware.tsv |

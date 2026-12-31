@@ -22,7 +22,7 @@ import perfil
 from instalar import config as instalador
 
 root = Path(sys.argv[1])
-shutil.copytree("config/includes.chroot", root)
+shutil.copytree("config/includes.chroot", root, ignore=shutil.ignore_patterns("*.img", "*.pyc", "__pycache__"))
 subprocess.run(["bash", "live/native/build.sh", str(root / "usr/local")], check=True)
 menu = root / "usr/lib/x86_64-linux-gnu/thunarx-3/fuyi-creator.so"
 menu.parent.mkdir(parents=True, exist_ok=True)

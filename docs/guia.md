@@ -495,7 +495,7 @@ En **Descubrir**, elegí una portada para ver la aplicación o una tarjeta de **
 
 Las colecciones permiten abrir o instalar apps desde la misma fila. **Todas las apps** muestra el catálogo completo. La barra lateral reúne las categorías en Internet, Creatividad, Productividad, Entretenimiento y Programación.
 
-Pulsá el nombre o el ícono de cualquier aplicación para abrir su ficha. El origen aparece junto a la acción de instalación. Ampliá una captura y usá **←** y **→** para recorrer las demás. **Esc** cierra la vista previa. Desde la ficha, **Esc** o **Alt + Izquierda** te devuelve al resultado. Las reseñas se guardan en la configuración de FuyiOS del usuario y no se publican. En la sesión Live se pierden al apagar.
+Pulsá el nombre o el ícono de cualquier aplicación para abrir su ficha. El origen aparece junto a la acción de instalación. Elegí **Ver captura** para descargarla a tu caché personal. Si la conexión falla, usá **Reintentar**. Ampliá una captura y usá **←** y **→** para recorrer las demás. **Esc** cierra la vista previa. Desde la ficha, **Esc** o **Alt + Izquierda** te devuelve al resultado. Las reseñas se guardan en la configuración de FuyiOS del usuario y no se publican. En la sesión Live se pierden al apagar.
 
 ![Ficha de Geary en Apps Lib](estado/apps-lib-ficha.png)
 
@@ -538,17 +538,12 @@ Para un Flatpak publicado en un repositorio OCI propio, agregá `web`, `flatpak`
 
 Para una app que se compila desde código fuente, agregá `receta` y usá `comando` con `fuyi-receta abrir <clave>`, sin `web` ni campos de Flatpak. La receta fija `repo` HTTPS, `commit` SHA-1 de 40 caracteres, `paquetes` de compilación permitidos, `pasos` argv ejecutados sin shell, `ejecutable` relativo al prefijo, `terminal` y `argumentos` opcionales. Los pasos admiten `make` y `cmake` con los marcadores `{fuente}`, `{compilacion}`, `{prefijo}` y `{jobs}`. Al instalar, la tienda pide confirmación, instala las herramientas declaradas con permisos de administrador y compila como usuario en `~/.local/share/fuyi/recetas/<clave>`. El código se descarga en la versión fijada y se verifica antes de compilar. Hay ejemplos en las entradas `btop`, `fastfetch`, `cmatrix`, `cbonsai`, `ninvaders` y `tty-clock`.
 
-Ejecutá `make fichas` para actualizar automáticamente las capturas desde [Flathub](https://flathub.org/) y [la galería de capturas de paquetes](https://screenshots.debian.net/) y los recuentos de estrellas desde [GNOME ODRS](https://odrs.gnome.org/). Los archivos de `fichas/` incluyen la procedencia de las imágenes y el ID de cada valoración. Las capturas son ilustrativas y pueden corresponder a otras versiones. El catálogo se compila sin conexión con la última copia disponible.
+Ejecutá `make fichas` para actualizar las referencias de capturas de Flathub y Debian y los recuentos de estrellas de GNOME ODRS. La compilación solo utiliza los metadatos locales. Apps Lib consulta las capturas cuando las pedís y las conserva en la caché del usuario, en `fuyi/appslib`. La ficha identifica el origen antes de la descarga.
 
-Los últimos tres campos son opcionales.
-
-- Para aplicar el marco automáticamente, guardá el logo sin marco en `iconos/tienda/pinta.png`. El nombre del archivo coincide con la clave del catálogo.
-- Si completás `flathub`, ejecutá `make logos` para descargar o renovar los logos disponibles. Este paso necesita internet y no instala aplicaciones.
-- Los diseños terminados de FuyiOS y el campo `icono` (archivo PNG o SVG en `iconos/tienda/`) tienen prioridad. Sin diseño terminado, la compilación centra el logo o la inicial en el marco del tema.
-El orden positivo y único incluye la app en el carrusel. La primera captura de la ficha se usa como portada. Si no hay captura, se usa el color hexadecimal.
+Los íconos del sistema se comparten con el escritorio. Para las demás aplicaciones, Apps Lib busca el nombre del paquete o el identificador de Flatpak en el tema instalado. Si no hay imagen, muestra la inicial sobre el color de la ficha. Las portadas usan ese mismo color. El orden positivo y único incluye la app en el carrusel.
 Las recomendaciones siguen el orden del archivo. Las categorías se crean automáticamente.
 
-Probá los cambios con `make tienda`. Al preparar la ISO se generan miniaturas, el catálogo TSV, las recetas validadas y las listas de paquetes autorizados. `paquetes.txt` reúne las apps de APT y `compilacion.txt` las herramientas que una receta puede instalar al compilar. Los proyectos externos y las recetas quedan fuera de `paquetes.txt`. Revisá los paquetes y comandos antes de distribuir la ISO.
+Probá los cambios con `make tienda`. Al preparar la ISO se generan el catálogo TSV, las recetas validadas y las listas de paquetes autorizados. `paquetes.txt` reúne las apps de APT y `compilacion.txt` las herramientas que una receta puede instalar al compilar. Los proyectos externos y las recetas quedan fuera de `paquetes.txt`. Revisá los paquetes y comandos antes de distribuir la ISO.
 
 Al elegir Instalar se pide confirmación. La tienda descarga el paquete y sus dependencias
 desde los repositorios del sistema o Flathub. El primer uso de Flathub instala Flatpak mediante APT si hace falta y registra el repositorio para el usuario. En la sesión Live estos cambios son temporales.
@@ -587,10 +582,10 @@ la clave sale de `[APP_ID]` o del nombre del archivo. Podés sumar `[APP_DETAIL]
   `flatpak` + `flatpakref` para un repositorio OCI propio.
 - `[APP_ICON]` recibe un archivo local, una URL HTTPS o un recurso
   `github:owner/repo@rama/ruta` (o `github:owner/repo/ruta`). Se guarda como
-  PNG con transparencia de hasta 256 px.
+  PNG con transparencia de hasta 256 px en `.vm/recursos/tienda/` para uso local.
 - `[APP_PHOTOS]` recibe hasta ocho capturas locales, HTTPS o recursos
   `github:`. Se guardan en `fichas/<clave>-N.img` y la ficha conserva su
-  procedencia para la vista previa.
+  procedencia. Los archivos de imagen locales quedan fuera de Git y la ISO.
 - `[COMMANDS]` automatiza descargas por app en `fuentes/<clave>/`:
   `descargar URL -> destino` baja un archivo HTTPS (también acepta un recurso
   `github:owner/repo@rama/ruta`), `clonar URL#rama -> destino` clona un

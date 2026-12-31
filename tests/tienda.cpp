@@ -138,6 +138,9 @@ int main(int argc, char **argv) {
            custom[11] == "ai.storyteller.photocraft" &&
            custom[12] == "https://getartcraft.com/apps/photocraft/photocraft-oci.flatpakref");
     assert(store_detail::flatpakSource(custom) == "ArtCraft");
+    assert(store_detail::permitida("https://dl.flathub.org/media/test.png"));
+    assert(!store_detail::permitida("https://dl.flathub.org.example.org/test.png"));
+    assert(!store_detail::permitida("file:///tmp/test.png"));
     assert(store_detail::captureSource("captura.png") == "Captura local");
     Strings recipeProduct;
     for (auto &product : shop.products)

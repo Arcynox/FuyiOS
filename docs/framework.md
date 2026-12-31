@@ -2,7 +2,12 @@
 
 El identificador de una aplicación permanece estable al cambiar su nombre, versión o lenguaje.
 Usá un dominio invertido en minúsculas con al menos tres segmentos, por ejemplo
-`net.example.reloj`. El prefijo `org.fuyios.` está reservado para el sistema.
+`net.example.reloj`. Las aplicaciones del sistema usan el prefijo reservado `com.arcynox.fuyios.`.
+Por ejemplo, Apps Lib usa `com.arcynox.fuyios.appslib` y Creator usa
+`com.arcynox.fuyios.creator`. La entrada de escritorio guarda el mismo ID en
+`X-Fuyi-Application-ID`. La API sigue aceptando el prefijo anterior `org.fuyios.`
+y traduce `org.fuyios.appstore` al identificador actual. Ambos prefijos están
+reservados. Los paquetes APT y Flatpak mantienen sus identificadores de origen.
 
 ## Probar el ciclo completo
 
@@ -33,7 +38,7 @@ inválidos al enumerar van a la salida de errores.
 | Operación | Resultado |
 | --- | --- |
 | `list` | Lista ordenada por ID de los manifiestos registrados con su estado actual |
-| `info org.fuyios.files` | Identidad, capacidades, disponibilidad y procesos de Archivos |
+| `info com.arcynox.fuyios.files` | Identidad, capacidades, disponibilidad y procesos de Archivos |
 | `resolve inode/directory` | Aplicaciones que declaran el tipo MIME exacto |
 | `resolve trash` | Aplicaciones que declaran ese esquema de URI, sin los dos puntos |
 | `validate ARCHIVO` | Manifiesto de usuario validado sin instalarlo |
@@ -48,7 +53,7 @@ Por ejemplo, para consultar la tienda desde Python se puede usar la biblioteca e
 import json
 import subprocess
 
-salida = subprocess.check_output(["fuyi-app", "info", "org.fuyios.appstore"])
+salida = subprocess.check_output(["fuyi-app", "info", "com.arcynox.fuyios.appslib"])
 tienda = json.loads(salida)
 print(tienda["name"], tienda["version"], tienda["state"])
 ```

@@ -222,7 +222,7 @@ static int command(GtkApplication *app, GApplicationCommandLine *line, gpointer 
 }
 
 int main(int argc, char **argv) {
-    GtkApplication *app = gtk_application_new("com.arcynox.FuyiClock", G_APPLICATION_HANDLES_COMMAND_LINE);
+    GtkApplication *app = gtk_application_new("com.arcynox.fuyios.clock", G_APPLICATION_HANDLES_COMMAND_LINE);
     g_signal_connect(app, "command-line", G_CALLBACK(command), NULL);
     int status = g_application_run(G_APPLICATION(app), argc, argv);
     if (next_minute) g_source_remove(next_minute);

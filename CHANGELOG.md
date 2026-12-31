@@ -1,5 +1,13 @@
 # Historial de FuyiOS
 
+## 0.9.84 · 2026-12-31
+
+### Apps Lib y aplicaciones del sistema
+
+- **Catálogo** Apps Lib usa los íconos instalados y una inicial cuando falta un diseño. La imagen del sistema deja de incluir los logos y las capturas del catálogo externo.
+- **Identidad** Las aplicaciones usan identificadores bajo com.arcynox.fuyios. Apps Lib se identifica como com.arcynox.fuyios.appslib. La herramienta fuyi-app reconoce los nombres anteriores.
+- **Capturas** Las fichas permiten consultar las capturas publicadas sin incluir una copia de cada imagen en el escritorio.
+
 ## 0.9.83 · 2026-12-31
 
 ### Un solo tema para el escritorio y Apps Lib

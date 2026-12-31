@@ -29,7 +29,7 @@ from PIL import Image, UnidentifiedImageError
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BASE = ROOT / "config/includes.chroot/usr/local/share/fuyi"
 DEFAULT_CATALOG = DEFAULT_BASE / "catalogo.json"
-DEFAULT_ICONS = ROOT / "iconos/tienda"
+DEFAULT_ICONS = ROOT / ".vm/recursos/tienda"
 DEFAULT_FICHAS = DEFAULT_BASE / "fichas"
 DEFAULT_FUENTES = ROOT / "fuentes"
 

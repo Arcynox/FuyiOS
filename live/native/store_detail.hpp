@@ -1,5 +1,6 @@
 #pragma once
 #include "ui.hpp"
+#include <unistd.h>
 
 namespace store_detail {
 inline string aptSource(const string &key) {
@@ -106,33 +107,86 @@ inline void screenshot(const vector<Capture> &photos, size_t index) {
     gtk_widget_destroy(d);
 }
 
-inline void gallery(W parent, string key, J meta) {
+inline bool permitida(const string &url) {
+    for (auto prefix : {"https://dl.flathub.org/", "https://screenshots.debian.net/",
+                        "https://raw.githubusercontent.com/"})
+        if (url.rfind(prefix, 0) == 0) return true;
+    return false;
+}
+
+inline bool imagenValida(const string &path) {
+    int w = 0, h = 0;
+    auto format = gdk_pixbuf_get_file_info(path.c_str(), &w, &h);
+    if (!format || w <= 0 || h <= 0 || gint64(w)*h > 12000000) return false;
+    auto type = take(gdk_pixbuf_format_get_name(format));
+    return type == "png" || type == "jpeg";
+}
+
+inline void gallery(W parent, J meta) {
     auto photos = get(meta, "capturas");
-    auto loaded = make_shared<vector<Capture>>();
-    W strip = nullptr;
+    auto list = make_shared<vector<Capture>>();
+    auto strip = box(false, 14);
+    auto viewport = add(parent, gtk_scrolled_window_new(nullptr, nullptr));
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(viewport), GTK_POLICY_AUTOMATIC, GTK_POLICY_NEVER);
+    gtk_container_add(GTK_CONTAINER(viewport), strip);
     size_t count = json_object_is_type(photos, json_type_array) ? json_object_array_length(photos) : 0;
+    const string cache = string(g_get_user_cache_dir()) + "/fuyi/appslib";
     for (size_t i = 0; i < count; ++i) {
-        string path = base + "fichas/" + key + "-" + to_string(i) + ".img";
-        auto pix = gdk_pixbuf_new_from_file_at_scale(path.c_str(), 368, 222, true, nullptr);
-        if (!pix) continue;
-        if (!strip) {
-            strip = box(false, 14);
-            auto viewport = add(parent, gtk_scrolled_window_new(nullptr, nullptr));
-            gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(viewport), GTK_POLICY_AUTOMATIC, GTK_POLICY_NEVER);
-            gtk_container_add(GTK_CONTAINER(viewport), strip);
-        }
+        auto url = str(json_object_array_get_idx(photos, i));
+        if (!permitida(url)) continue;
+        auto path = cache + "/" + take(g_compute_checksum_for_string(G_CHECKSUM_SHA256, url.c_str(), -1));
+        auto source = captureSource(url);
         auto thumb = add(strip, gtk_button_new(), true);
         style(thumb, "screenshot");
-        gtk_container_add(GTK_CONTAINER(thumb), gtk_image_new_from_pixbuf(pix));
-        g_object_unref(pix);
-        auto source = captureSource(str(json_object_array_get_idx(photos, i)));
-        auto index = loaded->size();
-        loaded->push_back({path, source});
-        auto tip = "Ampliar captura " + to_string(index + 1) + " · " + source;
-        describe(thumb, tip.c_str());
-        on(thumb, "clicked", [loaded, index] { screenshot(*loaded, index); });
+        auto load = [list, path, source](W b) {
+            if (!imagenValida(path)) return false;
+            auto pix = gdk_pixbuf_new_from_file_at_scale(path.c_str(), 368, 222, true, nullptr);
+            if (!pix) return false;
+            auto index = list->size();
+            list->push_back({path, source});
+            gtk_button_set_label(GTK_BUTTON(b), "");
+            gtk_button_set_image(GTK_BUTTON(b), gtk_image_new_from_pixbuf(pix));
+            gtk_button_set_always_show_image(GTK_BUTTON(b), true);
+            g_object_unref(pix);
+            describe(b, ("Ampliar captura · " + source).c_str());
+            on(b, "clicked", [list, index] { screenshot(*list, index); });
+            return true;
+        };
+        if (load(thumb)) continue;
+        string title = "Ver captura " + to_string(i+1) + " · " + source;
+        gtk_button_set_label(GTK_BUTTON(thumb), title.c_str());
+        on(thumb, "clicked", [=] {
+            if (gtk_button_get_image(GTK_BUTTON(thumb))) return;
+            auto retry = "Reintentar · " + source;
+            auto tmp = path + ".XXXXXX";
+            int fd = g_mkdir_with_parents(cache.c_str(), 0700) ? -1 : g_mkstemp(tmp.data());
+            if (fd < 0) {
+                gtk_button_set_label(GTK_BUTTON(thumb), "No se pudo guardar la captura");
+                return;
+            }
+            close(fd);
+            gtk_widget_set_sensitive(thumb, false);
+            gtk_button_set_label(GTK_BUTTON(thumb), "Cargando…");
+            // La persona puede cerrar la ficha antes de recibir la respuesta.
+            auto weak = shared_ptr<GWeakRef>(new GWeakRef, [](GWeakRef *w){ g_weak_ref_clear(w); delete w; });
+            g_weak_ref_init(weak.get(), thumb);
+            run({"/usr/bin/curl", "-q", "-fsS", "--proto", "=https", "--max-time", "15",
+                 "--max-filesize", "4194304", "--output", tmp, "--url", url}, [=](int code, string) {
+                bool ok = !code && imagenValida(tmp) && !rename(tmp.c_str(), path.c_str());
+                if (!ok) unlink(tmp.c_str());
+                auto b = GTK_WIDGET(g_weak_ref_get(weak.get()));
+                if (!b) return;
+                gtk_widget_set_sensitive(b, true);
+                if (!ok || !load(b)) gtk_button_set_label(GTK_BUTTON(b), retry.c_str());
+                g_object_unref(b);
+            });
+        });
     }
-    if (!strip) style(add(parent, label("Sin capturas disponibles para esta aplicación.")), "caption");
+    g_autoptr(GList) children = gtk_container_get_children(GTK_CONTAINER(strip));
+    if (!children) {
+        gtk_widget_destroy(viewport);
+        style(add(parent, label("Sin capturas disponibles para esta aplicación.")), "caption");
+    }
 }
 
 inline string rating(J meta) {
@@ -236,7 +290,7 @@ inline void page(W detail, const Strings &a, W icon, W action) {
     gtk_widget_set_valign(action, GTK_ALIGN_CENTER);
     style(action, "getapp");
     add(detail, label(a[3], true));
-    gallery(detail, a[0], meta);
+    gallery(detail, meta);
     auto description = str(get(get(catalog, a[0]), "detalle"));
     if (!description.empty()) {
         auto copy = add(detail, label(description));

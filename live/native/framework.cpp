@@ -79,7 +79,7 @@ Json readManifest(const fs::path &file, bool system) {
     for (auto key : {"origin", "state", "available", "pids", "canStop", "startedPid"})
         require(!get(j,key), string("Campo reservado: ") + key);
     require(validText(get(j,"id")) && validId(id), "Identificador inválido");
-    require(system || id.rfind("org.fuyios.", 0) != 0, "Identificador reservado para FuyiOS");
+    require(system || (id.rfind("org.fuyios.", 0) != 0 && id.rfind("com.arcynox.fuyios.", 0) != 0), "Identificador reservado para FuyiOS");
     for (auto key : {"name", "developer", "lifecycle"})
         require(validText(get(j,key)), string("Falta ") + key);
     if (get(j,"versionPackage"))
@@ -253,6 +253,11 @@ int run(int argc, char **argv) {
     require(multi || op == "info" || op == "start" || op == "stop" || op == "unregister",
             "Operación desconocida");
     require(multi || validId(arg), "Identificador inválido");
+    // Mantener los comandos de versiones anteriores sin duplicar manifiestos.
+    if (!multi && arg.rfind("org.fuyios.", 0) == 0) {
+        auto key = arg.substr(string("org.fuyios.").size());
+        arg = "com.arcynox.fuyios." + (key == "appstore" ? "appslib" : key);
+    }
     if (op != "info" && !multi)
         lock(runtime("registry.lock"));
     map<string, Json> apps;
