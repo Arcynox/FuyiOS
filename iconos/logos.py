@@ -2,12 +2,12 @@
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 import json
-from pathlib import Path
 import re
 import subprocess
 from PIL import Image
 
-from catalogo import BASE
+from live.catalogo import BASE
+from . import TIENDA
 
 
 def download(url, limit="2097152"):
@@ -32,13 +32,13 @@ def fetch(item):
             if max(image.size) > 1024:
                 raise ValueError(image.size)
             image.verify()
-        Path("iconos/tienda", key + ".png").write_bytes(raw)
+        (TIENDA / (key + ".png")).write_bytes(raw)
         print(key, info.get("name"), url)
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError) as err:
         print(key, "sin actualizar", err)
 
 
 if __name__ == "__main__":
-    Path("iconos/tienda").mkdir(exist_ok=True)
+    TIENDA.mkdir(exist_ok=True)
     with ThreadPoolExecutor(5) as pool:
         list(pool.map(fetch, json.loads((BASE / "catalogo.json").read_text()).items()))

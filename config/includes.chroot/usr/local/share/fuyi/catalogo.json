@@ -24,7 +24,6 @@
     "descripcion": "Editá texto sin distracciones.",
     "comando": "mousepad",
     "color": "278A93",
-    "icono": "notes.png",
     "flathub": "org.xfce.mousepad",
     "detalle": "Trabajá con archivos de texto en pestañas, buscá y reemplazá fragmentos y elegí el resaltado de sintaxis. Es práctico para notas rápidas y archivos de configuración."
   },

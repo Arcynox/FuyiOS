@@ -35,7 +35,7 @@ flowchart TD
 | Creator | [Editor](../live/native/creator.hpp), [flujos](../live/native/flujo.hpp), [agenda](../live/native/agenda.hpp) | [Editor](../tests/creator-ui.cpp) |
 | Apps Lib | [Catálogo](../config/includes.chroot/usr/local/share/fuyi/catalogo.json), [fichas](../live/native/store_detail.hpp), [recetas](../ejemplos/fuyiscript/) | [Tienda](../tests/tienda.cpp) |
 | Controladores y actualizaciones | [Hardware](../live/native/hardware.hpp), [actualizador](../live/native/upgrade.cpp) | [Controladores](../tests/drivers.cpp), [actualización](../tests/upgrade.cpp) |
-| Identidad visual | [Íconos](../iconos/README.md), [objetos vectoriales](../live/objetos.py), [estilos GTK](../live/sistema.css) | [Íconos](../tests/iconos.cpp) |
+| Identidad visual | [Íconos](../iconos/README.md), [objetos vectoriales](../iconos/objetos.py), [estilos GTK](../live/sistema.css) | [Íconos](../tests/iconos.cpp) |
 | Instalación y primer ingreso | [Configuración](../live/instalar/config.py), [módulo de Calamares](../live/instalar/cal_module.py) | [Instalación](../tests/instalacion.py) |
 
 Las aplicaciones nativas comparten [código C++17 y GTK 3](../live/native/apps.cpp). Para extenderlas, consultá la [API local](framework.md) y los [criterios de interacción](interfaz.md).

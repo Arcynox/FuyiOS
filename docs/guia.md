@@ -544,7 +544,7 @@ Los últimos tres campos son opcionales.
 
 - Para aplicar el marco automáticamente, guardá el logo sin marco en `iconos/tienda/pinta.png`. El nombre del archivo coincide con la clave del catálogo.
 - Si completás `flathub`, ejecutá `make logos` para descargar o renovar los logos disponibles. Este paso necesita internet y no instala aplicaciones.
-- Los diseños terminados de FuyiOS y el campo `icono` (archivo PNG o SVG en `iconos/`) tienen prioridad. Sin diseño terminado, la compilación centra el logo o el indicador «no icon» sobre `iconos/Icon-base2.png`.
+- Los diseños terminados de FuyiOS y el campo `icono` (archivo PNG o SVG en `iconos/tienda/`) tienen prioridad. Sin diseño terminado, la compilación centra el logo o la inicial en el marco del tema.
 El orden positivo y único incluye la app en el carrusel. La primera captura de la ficha se usa como portada. Si no hay captura, se usa el color hexadecimal.
 Las recomendaciones siguen el orden del archivo. Las categorías se crean automáticamente.
 

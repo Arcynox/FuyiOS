@@ -79,7 +79,7 @@ publicar: test
 
 .PHONY: iconos
 iconos:
-	/usr/bin/python3 live/iconos.py
+	/usr/bin/python3 -m iconos
 
 .PHONY: fuyiscript
 fuyiscript:
@@ -87,7 +87,7 @@ fuyiscript:
 
 .PHONY: logos
 logos:
-	/usr/bin/python3 live/logos.py
+	/usr/bin/python3 -m iconos.logos
 
 .PHONY: fichas
 fichas:

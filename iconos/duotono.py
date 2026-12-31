@@ -2,10 +2,7 @@
 from colorsys import rgb_to_hsv, hsv_to_rgb
 from PIL import Image
 
-if __package__:
-    from . import objetos
-else:
-    import objetos
+from . import objetos
 
 # Las dos tintas se mantienen separadas del dibujo, incluso en los detalles calados.
 # Nombre, color de la baldosa, tinta sobre blanco y tinta sobre grafito.

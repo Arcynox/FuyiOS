@@ -17,7 +17,7 @@ for name in ("fuyi.script", "fuyi.plymouth"):
 conf = overlay / "etc/plymouth/plymouthd.conf"
 conf.parent.mkdir(parents=True)
 conf.write_text("[Daemon]\nTheme=fuyi\nShowDelay=0\n")
-logo = Path("iconos/svg/monte.svg").read_text().replace("#000000", "#e1f3ff").replace("<path ", '<path fill="#ff786a" ', 1)
+logo = Path("iconos/simbolos/monte.svg").read_text().replace("#000000", "#e1f3ff").replace("<path ", '<path fill="#ff786a" ', 1)
 pulse = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="4"><rect width="28" height="4" rx="2" fill="#8bd2ff"/></svg>'
 for name, svg, width, height in (("monte", logo, 120, 96), ("pulso", pulse, 28, 4)):
     loader = GdkPixbuf.PixbufLoader.new_with_type("svg")

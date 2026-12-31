@@ -113,7 +113,8 @@ with tempfile.TemporaryDirectory() as folder:
         assert image.get_width() == image.get_height() == 64
         icons.add(icon)
     assert len(icons) == 11
-    from live import tema_iconos
+    from iconos import tema as tema_iconos, MARCAS
+    assert {p.stem for p in MARCAS.glob("*.png")} == tema_iconos.BRANDS
     theme = layer / "usr/share/icons/FuyiOS"
     assert "Inherits=Adwaita,hicolor" in (theme / "index.theme").read_text()
     assert not tema_iconos.APLICACIONES & tema_iconos.BRANDS
@@ -130,7 +131,7 @@ with tempfile.TemporaryDirectory() as folder:
             assert pix.get_width() == pix.get_height() == side
             assert pix.get_has_alpha() and pix.get_pixels()[3] == 0
     # Cada paleta tiene arte compacto y grande. Las marcas se heredan del tema original.
-    from live import duotono
+    from iconos import duotono
     assert len((layer / "usr/local/share/fuyi/tonos.tsv").read_text().splitlines()) == len(duotono.TONOS)
     assert {"Rojo","Naranja","Amarillo","Lima","Bosque"} <= duotono.TONOS.keys()
     for tono in duotono.TONOS:
@@ -581,13 +582,15 @@ print("Temporizadores y acceso contextual de Creator OK")
 for script in ("live/iso.sh", "configurar.sh"):
     assert "timezone=America/Buenos_Aires " in Path(script).read_text()
 
-# Los originales del diseñador se prueban en una capa temporal, sin tocar iconos/svg.
-from live import iconos, harbour, catalogo
+# Los originales del diseñador se prueban en una capa temporal, sin tocar iconos/simbolos.
+from iconos import recursos as iconos, harbour
+from live import catalogo
 with tempfile.TemporaryDirectory() as tmp:
     layer = Path(tmp)
     source = layer / "svg"
     source.mkdir()
-    _, names = iconos.check()
+    symbols, names = iconos.check()
+    assert {Path(n).stem for n in names} <= set(symbols) | tema_iconos.NAMES.keys()
     catalogo.compile_store(layer)
     rows = [line.split("\t") for line in (layer / "catalogo.tsv").read_text().splitlines()]
     assert [row[:6] for row in rows] == [list(a[:6]) for a in catalog]
@@ -722,7 +725,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for key in ("audio-volume-high", "network-wired", "video-display", "preferences-system-notifications",
                 "preferences-system", "utilities-system-monitor", "system-search-symbolic", "preferences-system-symbolic",
                 "fuyi-widgets-symbolic"):
-        svg = Path("iconos/svg") / (key + ".svg")
+        svg = Path("iconos/simbolos") / (key + ".svg")
         assert "<image" not in svg.read_text()
         assert GdkPixbuf.Pixbuf.new_from_file_at_scale(str(svg), 16, 16, True).get_width() == 16
     from PIL import Image

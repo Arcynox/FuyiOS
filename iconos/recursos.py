@@ -12,46 +12,27 @@ import gi
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import GdkPixbuf
 
-SOURCE = Path("iconos/svg")
+from . import RAIZ, SIMBOLOS
 APPS = {"fuyi": "fuyi", "fuyi-control": "settings", "fuyi-fondos": "fondos",
         "fuyi-tienda": "store", "fuyi-novedades": "novedades",
         "fuyi-actualizaciones": "actualizaciones", "fuyi-drivers": "drivers"}
 DOCK = {"firefox-esr": "web", "mousepad": "edit"}
 
 
-# Nombres de los originales entregados en la raíz de iconos/.
-ALIASES = {
-    "firefox-esr": "firefox", "libreoffice-writer": "libreoffice",
-    "gnome-calculator": "calculator", "xfce4-terminal": "terminal",
-    "fuyi": "Fuyios-icon", "actualizaciones": "30",
-    "wall": "wallpaper", "fondos": "wallpaper", "novedades": "app con notificacion",
-}
-
-
-def check(source=SOURCE):
-    with open("iconos/mapa.csv", encoding="utf-8") as f:
+def check(source=SIMBOLOS):
+    with open(RAIZ / "mapa.csv", encoding="utf-8") as f:
         names = [row["Archivo"] for row in csv.DictReader(f)]
     if len(names) != len(set(names)):
         raise ValueError("Hay nombres repetidos en mapa.csv")
     files = {}
-    if source == SOURCE:
-        for name in names:
-            key = Path(name).stem
-            for stem in (key, ALIASES.get(key, key)):
-                path = source.parent / (stem + ".png")
-                if path.is_file():
-                    files[key] = path
-                    break
-    folders = [source, source.parent / "png"] if source == SOURCE else [source]
-    for folder in folders:
-        for path in sorted(folder.iterdir()):
-            if path.name.startswith("."):
-                continue
-            if (path.suffix not in (".png", ".svg") or path.stem + ".svg" not in names
-                    or not path.is_file()):
-                raise ValueError(f"{path} no figura en iconos/mapa.csv")
-            if path.stem not in files or path.suffix == ".png":
-                files[path.stem] = path
+    for path in sorted(source.iterdir()):
+        if path.name.startswith("."):
+            continue
+        if (path.suffix not in (".png", ".svg") or path.stem + ".svg" not in names
+                or not path.is_file()):
+            raise ValueError(f"{path} no figura en iconos/mapa.csv")
+        if path.stem not in files or path.suffix == ".png":
+            files[path.stem] = path
     for path in files.values():
         if path.suffix == ".png":
             fmt, w, h = GdkPixbuf.Pixbuf.get_file_info(str(path))
@@ -105,21 +86,13 @@ def export(path, output):
     # Conservar los píxeles y el alfa sin cambiar las rutas de XFCE o Thunar.
     width, height = (30, 24) if output.stem == "monte" else (64, 64)
     raw = png_data(path)
-    if path.stem == "Fuyios-icon":
-        # Limitar el tamaño del icono a color de Creator y Harbour.
-        with Image.open(BytesIO(raw)) as logo:
-            size = 256
-            logo.thumbnail((size, size), Image.Resampling.LANCZOS)
-            buf = BytesIO()
-            logo.save(buf, format="PNG")
-            raw = buf.getvalue()
     data = base64.b64encode(raw).decode("ascii")
     output.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
                       f'width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
                       f'<image width="{width}" height="{height}" xlink:href="data:image/png;base64,{data}"/></svg>')
 
 
-def install(root, source=SOURCE):
+def install(root, source=SIMBOLOS):
     files, _ = check(source)
     dest = root / "usr/local/share/fuyi/originales"
     dest.mkdir(exist_ok=True)
@@ -134,10 +107,3 @@ def install(root, source=SOURCE):
         filename = f"originales/{key}.svg" if key in files else "blank.svg"
         icon = f"/usr/local/share/fuyi/{filename}"
         entry.write_text(re.sub(r"^Icon=.*$", "Icon="+icon, entry.read_text(), flags=re.M))
-
-
-if __name__ == "__main__":
-    files, names = check()
-    print(f"{len(files)} de {len(names)} originales disponibles")
-    for name in names:
-        print("OK  " + str(files[name[:-4]]) if name[:-4] in files else "Pendiente  " + name[:-4] + ".png")

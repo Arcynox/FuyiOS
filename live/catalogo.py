@@ -8,10 +8,9 @@ import sys
 from urllib.parse import urlsplit
 
 from PIL import Image
-if __package__:
-    from . import iconos, tema_iconos
-else:
-    import iconos, tema_iconos
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from iconos import TIENDA, recursos, tema
 
 BASE = Path("config/includes.chroot/usr/local/share/fuyi")
 FIELDS = ("nombre", "categoria", "descripcion", "comando", "color")
@@ -135,13 +134,13 @@ def asset(folder, name):
 
 def compile_store(dest):
     data = json.loads((BASE / "catalogo.json").read_text(), object_pairs_hook=unique)
-    originals, _ = iconos.check()
+    originals, _ = recursos.check()
     media = dest / "tienda"
     media.mkdir(parents=True, exist_ok=True)
     if (dest.resolve() != BASE.resolve()):
         shutil.copytree(BASE / "fichas", dest / "fichas", dirs_exist_ok=True)
         shutil.copyfile(BASE / "catalogo.json", dest / "catalogo.json")
-    (media / "no-icon.svg").write_text(tema_iconos.framed(None))
+    (media / "no-icon.svg").write_text(tema.framed(None))
     recipes = dest / "recetas"
     shutil.rmtree(recipes, ignore_errors=True)
     recipes.mkdir(parents=True)
@@ -198,17 +197,17 @@ def compile_store(dest):
         if order:
             orders.add(order)
         dest_icon = media / (package + ".svg")
-        raw = Path("iconos/tienda") / (package + ".png")
-        if package in tema_iconos.NAMES:
-            dest_icon.write_text(tema_iconos.svg(package))
+        raw = TIENDA / (package + ".png")
+        if package in tema.NAMES:
+            dest_icon.write_text(tema.svg(package))
         elif "icono" in app or package in originals:
-            logo = asset(Path("iconos"), app["icono"]) if "icono" in app else originals[package]
+            logo = asset(TIENDA, app["icono"]) if "icono" in app else originals[package]
             if logo.suffix not in (".png", ".svg"):
                 raise ValueError(logo)
-            iconos.export(logo, dest_icon)
+            recursos.export(logo, dest_icon)
         else:
             logo = b64encode(raw.read_bytes()).decode() if raw.is_file() else None
-            dest_icon.write_text(tema_iconos.framed(logo, app["nombre"], "#"+app["color"]))
+            dest_icon.write_text(tema.framed(logo, app["nombre"], "#"+app["color"]))
         cover = "-"
         # Las portadas sólo usan capturas publicadas para la app destacada.
         shot = BASE / "fichas" / (package + "-0.img")

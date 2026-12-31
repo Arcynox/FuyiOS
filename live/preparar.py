@@ -11,11 +11,11 @@ import gi
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import GdkPixbuf
 
-from harbour import render
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from iconos.harbour import render
+from iconos import recursos, tema
 import ventanas
-import iconos
 import cursor
-import tema_iconos
 import catalogo
 import framework
 import perfil
@@ -167,9 +167,9 @@ menu = plugins.find("property[@name='plugin-1']")
 ET.SubElement(menu, "property", name="button-title", type="string", value="FuyiOS")
 ET.SubElement(menu, "property", name="button-icon", type="string", value="/usr/local/share/fuyi/icons/monte.svg")
 top = panels.find("property[@name='panel-1']/property[@name='plugin-ids']")
-iconos.install(root)
+recursos.install(root)
 cursor.install(root)
-tema_iconos.install(root)
+tema.install(root)
 # XFCE carga el icono del menú como una superficie sin tinte de GTK.
 # Los dos acabados salen del mismo dibujo vectorial.
 brand = share / "originales/monte.svg"

@@ -7,13 +7,9 @@ from functools import lru_cache
 from io import BytesIO
 from random import Random
 from PIL import Image
-from pathlib import Path
 from xml.sax.saxutils import escape
 
-if __package__:
-    from . import iconos, duotono, objetos
-else:
-    import iconos, duotono, objetos
+from . import MARCAS, SIMBOLOS, recursos, duotono, objetos
 
 # La misma curva continua define el bisel, la máscara y los reflejos.
 SHELL = "M21 2H79Q98 2 98 21V79Q98 98 79 98H21Q2 98 2 79V21Q2 2 21 2Z"
@@ -125,7 +121,7 @@ def illustration(a, key):
     if key == "gnome-calculator":
         return calculator(a)
     if key == "fuyios":
-        brand = Path("iconos/svg/monte.svg").read_text()
+        brand = (SIMBOLOS / "monte.svg").read_text()
         sun, mountain = brand[brand.index("<path"):brand.rindex("</svg>")].strip().splitlines()
         snow = g("#65ccff", "#289ced", "#1259b0")
         summit = f'<g fill="{snow}">{mountain}</g>'
@@ -249,8 +245,7 @@ BRANDS = frozenset({
 
 @lru_cache
 def brand_image(name):
-    stem = iconos.ALIASES.get(name, name)
-    data = iconos.png_data(Path("iconos") / (stem + ".png"), limit=640)
+    data = recursos.png_data(MARCAS / (name + ".png"), limit=640)
     return b64encode(data).decode("ascii")
 
 
@@ -480,13 +475,3 @@ Type=Scalable
         key={"fuyi-control":"settings","fuyi-tienda":"store"}.get(entry.stem,entry.stem.removeprefix("fuyi-"))
         if key in NAMES:
             entry.write_text(re.sub(r"^Icon=.*$",f"Icon=/usr/local/share/fuyi/originales/{key}.svg",entry.read_text(),flags=re.M))
-
-
-if __name__ == "__main__":
-    import sys
-    folder=Path(sys.argv[1])
-    for compact in (True,False):
-        dest=folder/("compactos" if compact else "grandes")
-        dest.mkdir(parents=True,exist_ok=True)
-        for key in NAMES:
-            (dest/(key+".svg")).write_text(svg(key,compact))

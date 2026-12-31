@@ -1,5 +1,13 @@
 # Historial de FuyiOS
 
+## 0.9.83 · 2026-12-31
+
+### Un solo tema para el escritorio y Apps Lib
+
+- **Íconos** El escritorio y Apps Lib comparten una carpeta de recursos y generadores. Se retiraron las plantillas antiguas y las copias que se reemplazaban al compilar.
+- **Personalización** Se conservan las nueve opciones de color, la inversión de fondo y símbolo, las carpetas y la papelera sin marco y los diseños de aplicaciones externas.
+- **Desarrollo** La tarea de íconos valida el inventario y exporta los diseños en dos tamaños sin construir la ISO.
+
 ## 0.9.82 · 2026-12-31
 
 ### Íconos del sistema y paletas

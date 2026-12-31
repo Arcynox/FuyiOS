@@ -13,7 +13,7 @@ El resultado es una ISO Live amd64 que arranca desde un DVD virtual. Para probar
 En Debian o Ubuntu instalá Git y las [dependencias de construcción](guia.md#probar-la-iso). Si ya tenés el repositorio, seguí desde su raíz. Para obtener esta rama de desarrollo, usá el siguiente comando.
 
 ```sh
-git clone --single-branch --no-tags --branch codex/fuente-limpia --depth 1 https://github.com/Arcynox/FuyiOS.git
+git clone --single-branch --no-tags --branch main --depth 1 https://github.com/Arcynox/FuyiOS.git
 cd FuyiOS
 cat VERSION
 ```
