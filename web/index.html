@@ -48,7 +48,7 @@ section>p{max-width:640px;font-size:20px}
 h3{font-size:clamp(38px,4vw,60px);letter-spacing:-.055em;margin:18px 0 24px;line-height:1.04}
 small{color:#c7242c;font-weight:640}
 
-.versions{background:#fff5f4;border-radius:28px;padding:6%;margin-bottom:40px}
+.versions{background:white;padding:0;margin-bottom:40px}
 .versions p{max-width:640px;margin-bottom:28px}
 .versions a,footer a{text-decoration:underline;text-underline-offset:4px}
 footer{font-size:14px}
@@ -91,7 +91,9 @@ article:before{content:"";inset:0;position:absolute;z-index:-2;background:repeat
 .store h3 span{display:block}
 .store h3{font-size:clamp(36px,4.3vw,59px)}
 .copy p{font-size:17px;line-height:1.52;font-weight:450;text-wrap:pretty;color:#505059}
-.store p{max-width:min(640px,68vw);margin:auto;text-wrap:balance;font-size:18px}
+.store p{max-width:min(640px,54vw);margin:auto;text-wrap:balance;font-size:18px}
+.copy .example{margin-top:18px;font-size:16px;line-height:1.55}
+.example b{display:block;color:#b62d32;margin-bottom:4px;font-size:15px;font-weight:630}
 .copy strong{color:#24242b;font-weight:630}
 .desktop .copy{width:41%;margin:0;padding:0 4% 0 5%}
 .stage{position:relative;display:block;width:100%;padding:0 8%;border:none;background:none;margin-top:auto;cursor:zoom-in;color:inherit}
@@ -143,10 +145,11 @@ article,.desktop{padding:32px 0 0;flex-direction:column;border-radius:25px;text-
 @media(max-width:365px){.scene,.desktop .scene,.store .scene{width:44px;height:42px}}
 footer{display:block;width:100%;height:auto;padding:90px 0 0;position:relative;isolation:isolate;font-size:14px}
 footer a{text-decoration:none}
-.columns{width:min(88%,1180px);margin:auto;display:grid;grid-template-columns:1.4fr .75fr 1fr 1.12fr;gap:3%}
+.columns{width:min(88%,1180px);margin:auto;display:grid;grid-template-columns:1.4fr .75fr 1fr minmax(252px,1.12fr);gap:3%}
 .columns>div{display:flex;align-items:flex-start;flex-direction:column;gap:16px}
 .columns>div+div{border-left:1px solid #ebdfdd;padding-left:clamp(16px,2.3vw,40px)}
 .columns h4{font-size:12px;letter-spacing:.12em;color:#c62c2c;text-transform:uppercase}
+.columns a[href^="mailto:"]{overflow-wrap:anywhere}
 .columns p{max-width:275px}
 .columns .brand{font-size:30px;letter-spacing:-1.6px}
 .columns .brand img{width:45px}
@@ -159,7 +162,7 @@ dialog::backdrop{background:#120c10dd}
 dialog img{display:block;max-width:95vw;max-height:82vh;border-radius:12px}
 dialog p{text-align:center;color:white;margin-top:10px}
 dialog button{top:-14px;right:-6px}
-.history{background:white;border-radius:24px;padding:5%;margin-top:45px}
+.history{border-top:1px solid #e6e6ea;padding-top:44px;margin-top:45px}
 .history h3{font-size:clamp(30px,3vw,44px);margin-top:0}
 .history label,output,time,.history a{font-size:14px;color:var(--gray)}
 input{display:block;width:100%;border:1px solid #dedee4;border-radius:12px;padding:14px;margin:9px 0;font-size:16px}
@@ -181,7 +184,7 @@ li{margin-bottom:12px}li strong{color:#222}
 summary{grid-template-columns:1fr auto 18px;gap:6px}
 summary b,time,summary:after{grid-row:1}time{grid-column:2}summary:after{grid-column:3}
 summary div{grid-column:1/-1;grid-row:2}
-.history{padding:6%}
+.history{padding:32px 4% 0}
 }
 
 .columns .parent{display:inline-flex;vertical-align:middle;gap:4px;color:#181825;font-size:15px;letter-spacing:-.4px;white-space:nowrap}
@@ -214,7 +217,8 @@ summary div{grid-column:1/-1;grid-row:2}
 <div class="copy">
 <small>Apps Lib</small>
 <h3>Todas tus apps. <span>Una sola tienda.</span></h3>
-<p>Encontrá apps gratuitas de <strong>Debian, Flathub y GitHub</strong> en un mismo catálogo. Elegí qué instalar. Para proyectos como Fastfetch, Apps Lib hasta descarga y compila el código por vos.</p>
+<p>Buscá apps gratuitas de <strong>Debian, Flathub y GitHub</strong> en un solo catálogo. Podés explorarlo sin conexión y consultar de dónde viene cada app antes de instalarla.</p>
+<p class="example"><b>Probá con Fastfetch</b>Para ver los datos de tu equipo, buscá Fastfetch en Apps Lib y elegí instalarlo. Con conexión a internet, la tienda descarga el código de GitHub, lo compila y deja el programa listo para usar.</p>
 </div>
 <svg class="scene" aria-hidden="true" viewBox="178 52 304 360"></svg>
 <button class="stage" aria-label="Ver captura completa de Apps Lib">
@@ -226,7 +230,8 @@ summary div{grid-column:1/-1;grid-row:2}
 <div class="copy">
 <small>Easy-Drivers</small>
 <h3>Tus drivers,<br><span>en automático.</span></h3>
-<p>FuyiOS detecta tu equipo desde el primer inicio. Con <strong>Configurar automáticamente</strong>, busca los controladores en Debian y, cuando confirmás, los instala y verifica.</p>
+<p>Desde el primer inicio, el Centro de controladores te muestra qué dispositivos reconoce Linux y cuáles ya tienen un controlador activo. Podés revisar los paquetes disponibles antes de instalarlos.</p>
+<p class="example"><b>Si conectás un adaptador Wi-Fi USB</b>Tocá <strong>Chequear</strong> y después <strong>Configurar automáticamente</strong>. Si Debian ofrece un paquete compatible, FuyiOS te pide autorización, lo instala y comprueba el resultado. Para probar el adaptador, conectate a una red.</p>
 </div>
 <svg class="scene" aria-hidden="true" viewBox="178 52 304 360"></svg>
 <button class="stage" aria-label="Ver captura completa de Easy-Drivers">
@@ -238,7 +243,8 @@ summary div{grid-column:1/-1;grid-row:2}
 <div class="copy">
 <small>Creator</small>
 <h3>Armalo una vez.<br><span>Repetilo en un clic.</span></h3>
-<p>¿Preparás fotos para la web? Combiná <strong>reducir tamaño y convertir a WebP</strong> en una sola tarea. Guardala y usala con cada nueva tanda desde Archivos.</p>
+<p>Combiná varias acciones en una tarea y guardala para volver a usarla desde Archivos. Podés aplicarla a un archivo o a toda una selección sin repetir los pasos uno por uno.</p>
+<p class="example"><b>Prepará fotos para la web</b>En <strong>Creator → Flujos</strong>, guardá el ejemplo inicial. En Archivos, seleccioná las fotos, hacé clic derecho y elegí <strong>Preparar para la web</strong>. El flujo limita el lado más largo a 1280 píxeles sin agrandar las fotos chicas y las convierte a WebP.</p>
 </div>
 <svg class="scene" aria-hidden="true" viewBox="178 52 304 360"></svg>
 <button class="stage" aria-label="Ver captura completa de Creator">
@@ -250,7 +256,8 @@ summary div{grid-column:1/-1;grid-row:2}
 <div class="copy">
 <small>Personalización</small>
 <h3>Tu escritorio.<br><span>Tus reglas.</span></h3>
-<p>Elegí el fondo y el tema, ordená tus apps en Harbour y sumá widgets de música o notas. Para encontrar un ajuste, pulsá <strong>Super + Espacio</strong> y escribí “tema oscuro”.</p>
+<p>Elegí el fondo, cambiá el tema y ordená tus apps favoritas en Harbour, la barra de accesos rápidos. Con los widgets podés tener a mano una nota, el calendario o los controles de música.</p>
+<p class="example"><b>Controlá la música desde el escritorio</b>Abrí <strong>Editar widgets</strong> en la barra superior y buscá “Música”. Arrastrá la vista previa hasta donde quieras y hacé clic derecho sobre la tarjeta para elegir entre tres tamaños.</p>
 </div>
 <svg class="scene" aria-hidden="true" viewBox="178 52 304 360"></svg>
 <button class="stage" aria-label="Ver captura completa de Personalización">
@@ -389,6 +396,7 @@ summary div{grid-column:1/-1;grid-row:2}
 <a href="https://github.com/Arcynox/FuyiOS/blob/main/LICENSE">Licencia MIT</a></div>
 <div><h4>Contacto</h4>
 <a href="mailto:contacto@arcynox.com.ar">contacto@arcynox.com.ar</a>
+<a href="mailto:luigiadduccidev@gmail.com">luigiadduccidev@gmail.com</a>
 <a href="https://github.com/Arcynox/FuyiOS/issues">Reportar un problema ↗</a>
 <a href="https://arcynox.com.ar/">arcynox.com.ar ↗</a>
 <p>Buenos Aires, Argentina</p></div>
